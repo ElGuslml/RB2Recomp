@@ -1,0 +1,9 @@
+# Documentation
+
+Short notes on each problem found while making the game run, and what was done about it. Each one gives
+the symptom, the cause, the fix and how to turn the fix off, so that you can check it on your own machine.
+
+| Note | Status |
+|---|---|
+| [boot-exception-filter.md](boot-exception-filter.md): the game closed at its start (a deliberate write to address 0 that the console turns into the start of the main loop) | Fixed (`src/boot.cpp`) |
+| [song-audio-key.md](song-audio-key.md): some songs never finished loading, their previews silent (the encrypted audio's key) | Fixed (`src/song_key.cpp`, SDK `XeKeysSetKey` / `XeKeysAesCbc`) |

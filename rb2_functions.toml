@@ -1,0 +1,12 @@
+# rb2_functions.toml - Manual corrections for the analyzer (default.xex): functions it missed, [[switch_tables]] the
+# codegen mistranslates and [[midasm_hook]]s into src/. KameoRecomp's kameo_functions.toml, POTCAWERecomp's
+# potcawe_functions.toml and GRAWRecomp's yeti_functions.toml have examples of each.
+#
+# Later, as in those games: the C runtime's setjmp_address / longjmp_address (with share_registers on their
+# callers), then the *_as_local codegen options (the registers as local variables, a CPU gain), each checked as
+# CLAUDE.md says.
+
+[functions]
+# Reached only by tail calls (the first codegen's UnresolvedCall errors, 2026-11-15):
+0x8264A330 = {}   # a leaf after the previous function's final b; the getter at 0x82647130 (lbz r3,14(r3)) branches to it
+0x82698380 = {}   # a one-instruction thunk (b 0x82697FE0); the this-adjusting thunk at 0x826993C0 (addi r3,r3,-16) branches to it

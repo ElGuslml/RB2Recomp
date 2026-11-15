@@ -1,0 +1,92 @@
+// rb2 - the app: the SDK's virtual hooks (rex::ReXApp).
+
+#pragma once
+
+#include <rex/rex_app.h>
+
+#include <rex/cvar.h>
+#include <rex/filesystem.h>
+#include <rex/kernel/xam/module.h>
+#include <rex/logging.h>
+#include <rex/system/kernel_state.h>
+#include <rex/system/xthread.h>
+
+#include "options.h"
+#include "project.h"
+#include "startup.h"
+
+class Rb2App : public rex::ReXApp {
+ public:
+  using rex::ReXApp::ReXApp;
+
+  static std::unique_ptr<rex::ui::WindowedApp> Create(
+      rex::ui::WindowedAppContext& ctx) {
+    return std::unique_ptr<Rb2App>(new Rb2App(ctx, "rb2",
+        PPCImageConfig));
+  }
+
+  // Other hooks the SDK offers (rex/rex_app.h): OnPostInitLogging, OnLoadXexImage, OnPostLoadXexImage,
+  // OnCreateDialogs, OnShutdown.
+  // Use the "xenos" GPU emulation (rexgpu-xenos.dll) unless another one was given.
+  void OnPreSetup(rex::RuntimeConfig& config) override {
+    if (config.gpu_plugin.empty()) {
+      config.gpu_plugin = "xenos";
+    }
+  }
+
+  // Game files: without --game_data_root, assets/ next to RB2Recomp.exe or the repository's assets/. User data
+  // (saves, profile, shader cache): userdata/ next to the executable (src/startup.cpp).
+  void OnConfigurePaths(rex::PathConfig& paths) override {
+    if (paths.game_data_root.empty()) {
+      paths.game_data_root = rb2::DefaultGameRoot();
+    }
+    rb2::ConfigureUserData(paths.user_data_root, paths.cache_root);
+    rb2::ConfigureProfile(paths.user_data_root);
+  }
+
+  // rb2.toml with the built-in defaults if it is missing, then (after the SDK loads it) the game files check
+  // and Rock Band 2 Launcher's options (separate executable, launcher/): rb2_options.toml, before the window and the GPU
+  // are created. The game shows no window of its own. No game files check when the launcher asks for the
+  // achievements' list (--achievements_cache_only: no window, a question would wait unseen).
+  bool SetupEnvironment() override {
+    auto exe_dir = rex::filesystem::GetExecutableFolder();
+    rb2::EnsureDefaultConfig(exe_dir / GAME_CONFIG);
+    if (!rex::ReXApp::SetupEnvironment()) return false;
+    REXLOG_INFO("[startup] User data: {}", user_data_root().string());
+    if (!rex::cvar::Query<bool>("achievements_cache_only") && !rb2::CheckGameFiles(game_data_root())) return false;
+    rb2::LoadLauncherOptions(exe_dir / GAME_OPTIONS, rb2::GpuPluginPath());
+    return true;
+  }
+
+  // NativeXRenderer's tool modes (D129: the launcher's "Compiling shaders", the developers' pipeline list), once the game
+  // has a pipeline list: run instead of the game, after the options above (SDK recomp change 74). SetupEnvironment's
+  // game files check is skipped for them too (`&& !native_x_renderer::ToolModeRequested()`).
+  //   bool OnToolMode() override {
+  //     if (!native_x_renderer::ToolModeRequested()) return false;
+  //     native_x_renderer::RunToolMode(rb2::NativeXRendererProfile(), game_data_root(), cache_root());
+  //     return true;
+  //   }
+
+  // Window title (the SDK sets "<app name> <SDK build stamp>"). NativeXRenderer is initialized here too, before
+  // the guest starts, once the game has its side (native_x_renderer/docs/integrating-a-game.md, step 2):
+  //   native_x_renderer::Initialize(rb2::NativeXRendererProfile(),
+  //                                 runtime() ? runtime()->graphics_system() : nullptr, window(),
+  //                                 runtime() ? runtime()->cache_root() : std::filesystem::path());
+  void OnPostSetup() override {
+    if (window()) {
+      window()->SetTitle(GAME_TITLE);
+    }
+  }
+
+  // On exit, log whether the game asked to launch another executable.
+  void OnGuestThreadExit(rex::system::XThread* thread) override {
+    (void)thread;
+    auto* rt = runtime();
+    if (!rt || !rt->kernel_state()) return;
+    auto xam = rt->kernel_state()->GetKernelModule<rex::kernel::xam::XamModule>("xam.xex");
+    if (!xam) return;
+    auto& ld = xam->loader_data();
+    REXLOG_INFO("[rb2] Title exited. launch_path='{}' flags=0x{:X} launch_data={} bytes",
+                ld.launch_path, ld.launch_flags, ld.launch_data.size());
+  }
+};
