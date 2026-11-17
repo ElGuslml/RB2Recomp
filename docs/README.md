@@ -9,3 +9,4 @@ the symptom, the cause, the fix and how to turn the fix off, so that you can che
 | [song-audio-key.md](song-audio-key.md): some songs never finished loading, their previews silent (the encrypted audio's key) | Fixed (`src/song_key.cpp`, SDK `XeKeysSetKey` / `XeKeysAesCbc`) |
 | [cpu-gpu-waits.md](cpu-gpu-waits.md): a core at 99 % at all times (the graphics library's waits for the GPU) | Fixed (`src/gpu_wait.cpp`) |
 | [character-faces.md](character-faces.md): the band's faces as a mosaic of colored noise (textures the game builds on the GPU and reads back) | Fixed (`readback_resolve = "full"` in `src/startup.cpp`) |
+| [xenos-render-scale.md](xenos-render-scale.md): the launcher's render scale above 1x gave no sharper image on the Xenos path, only more GPU work | Changed (`src/options.cpp`: 1x on the Xenos path) |

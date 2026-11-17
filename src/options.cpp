@@ -17,6 +17,11 @@
 
 #include "project.h"
 
+REXCVAR_DEFINE_BOOL(rb2_xenos_render_scale, false, "RB2",
+                    "Let the Xenos path draw at the launcher's render scale (draw_resolution_scale_x/y above 1). Off: "
+                    "1x, as the game presents from a copy that is not scaled (no sharper image) and the characters' "
+                    "faces, composed at run time, came out broken when scaled (docs/xenos-render-scale.md)");
+
 namespace rb2 {
 namespace {
 
@@ -54,6 +59,21 @@ void LoadLauncherOptions(const std::filesystem::path& options_path,
   if (rex::cvar::Query<bool>("native_x_renderer") && rex::cvar::Query<std::string>("gpu_backend") != "vulkan") {
     rex::cvar::SetFlagByName("gpu_backend", "vulkan");
     REXLOG_INFO("[options] gpu_backend set to vulkan: NativeXRenderer draws");
+  }
+
+  // The Xenos path at 1x (docs/xenos-render-scale.md). The game presents from a copy the SDK does not scale (its
+  // warning: "the swap source is unscaled"), so a draw resolution scale above 1 makes no image sharper: the edges
+  // step at the window's pixels as at 1x. And the textures the game composes at run time (the characters' faces,
+  // through its render-to-texture) came out in patches when scaled. NativeXRenderer scales in its own way.
+  if (!rex::cvar::Query<bool>("native_x_renderer") && !REXCVAR_GET(rb2_xenos_render_scale) &&
+      (rex::cvar::Query<int32_t>("draw_resolution_scale_x") > 1 ||
+       rex::cvar::Query<int32_t>("draw_resolution_scale_y") > 1)) {
+    REXLOG_INFO("[options] draw resolution scale {}x{} set to 1x1 on the Xenos path (rb2_xenos_render_scale = true "
+                "keeps it)",
+                rex::cvar::Query<int32_t>("draw_resolution_scale_x"),
+                rex::cvar::Query<int32_t>("draw_resolution_scale_y"));
+    rex::cvar::SetFlagByName("draw_resolution_scale_x", "1");
+    rex::cvar::SetFlagByName("draw_resolution_scale_y", "1");
   }
 
   // Ultrawide on the Xenos path (src/widescreen.cpp): the cameras see with the window's aspect ratio, so the
