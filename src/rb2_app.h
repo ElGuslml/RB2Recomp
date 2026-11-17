@@ -17,6 +17,7 @@
 #include "options.h"
 #include "project.h"
 #include "startup.h"
+#include "widescreen.h"
 
 class Rb2App : public rex::ReXApp {
  public:
@@ -82,6 +83,13 @@ class Rb2App : public rex::ReXApp {
     native_x_renderer::Initialize(rb2::NativeXRendererProfile(),
                                   runtime() ? runtime()->graphics_system() : nullptr, window(),
                                   runtime() ? runtime()->cache_root() : std::filesystem::path());
+    // Ultrawide (src/widescreen.cpp): the cameras' aspect ratio follows the window.
+    if (window()) {
+      rb2::SetOutputSize(window()->GetActualPhysicalWidth(), window()->GetActualPhysicalHeight());
+    }
+  }
+  void OnWindowPixelSizeChanged(uint32_t pixel_width, uint32_t pixel_height) override {
+    rb2::SetOutputSize(pixel_width, pixel_height);
   }
 
   // On exit, log whether the game asked to launch another executable.

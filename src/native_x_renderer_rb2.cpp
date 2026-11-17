@@ -141,6 +141,9 @@ const native_x_renderer::Profile& NativeXRendererProfile() {
     // The color copy before the post-processing is antialiased: the grain is not taken for edges. Once a frame, only in
     // frames with a 3D scene (the loading screens have none).
     p.scene_resolve_caller = 0x8260C9D4;
+    // Ultrawide (src/widescreen.cpp): the game's perspective cameras that draw to the screen are widened by
+    // AspectFactor(), so NativeXRenderer fills a wider output (D43) instead of showing 16:9 with bars.
+    p.widens_cameras = true;
     // The pipeline list (D129, D136): the game's compiled shaders are one file in its archives, ./xbox_shaders in
     // main_xbox_0.ark, 5.3 MB stored as it is: 4,142 XDK shader containers (2,071 vertex, 2,071 pixel, compiler 0x11).
     // NativeXRenderer does not read ARKs; the game's reader hands it the file (src/ark.cpp).

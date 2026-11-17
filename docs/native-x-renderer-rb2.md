@@ -53,6 +53,12 @@ menus' venue, songs; none in the loading screens). The post-processing that foll
 previous frame's image, resolved at `0x8260CA24`) is not antialiased, so its grain is not taken for edges, and the
 HUD, the highway and the menus are drawn after it, sharp. Checked: applied 600 times in 600 frames with each, 60 FPS.
 
+## Ultrawide
+
+`src/widescreen.cpp` widens the game's cameras ([ultrawide.md](ultrawide.md)) and the profile says so
+(`widens_cameras`): NativeXRenderer fills a screen wider than 16:9 (3440x1440 rendered from the game's 1280x720, scale
+2.69 x 2), 60 FPS.
+
 ## Pipeline list
 
 `45410869.pipelines.list` ([compiling-shaders.md](compiling-shaders.md)): the game's shaders are read out of its archive

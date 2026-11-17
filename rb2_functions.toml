@@ -32,3 +32,11 @@ address = 0x826B723C   # stw r11,8(r30) (sub_826B7210, SetIndices), then b 0x826
 name = "RB2IndicesFenceHook"
 registers = ["r11", "r30"]
 jump_address_on_true = 0x826B7294
+
+# Ultrawide (src/widescreen.cpp, docs/ultrawide.md): a camera's view height over width, divided by the screen's aspect
+# ratio over 16:9 for the perspective cameras that draw to the screen, before the frustum and the projection are built
+# from it.
+[[midasm_hook]]
+address = 0x821E14EC   # addi r3,r31,500 (sub_821E1470, RndCam's projection update: f31 = the view's height / width)
+name = "RB2CameraAspectHook"
+registers = ["r31", "f31"]

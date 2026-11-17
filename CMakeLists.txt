@@ -73,6 +73,7 @@ set(RB2_SOURCES
     src/options.cpp
     src/song_key.cpp
     src/startup.cpp
+    src/widescreen.cpp
 )
 
 if(WIN32)
