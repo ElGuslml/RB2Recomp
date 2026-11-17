@@ -1,27 +1,239 @@
-// This game's own texts (game.h): the first run's welcome and the Game page's switches, in the launcher's languages
-// (English, German, French, Spanish, Italian). None yet: the launcher's own welcome.
+// This game's own texts (game.h): the Instruments page's words (a controller's two parts, the keyboard's strum
+// switch) and the guitar's and the drums' functions on the Keyboard and Gamepad pages, in the launcher's languages
+// (English, German, French, Spanish, Italian). The first run's screens are the launcher's own. GH Warriors of Rock's,
+// with Rock Band's words: Overdrive, a kit of four pads and a kick pedal (no cymbals in Rock Band 2).
 
 #include "game.h"
+
+#include "settings.h"
 
 namespace launcher::game {
 
 const GameTexts& GameTextsFor(uint32_t language) {
-  static const GameTexts kEnglish{nullptr, nullptr, {}};
+  static const GameTexts kEnglish{
+      .welcome_title = nullptr,
+      .welcome_text = nullptr,
+      .toggles = {},
+      .keyboard_tap_title = "Strum when a fret is pressed",
+      .keyboard_tap_hint = "Each fret key strums as you press it; frets pressed within 20 ms of each other are one chord, one strum.",
+      .part_instrument = "Guitar",
+      .part_vocals = "Vocals",
+  };
+  static const GameTexts kGerman{
+      .welcome_title = nullptr,
+      .welcome_text = nullptr,
+      .toggles = {},
+      .keyboard_tap_title = "Anschlag beim Drücken eines Bunds",
+      .keyboard_tap_hint = "Jede Bundtaste schlägt an, wenn du sie drückst; Bünde, die du innerhalb von 20 ms drückst, sind ein Akkord, ein Anschlag.",
+      .part_instrument = "Gitarre",
+      .part_vocals = "Gesang",
+  };
+  static const GameTexts kFrench{
+      .welcome_title = nullptr,
+      .welcome_text = nullptr,
+      .toggles = {},
+      .keyboard_tap_title = "Gratter en appuyant sur une frette",
+      .keyboard_tap_hint = "Chaque touche de frette gratte quand vous l'appuyez ; des frettes appuyées à moins de 20 ms d'écart forment un accord, un seul grattage.",
+      .part_instrument = "Guitare",
+      .part_vocals = "Chant",
+  };
+  static const GameTexts kSpanish{
+      .welcome_title = nullptr,
+      .welcome_text = nullptr,
+      .toggles = {},
+      .keyboard_tap_title = "Rasguear al pulsar un traste",
+      .keyboard_tap_hint = "Cada tecla de traste rasguea al pulsarla; los trastes pulsados con menos de 20 ms de diferencia son un acorde, un rasgueo.",
+      .part_instrument = "Guitarra",
+      .part_vocals = "Voz",
+  };
+  static const GameTexts kItalian{
+      .welcome_title = nullptr,
+      .welcome_text = nullptr,
+      .toggles = {},
+      .keyboard_tap_title = "Plettrata alla pressione di un tasto",
+      .keyboard_tap_hint = "Ogni tasto plettra quando lo premi; i tasti premuti entro 20 ms l'uno dall'altro sono un accordo, una plettrata.",
+      .part_instrument = "Chitarra",
+      .part_vocals = "Voce",
+  };
   switch (language) {
+    case 3:
+      return kGerman;
+    case 4:
+      return kFrench;
+    case 5:
+      return kSpanish;
+    case 6:
+      return kItalian;
     default:
       return kEnglish;
   }
 }
 
-const std::vector<GameControlGroup>& GameControlsFor(uint32_t) {
-  static const std::vector<GameControlGroup> none;
-  return none;
+namespace {
+
+// The frets' colors (GH Warriors of Rock's) and the chips' text colors.
+constexpr uint32_t kGreen = 0x3FAE5F;
+constexpr uint32_t kRed = 0xD9443A;
+constexpr uint32_t kYellow = 0xE8C547;
+constexpr uint32_t kBlue = 0x3E82D6;
+constexpr uint32_t kOrange = 0xEB8A35;
+constexpr uint32_t kGrey = 0x2A2A30;
+constexpr uint32_t kOnFret = 0x0E0E10;
+constexpr uint32_t kOnGrey = 0xC9C9D0;
+constexpr uint32_t kOnOverdrive = 0x8FD3F5;
+
+// One language's words for the guitar's functions.
+struct ControlWords {
+  const char* frets;
+  const char* strum_group;
+  const char* menus;
+  const char* green;
+  const char* red;
+  const char* yellow;
+  const char* blue;
+  const char* orange;
+  const char* strum_up;
+  const char* strum_down;
+  const char* whammy;
+  const char* whammy_chip;
+  const char* dpad_up;
+  const char* dpad_down;
+  const char* right_stick;
+};
+
+// The game's guitar (and bass) on the Xbox 360 controller, as a Rock Band guitar sends it (what the game reads from a
+// guitar, and from a controller or the keyboard reported as one, src/startup.cpp's gamepad_subtype): the frets on A,
+// B, Y, X and LB, strumming on the D-pad, the whammy bar on the right stick, Overdrive on Back.
+std::vector<GameControlGroup> Guitar(const ControlWords& w) {
+  return {
+      {w.frets,
+       {
+           {int(Bind::kA), "", kGreen, kOnFret, w.green},
+           {int(Bind::kB), "", kRed, kOnFret, w.red},
+           {int(Bind::kY), "", kYellow, kOnFret, w.yellow},
+           {int(Bind::kX), "", kBlue, kOnFret, w.blue},
+           {int(Bind::kLeftShoulder), "", kOrange, kOnFret, w.orange},
+       }},
+      {w.strum_group,
+       {
+           {int(Bind::kDpadUp), "\xE2\x86\x91", kGrey, kOnGrey, w.strum_up, w.dpad_up},
+           {int(Bind::kDpadDown), "\xE2\x86\x93", kGrey, kOnGrey, w.strum_down, w.dpad_down},
+           {int(Bind::kRStickRight), w.whammy_chip, kGrey, kOnGrey, w.whammy, w.right_stick},
+           {int(Bind::kBack), "OD", kGrey, kOnOverdrive, "Overdrive"},
+       }},
+      {w.menus,
+       {
+           {int(Bind::kStart), "START", kGrey, kOnGrey, "Start"},
+       }},
+  };
 }
 
-// No drums yet (kHasDrums false): the Xbox 360 controls.
-const std::vector<GameControlGroup>& GameDrumControlsFor(uint32_t, bool) {
-  static const std::vector<GameControlGroup> none;
-  return none;
+// One language's words for the drums' functions.
+struct DrumWords {
+  const char* pads;
+  const char* kick_group;
+  const char* menus;
+  const char* red;
+  const char* yellow;
+  const char* blue;
+  const char* green;
+  const char* kick;
+  const char* kick_chip;
+  const char* dpad_up;
+  const char* dpad_down;
+};
+
+// The game's drums on the Xbox 360 controller, as a Rock Band kit sends them: the pads on B (red), Y (yellow), X
+// (blue) and A (green), the kick pedal on LB, Overdrive on Back; the menus on the D-pad and Start. One kit: the same
+// list for both lane settings (game.h's kHasFourLaneDrums is off).
+std::vector<GameControlGroup> Drums(const DrumWords& w) {
+  return {
+      {w.pads,
+       {
+           {int(Bind::kB), "", kRed, kOnFret, w.red},
+           {int(Bind::kY), "", kYellow, kOnFret, w.yellow},
+           {int(Bind::kX), "", kBlue, kOnFret, w.blue},
+           {int(Bind::kA), "", kGreen, kOnFret, w.green},
+       }},
+      {w.kick_group,
+       {
+           {int(Bind::kLeftShoulder), w.kick_chip, kGrey, kOnGrey, w.kick},
+           {int(Bind::kBack), "OD", kGrey, kOnOverdrive, "Overdrive"},
+       }},
+      {w.menus,
+       {
+           {int(Bind::kDpadUp), "\xE2\x86\x91", kGrey, kOnGrey, w.dpad_up, w.dpad_up},
+           {int(Bind::kDpadDown), "\xE2\x86\x93", kGrey, kOnGrey, w.dpad_down, w.dpad_down},
+           {int(Bind::kStart), "START", kGrey, kOnGrey, "Start"},
+       }},
+  };
+}
+
+}  // namespace
+
+const std::vector<GameControlGroup>& GameDrumControlsFor(uint32_t language, bool) {
+  static const std::vector<GameControlGroup> kEnglish = Drums({
+      "Drums \xC2\xB7 Pads", "Drums \xC2\xB7 Kick and Overdrive", "Menus", "Red pad", "Yellow pad", "Blue pad",
+      "Green pad", "Kick pedal", "KICK", "D-pad up", "D-pad down"});
+  static const std::vector<GameControlGroup> kGerman = Drums({
+      "Schlagzeug \xC2\xB7 Pads", "Schlagzeug \xC2\xB7 Bass und Overdrive", "Menüs", "Rotes Pad", "Gelbes Pad",
+      "Blaues Pad", "Grünes Pad", "Bassdrum-Pedal", "BASS", "Steuerkreuz hoch", "Steuerkreuz runter"});
+  static const std::vector<GameControlGroup> kFrench = Drums({
+      "Batterie \xC2\xB7 Pads", "Batterie \xC2\xB7 Grosse caisse et Overdrive", "Menus", "Pad rouge", "Pad jaune",
+      "Pad bleu", "Pad vert", "Pédale de grosse caisse", "GC", "Croix haut", "Croix bas"});
+  static const std::vector<GameControlGroup> kSpanish = Drums({
+      "Batería \xC2\xB7 Pads", "Batería \xC2\xB7 Bombo y Overdrive", "Menús", "Pad rojo", "Pad amarillo",
+      "Pad azul", "Pad verde", "Pedal del bombo", "BOMBO", "Cruceta arriba", "Cruceta abajo"});
+  static const std::vector<GameControlGroup> kItalian = Drums({
+      "Batteria \xC2\xB7 Pad", "Batteria \xC2\xB7 Cassa e Overdrive", "Menu", "Pad rosso", "Pad giallo", "Pad blu",
+      "Pad verde", "Pedale della cassa", "CASSA", "Croce su", "Croce giù"});
+  switch (language) {
+    case 3:
+      return kGerman;
+    case 4:
+      return kFrench;
+    case 5:
+      return kSpanish;
+    case 6:
+      return kItalian;
+    default:
+      return kEnglish;
+  }
+}
+
+const std::vector<GameControlGroup>& GameControlsFor(uint32_t language) {
+  static const std::vector<GameControlGroup> kEnglish = Guitar({
+      "Guitar \xC2\xB7 Frets", "Guitar \xC2\xB7 Strum and effects", "Menus", "Green fret", "Red fret", "Yellow fret",
+      "Blue fret", "Orange fret", "Strum up", "Strum down", "Whammy bar", "WHAM", "D-pad up", "D-pad down",
+      "Right stick"});
+  static const std::vector<GameControlGroup> kGerman = Guitar({
+      "Gitarre \xC2\xB7 Bünde", "Gitarre \xC2\xB7 Anschlag und Effekte", "Menüs", "Grüner Bund", "Roter Bund",
+      "Gelber Bund", "Blauer Bund", "Oranger Bund", "Anschlag hoch", "Anschlag runter", "Whammy-Hebel", "WHAM",
+      "Steuerkreuz hoch", "Steuerkreuz runter", "Rechter Stick"});
+  static const std::vector<GameControlGroup> kFrench = Guitar({
+      "Guitare \xC2\xB7 Frettes", "Guitare \xC2\xB7 Grattage et effets", "Menus", "Frette verte", "Frette rouge",
+      "Frette jaune", "Frette bleue", "Frette orange", "Grattage haut", "Grattage bas", "Levier de vibrato", "VIBR",
+      "Croix haut", "Croix bas", "Stick droit"});
+  static const std::vector<GameControlGroup> kSpanish = Guitar({
+      "Guitarra \xC2\xB7 Trastes", "Guitarra \xC2\xB7 Rasgueo y efectos", "Menús", "Traste verde", "Traste rojo",
+      "Traste amarillo", "Traste azul", "Traste naranja", "Rasgueo arriba", "Rasgueo abajo", "Palanca de trémolo",
+      "TRÉM", "Cruceta arriba", "Cruceta abajo", "Stick derecho"});
+  static const std::vector<GameControlGroup> kItalian = Guitar({
+      "Chitarra \xC2\xB7 Tasti", "Chitarra \xC2\xB7 Plettro ed effetti", "Menu", "Tasto verde", "Tasto rosso",
+      "Tasto giallo", "Tasto blu", "Tasto arancione", "Plettrata su", "Plettrata giù", "Leva del vibrato", "VIBR",
+      "Croce su", "Croce giù", "Levetta destra"});
+  switch (language) {
+    case 3:
+      return kGerman;
+    case 4:
+      return kFrench;
+    case 5:
+      return kSpanish;
+    case 6:
+      return kItalian;
+    default:
+      return kEnglish;
+  }
 }
 
 }  // namespace launcher::game

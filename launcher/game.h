@@ -162,36 +162,77 @@ inline constexpr bool kHasPipelineList = false;
 
 // --- The keyboard ---
 
-// The Keyboard page's defaults where they are not the SDK's (game_types.h's KeyDefault); empty: the SDK's.
-inline constexpr std::array<KeyDefault, 0> kKeyboardDefaults{};
-// The Keyboard page's switch that makes some keys also tap a control (the SDK's mnk_tap_target); "": no switch.
-inline constexpr const char* kKeyboardTapTarget = "";
-// The whammy bar's row on each controller playing guitar (page_controls.cpp, RecompLauncher 3.4): how far the game
-// reads the bar, and its calibration (the SDK's gamepad_whammy_calibration, recomp change 60). False: no such row (a
-// game without a guitar). Off until this game's guitar is checked.
-inline constexpr bool kHasWhammy = false;
+// The Keyboard page's defaults where they are not the SDK's (its "Reset to defaults", and a control the files do not
+// set): keybind_* cvars and their keys, as src/startup.cpp writes them for the game. The keyboard as a guitar (GH
+// Warriors of Rock's): frets on D, F, J, K, L; the arrows strum; Space or Backspace Overdrive; the sticks' other keys
+// off, as W A S D, F and K would move them with the frets.
+inline constexpr std::array<KeyDefault, 19> kKeyboardDefaults{{
+    {"keybind_a", "D"},
+    {"keybind_b", "F"},
+    {"keybind_y", "J"},
+    {"keybind_x", "K"},
+    {"keybind_left_shoulder", "L"},
+    {"keybind_dpad_up", "Up"},
+    {"keybind_dpad_down", "Down"},
+    {"keybind_back", "Space,Backspace"},
+    {"keybind_start", "Return,X"},
+    {"keybind_rstick_right", "Right"},
+    {"keybind_rstick_up", ""},
+    {"keybind_rstick_down", ""},
+    {"keybind_rstick_left", ""},
+    {"keybind_rstick_press", ""},
+    {"keybind_lstick_up", ""},
+    {"keybind_lstick_down", ""},
+    {"keybind_lstick_left", ""},
+    {"keybind_lstick_right", ""},
+    {"keybind_lstick_press", ""},
+}};
+// The Keyboard page's switch that makes the keyboard's frets strum as they are pressed (the SDK's mnk_tap_target with
+// src/startup.cpp's mnk_tap_sources, the frets): the control it presses when on, the D-pad (strumming). The same on
+// each controller's page for the controllers playing guitar (gamepad_tap_target, gamepad_tap_sources).
+inline constexpr const char* kKeyboardTapTarget = "dpad_down";
+// The whammy bar's row on each controller playing guitar (page_controls.cpp): how far the game reads the bar, and its
+// calibration (the SDK's gamepad_whammy_calibration). A Rock Band guitar's bar is on the right stick's X, as a Guitar
+// Hero guitar's.
+inline constexpr bool kHasWhammy = true;
 // Guitar Hero III's controller layout for a controller playing guitar (the SDK's gamepad_guitar_layout, change 112):
 // a Guitar Hero engine's; false here.
 inline constexpr bool kHasGh3PadLayout = false;
-// The keyboard playing drums (kHasDrums): its keys apart from the guitar's, five and four lanes. Empty: the SDK's.
-inline constexpr std::array<KeyDefault, 0> kDrumKeyboardDefaults{};
-inline constexpr std::array<KeyDefault, 0> kDrumKeyboardDefaultsFourLanes{};
+// The keyboard playing drums (kHasDrums): its keys apart from the guitar's, in the highway's order, a Rock Band kit
+// (pads on B, Y, X and A, the kick pedal on LB): D red, F yellow, J blue, K green, Space the kick; Backspace is
+// Overdrive (Space is the kick); the right stick's arrow off. The others are the guitar's, as the menus' keys. One kit,
+// so the four-lane list is the same (kHasFourLaneDrums off).
+inline constexpr std::array<KeyDefault, 8> kDrumKeyboardDefaults{{
+    {"keybind_b", "D"},
+    {"keybind_y", "F"},
+    {"keybind_x", "J"},
+    {"keybind_right_shoulder", ""},
+    {"keybind_a", "K"},
+    {"keybind_left_shoulder", "Space"},
+    {"keybind_back", "Backspace"},
+    {"keybind_rstick_right", ""},
+}};
+inline constexpr std::array<KeyDefault, 8> kDrumKeyboardDefaultsFourLanes = ::launcher::game::kDrumKeyboardDefaults;
 
 // --- Singing ---
 
 // The Controls tab's microphone and each controller's part (page_controls.cpp, RecompLauncher 3.1): a recording device
 // of the PC as the game's USB microphone (the SDK's usb_microphone_1, recomp change 55) and a controller playing the
-// game's instrument or singing (the SDK's gamepad_device_subtypes, change 56). False: the game has no microphone.
-inline constexpr bool kHasMicrophones = false;
-// The microphone's gain in dB (usb_microphone_1_gain) until the player changes it, and the Microphone's Reset.
+// game's instrument or singing (the SDK's gamepad_device_subtypes, change 56). The game reads the XDK's USB microphone
+// (MicDeviceRequest): with usb_microphone_1 set it opens it, Quickplay's singer gets the song list and the vocal
+// track (local_docs/06). A plain gamepad (XInput subtype 1) is the singer's; src/startup.cpp reports the others as
+// guitars (gamepad_subtype).
+inline constexpr bool kHasMicrophones = true;
+// The microphone's gain in dB (usb_microphone_1_gain) until the player changes it, and the Microphone's Reset: the
+// SDK's 0 (src/startup.cpp writes none) until a play test says otherwise.
 inline constexpr int kMicrophoneGainDefault = 0;
 
 // --- Drums ---
 
-// A controller or the keyboard playing drums (launcher 3.19.1, the Instrument row; the SDK's gamepad_device_subtypes
-// gives it XInput's drum kit subtype, 8), and the Drum kit row's four lanes. Off until this game's drums are checked
-// (a Rock Band kit: four pads and the kick).
-inline constexpr bool kHasDrums = false;
+// A controller or the keyboard playing drums (the Instrument row; the SDK's gamepad_device_subtypes gives it XInput's
+// drum kit subtype, 8), as a Rock Band kit. The Drum kit row (five or four lanes) is a Guitar Hero engine's choice
+// between its kit and Rock Band's: this game has one kit, four pads and a kick pedal, so no row.
+inline constexpr bool kHasDrums = true;
 inline constexpr bool kHasFourLaneDrums = false;
 
 // --- Online ---

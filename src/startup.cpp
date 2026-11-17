@@ -89,6 +89,60 @@ anisotropic_override = 5
 # without it they came out as a mosaic of other data (docs/character-faces.md). About 0.1 core more
 # in a song, 60 FPS kept. "none" = off (the SDK default).
 readback_resolve = "full"
+# Report a controller (and the keyboard's emulated one) as a guitar: the game gives a plain gamepad
+# the vocals, which need a microphone (usb_microphone_1, Rock Band 2 Launcher's Microphone). A real
+# guitar or drum kit keeps its own kind; the launcher's Instrument row sets a controller to sing or
+# drum (gamepad_device_subtypes). 8 = drum kit, 0 = the SDK default (a gamepad).
+gamepad_subtype = 6
+# An Xbox 360 guitar reads its whammy bar half pressed until the bar first moves: at rest until then.
+guitar_whammy_rest = true
+# A controller or the keyboard playing guitar: the whammy bar at rest while the right stick is centred
+# (or its keys are up), and pressed as far as the stick goes from the centre (a Rock Band guitar's bar
+# rests at one end of the right stick's X; the stick's own 0 would be the bar held half way).
+gamepad_whammy_rest = true
+# Start pressed on a second controller: the game asks that controller to sign in, and only the first
+# has a profile. The sign-in UI closes as when the player cancels it (the Guitar Hero games waited for
+# that controller's profile forever with the SDK default).
+signin_ui_cancel = true
+# The other controllers are the profile's guests, as on the console (Name (1)): signed in, with no
+# saves or settings of their own.
+signin_guests = true
+# The keyboard as a guitar (with mnk_mode; Rock Band 2 Launcher's Keyboard page changes them): the
+# frets on D, F, J, K and L (green, red, yellow, blue, orange: A, B, Y, X, LB), strumming on the up and
+# down arrows (the D-pad), Overdrive on Space or Backspace (Back), Start on Enter or X, the whammy bar
+# on the right arrow (the right stick). The sticks' other keys are off: W A S D, F and K would move them
+# with the frets.
+keybind_a = "D"
+keybind_b = "F"
+keybind_y = "J"
+keybind_x = "K"
+keybind_left_shoulder = "L"
+keybind_dpad_up = "Up"
+keybind_dpad_down = "Down"
+keybind_back = "Space,Backspace"
+keybind_start = "Return,X"
+keybind_rstick_right = "Right"
+keybind_rstick_up = ""
+keybind_rstick_down = ""
+keybind_rstick_left = ""
+keybind_rstick_press = ""
+keybind_lstick_up = ""
+keybind_lstick_down = ""
+keybind_lstick_left = ""
+keybind_lstick_right = ""
+keybind_lstick_press = ""
+# The keyboard's frets strum as they are pressed with mnk_tap_target = "dpad_down" (the launcher's
+# switch), frets pressed within mnk_tap_window_ms of each other making one chord: one strum. Empty: off,
+# the arrows strum.
+mnk_tap_sources = "a,b,y,x,lb"
+mnk_tap_target = ""
+# The same for a controller playing guitar (its frets A, B, Y, X and LB) with gamepad_tap_target =
+# "dpad_down" (the launcher's switch on the controller's page).
+gamepad_tap_sources = "a,b,y,x,lb"
+gamepad_tap_target = ""
+# The SDK's developer keys (F3 the debug overlay, F4 its settings window, ` the console) do nothing, so
+# that the keyboard can play with them.
+debug_hotkeys = false
 )";
 
 uint32_t Crc32(const std::vector<char>& data) {
