@@ -18,3 +18,17 @@
 [[midasm_hook]]
 address = 0x826BC0A0   # mflr r12 (entry of sub_826BC0A0: a check of a wait for the GPU, its condition still false)
 name = "RB2GpuWaitHook"
+
+# D3D's fence stamps in the header of the vertex or index buffer SetStreamSource or SetIndices unbinds, written through
+# the view of physical memory the page watches do not protect (src/fence_stamps.cpp, docs/fence-stamps.md); true skips
+# the game's store. rb2_fence_stamps_unwatched = false stores as the game does.
+[[midasm_hook]]
+address = 0x826B7180   # stw r11,8(r28) (sub_826B70F0, SetStreamSource), then b 0x826B71D8
+name = "RB2StreamFenceHook"
+registers = ["r11", "r28"]
+jump_address_on_true = 0x826B71D8
+[[midasm_hook]]
+address = 0x826B723C   # stw r11,8(r30) (sub_826B7210, SetIndices), then b 0x826B7294
+name = "RB2IndicesFenceHook"
+registers = ["r11", "r30"]
+jump_address_on_true = 0x826B7294

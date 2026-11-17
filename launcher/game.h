@@ -85,7 +85,7 @@ inline constexpr const char* kReleasesPage = "";
 // nothing of NativeXRenderer.
 inline constexpr bool kHasNativeXRenderer = GAME_HAS_NATIVE_X_RENDERER;
 // The renderer chosen until the player picks one (an options file without native_x_renderer): NativeXRenderer once a
-// full play test has gone through it (as in POTCAWE, its D56), the Xenos path until then.
+// full play test has gone through it (as in POTCAWE, its D56), the Xenos path until then (docs/native-x-renderer-rb2.md).
 inline constexpr bool kNativeXRendererDefault = false;
 // The upscaling row's AMD FSR 3.1 and NVIDIA DLSS (NativeXRenderer's D47-D49, D116: the main 3D view rebuilt from
 // several frames; RecompLauncher 3.6, 3.9): only for a game whose hooks mark its views (native_x_renderer::BeginView

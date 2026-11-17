@@ -1,0 +1,71 @@
+# NativeXRenderer in Rock Band 2
+
+The game's side of NativeXRenderer (`native_x_renderer/`, the library that hooks a game's Direct3D calls and draws on
+the host with Vulkan). The hooks and the profile are in [`src/native_x_renderer_rb2.cpp`](../src/native_x_renderer_rb2.cpp);
+the library's checklist is `native_x_renderer/docs/integrating-a-game.md`.
+
+**Status (2026-11-16):** NativeXRenderer draws the title, the menus, the song list and songs as the Xenos path does
+(screenshots compared at the same spots at 1x; also run at 2x), the characters' faces and instruments included; 60 FPS. The
+observer matches every draw call. **The Xenos path stays the default** (`kNativeXRendererDefault` in
+`launcher/game.h`) until a full play test; the launcher's renderer card or `--native_x_renderer=true` turns it on.
+
+## The addresses
+
+- The game links the XDK Direct3D library of 2.0.7645 at about `0x826B0000`-`0x826D9xxx`. No mapped game had this XDK;
+  each function was paired with GH Metallica's (2.0.7978) by instruction similarity and read in this executable.
+- **The device layout** is GH Metallica's for the draw flush (the dirty masks, the constants, the fetch and bool/loop
+  constants, the seven register groups, the fence `+10908`, the write-back block `+10896`, the flags `+10940`). The
+  block of current objects is 8 bytes lower (index buffer `+12436` ... tile rectangles `+12752`), the vertex declaration
+  4 lower (`+11820`); the inline draw's end is `+13444`. The resource objects are GH Metallica's.
+- EndVertices (`sub_826BE568`) is not hooked: the profile's `inline_draw_end` commits the engine's BeginVertices and
+  BeginIndexedVertices draws and DrawVerticesUP's inline end.
+- `TextureLock` (`sub_826B3B10`, the library's common texture lock) is hooked for the faces (below).
+
+## The frame
+
+The 3D scene is drawn outside any tiling (a clear, about 165 draws into a 1280x720 target, a depth and a color resolve).
+The final composite (the scene, the HUD, the note highway, the menus) is a tiled pass: **two tiles side by side**,
+640x720 each, 2x MSAA, which EndTiling resolves into the front buffer. NativeXRenderer draws a tiled pass once into
+targets of the whole image (its D60); this game's pass needed four library changes (`native_x_renderer/docs/decisions.md`):
+
+| | What the game does | The library |
+|---|---|---|
+| D167 | EndTiling resolves the tiles into the front buffer itself | one copy of the whole area (black screen before) |
+| D168 | The tile surface's pitch is 640, the tile's width | the scissor clamped to the host target, not the pitch (only the left half before) |
+| D169 | The song list's rows and panel are rendered to 256x256 and 256x512 textures inside the tiled pass | a surface smaller than a tile keeps its own size |
+| D170 | BeginTiling clears the first tile itself, depth included | that clear clears the whole pass (the song list's panels and the score meter missing before: their depth test failed) |
+
+## The faces and instruments
+
+The game builds its characters' faces and its instruments' finishes on the GPU and locks the resolved textures
+read-only (`sub_82610690`) to read them on the CPU at a song's load ([character-faces.md](character-faces.md): the Xenos
+path needs `readback_resolve = "full"` for the same reason). NativeXRenderer keeps resolves on the host, so it copies a
+resolve back into guest memory when the game locks its texture (D171): 12 textures at a song's load, 0.25-2.4 ms each
+at 1x, up to 4.2 ms at 2x; none while playing. `native_x_renderer_read_back_locks = false` turns it off (the faces then
+show colored noise).
+
+## D3D's fence stamps
+
+`src/fence_stamps.cpp`, [fence-stamps.md](fence-stamps.md): in a song, about 15 buffer copies a frame instead of 27.
+
+## Measured
+
+A song at 1280x720, 60 FPS on both paths (RTSS), the process's CPU over 15 s (`threadcpu.ps1`):
+
+| | Cores | Busiest threads |
+|---|---|---|
+| Xenos path | 0.48 | GPU Commands 20 %, main 11 % |
+| NativeXRenderer | 0.40 | main 12 %, NativeXRenderer 9 %, GPU Commands 1 % |
+
+The renderer's own CPU time is about 1.2 ms a frame in songs. At 2x (2560x1440 in a 3440x1440 screen) 60 FPS.
+
+## Not done yet
+
+- Antialiasing: the profile names no scene resolve (`scene_resolve_caller`), so the launcher's FXAA and SMAA do nothing.
+  DLSS and FSR 3.1 need the game's views marked (`kHasDlaa` false).
+- A pipeline list (the first run compiles at its draws), the shadow quality row.
+- A full play test (every instrument, the Rocker Maker, the tour), then NativeXRenderer as the default.
+
+## Turning it off
+
+`--native_x_renderer=false`, or the launcher's Xenos card: the Xenos path draws.

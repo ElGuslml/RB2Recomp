@@ -11,6 +11,9 @@
 #include <rex/system/kernel_state.h>
 #include <rex/system/xthread.h>
 
+#include <native_x_renderer/native_x_renderer.h>
+
+#include "native_x_renderer_rb2.h"
 #include "options.h"
 #include "project.h"
 #include "startup.h"
@@ -53,29 +56,32 @@ class Rb2App : public rex::ReXApp {
     rb2::EnsureDefaultConfig(exe_dir / GAME_CONFIG);
     if (!rex::ReXApp::SetupEnvironment()) return false;
     REXLOG_INFO("[startup] User data: {}", user_data_root().string());
-    if (!rex::cvar::Query<bool>("achievements_cache_only") && !rb2::CheckGameFiles(game_data_root())) return false;
+    REXLOG_INFO("[startup] {}", native_x_renderer::Describe());
+    if (!rex::cvar::Query<bool>("achievements_cache_only") && !native_x_renderer::ToolModeRequested() &&
+        !rb2::CheckGameFiles(game_data_root())) {
+      return false;
+    }
     rb2::LoadLauncherOptions(exe_dir / GAME_OPTIONS, rb2::GpuPluginPath());
     return true;
   }
 
-  // NativeXRenderer's tool modes (D129: the launcher's "Compiling shaders", the developers' pipeline list), once the game
-  // has a pipeline list: run instead of the game, after the options above (SDK recomp change 74). SetupEnvironment's
-  // game files check is skipped for them too (`&& !native_x_renderer::ToolModeRequested()`).
-  //   bool OnToolMode() override {
-  //     if (!native_x_renderer::ToolModeRequested()) return false;
-  //     native_x_renderer::RunToolMode(rb2::NativeXRendererProfile(), game_data_root(), cache_root());
-  //     return true;
-  //   }
+  // NativeXRenderer's tool modes (D129: the launcher's "Compiling shaders", the developers' pipeline list): run instead
+  // of the game, after the options above (SDK recomp change 74).
+  bool OnToolMode() override {
+    if (!native_x_renderer::ToolModeRequested()) return false;
+    native_x_renderer::RunToolMode(rb2::NativeXRendererProfile(), game_data_root(), cache_root());
+    return true;
+  }
 
-  // Window title (the SDK sets "<app name> <SDK build stamp>"). NativeXRenderer is initialized here too, before
-  // the guest starts, once the game has its side (native_x_renderer/docs/integrating-a-game.md, step 2):
-  //   native_x_renderer::Initialize(rb2::NativeXRendererProfile(),
-  //                                 runtime() ? runtime()->graphics_system() : nullptr, window(),
-  //                                 runtime() ? runtime()->cache_root() : std::filesystem::path());
+  // Window title (the SDK sets "<app name> <SDK build stamp>"), then NativeXRenderer, before the guest starts: its
+  // hooks (src/native_x_renderer_rb2.cpp) are pass-throughs until it is initialized.
   void OnPostSetup() override {
     if (window()) {
       window()->SetTitle(GAME_TITLE);
     }
+    native_x_renderer::Initialize(rb2::NativeXRendererProfile(),
+                                  runtime() ? runtime()->graphics_system() : nullptr, window(),
+                                  runtime() ? runtime()->cache_root() : std::filesystem::path());
   }
 
   // On exit, log whether the game asked to launch another executable.

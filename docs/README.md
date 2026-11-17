@@ -11,3 +11,5 @@ the symptom, the cause, the fix and how to turn the fix off, so that you can che
 | [character-faces.md](character-faces.md): the band's faces as a mosaic of colored noise (textures the game builds on the GPU and reads back) | Fixed (`readback_resolve = "full"` in `src/startup.cpp`) |
 | [xenos-render-scale.md](xenos-render-scale.md): the launcher's render scale above 1x gave no sharper image on the Xenos path, only more GPU work | Changed (`src/options.cpp`: 1x on the Xenos path) |
 | [instruments.md](instruments.md): a controller or the keyboard as a guitar or drums, the PC's microphone for the vocals | Set up (`src/startup.cpp`, `launcher/game.h`) |
+| [native-x-renderer-rb2.md](native-x-renderer-rb2.md): NativeXRenderer, the native renderer, draws the game (its tiled final image, the faces the game reads back) | Working, off by default (`src/native_x_renderer_rb2.cpp`; the launcher's renderer card) |
+| [fence-stamps.md](fence-stamps.md): the graphics library's fence stamps made the renderers copy and compare memory every frame | Fixed (`src/fence_stamps.cpp`) |
