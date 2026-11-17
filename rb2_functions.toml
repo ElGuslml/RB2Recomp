@@ -47,3 +47,14 @@ registers = ["r31", "f31"]
 address = 0x821E3AC4   # lis r11,-32256 (sub_821E3A58, after lfs f0,336(r11): the look's emulate_fps)
 name = "RB2LowFpsHook"
 registers = ["f0"]
+
+# Frame rates above 60 (src/framerate.cpp, docs/frame-rate.md): the camera shake (sub_82328590) given the rate it is
+# called at. CharHair::Poll and HelpBarPanel's slots are REX_HOOK_RAW there.
+[[midasm_hook]]
+address = 0x823285FC   # fcmpu cr6,f1,f29 (a random number against the kick's chance a call, f29)
+name = "RB2ShakeKickHook"
+registers = ["f29"]
+[[midasm_hook]]
+address = 0x823287C4   # lwz r8,332(r31) (after fdivs f30,f31,f0: the spring's step, 60 / fps)
+name = "RB2ShakeStepHook"
+registers = ["f30"]

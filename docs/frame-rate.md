@@ -14,13 +14,26 @@ clocks are real time: a song's time comes from its audio, the band and the crowd
 What counts frames instead of time is corrected where it is found:
 - The venues' film frame rate (the screen effects' "Film frame rate", `docs/screen-effects.md`) holds the stage for
   `120 / fps` frames, 24 a second at 60 frames a second only: it is given `fps × 60 / rate`, so it stays 24 at any rate
-  (at 120 FPS the stage was drawn 120 times in 600 frames, 24 a second, as at 60). It is off by default.
+  (at 120 FPS the stage was drawn 120 times in 600 frames, 24 a second, as at 60). It is off by default. While it
+  holds the stage the characters are not updated either, and the hair and the camera shake below take the look's rate
+  as theirs.
+- The characters' hair (`CharHair::Poll`, `sub_823E06E8`): one simulation step a frame, its stiffness and friction
+  applied per step. It is run once per 1/60 s of frames (half the frames at 120 FPS). With the film frame rate off it
+  is given 60 steps a second, not the look's 24: the characters are then updated in every frame, and in the looks with
+  a film rate the hair moved 2.5 times too fast, at 60 FPS too.
+- The camera shake of some shots (`sub_82328590`): its spring steps by 60 / fps a call and kicks with a fixed chance a
+  call. Both are given the rate it is really called at (two `[[midasm_hook]]`s, `0x823285FC` and `0x823287C4`).
+- The menus' button legend (HelpBarPanel, `sub_824DFFF8` for each of its 9 slots): its icons switch after a number of
+  calls and fade by a step a call. Each slot is run once per 1/60 s of frames.
 
-Known to count frames, not corrected yet (a read of the code, 2026-11-17): the characters' hair physics (one
-simulation step a frame, twice as fast at 120), the camera shake of some shots, the menus' button legend (its icons
-cycle and fade per frame), the vocals' detection of a sung wobble (3 to 8 frames), the lens flares' fades and the
-sustained notes' tail fading. Everything else the read covered (songs, the band's animation, particles, lights,
-whammy, Overdrive, the HUD's meters) is real time.
+Checked at 60 and 120 FPS by counting the calls (a temporary probe): the hair 420 steps a second of 420 calls at 60
+(7 characters' hair) and 360 of 720 at 120 (6), the legend's slots 540 steps a second at both, the shake's step 1.0 at
+60 and 0.5 at 120.
+
+Known to count frames, not corrected yet (a read of the code, 2026-11-17): the vocals' detection of a sung wobble (3 to
+8 frames), the lens flares' fades, the sustained notes' tail fading; likely the trails and the lag calibration's one
+frame. Everything else the read covered (songs, the band's animation, particles, lights, whammy, Overdrive, the HUD's
+meters) is real time.
 
 ## Measured
 
