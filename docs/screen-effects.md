@@ -1,8 +1,9 @@
 # Screen effects that can be turned off
 
 **What.** Six of the game's post-processing effects can be turned off one by one in Rock Band 2 Launcher (Settings >
-Graphics, the screen effects) or with their cvars in `rb2.toml`: all on by default, as on the console. They are turned
-off in the game, so with both renderers.
+Graphics, the screen effects) or with their cvars in `rb2.toml`: on by default as on the console, but the film frame
+rate, off by default (Gustavo, 2026-11-16: the stage as smooth as the note highway). They are turned off in the game,
+so with both renderers.
 
 | Switch | Cvar | What it is |
 |---|---|---|
@@ -33,6 +34,7 @@ stage in every frame), 60 FPS either way.
 
 **Note.** With the color looks off, the grey image while the band is failing and Overdrive's look are gone too: they
 are looks as well. The film frame rate off draws the stage in every frame: more work for the processor and the
-graphics card.
+graphics card. With the film frame rate on and the game above 60 FPS (`docs/frame-rate.md`), the look's rate is scaled
+to the frame rate, so the stage stays at 24 a second.
 
 **Turning them on again.** The switches in the launcher, or `rb2_fx_<effect> = true`.

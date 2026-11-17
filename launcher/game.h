@@ -84,9 +84,9 @@ inline constexpr const char* kReleasesPage = "";
 // internal resolution, antialiasing and image format. False: the game is drawn by Xenos only, and the launcher says
 // nothing of NativeXRenderer.
 inline constexpr bool kHasNativeXRenderer = GAME_HAS_NATIVE_X_RENDERER;
-// The renderer chosen until the player picks one (an options file without native_x_renderer): NativeXRenderer once a
-// full play test has gone through it (as in POTCAWE, its D56), the Xenos path until then (docs/native-x-renderer-rb2.md).
-inline constexpr bool kNativeXRendererDefault = false;
+// The renderer chosen until the player picks one (an options file without native_x_renderer): NativeXRenderer, since
+// Gustavo's play test went through it (2026-11-16; as POTCAWE after its D56; docs/native-x-renderer-rb2.md).
+inline constexpr bool kNativeXRendererDefault = true;
 // The upscaling row's AMD FSR 3.1 and NVIDIA DLSS (NativeXRenderer's D47-D49, D116: the main 3D view rebuilt from
 // several frames; RecompLauncher 3.6, 3.9): only for a game whose hooks mark its views (native_x_renderer::BeginView
 // and EndViewGeometry, as POTCAWE's). Without them DLSS never runs; false: FSR 1 and NIS only.
@@ -100,13 +100,13 @@ inline constexpr bool kHasDlaa = false;
 inline constexpr bool kShadowQuality = kHasNativeXRenderer && false;
 
 // The Graphics page's frame rate row: kFrameRateCvar's choices (game_types.h's FrameRate) and the value without the
-// key. A boolean cvar (kFrameRateIsBool: the values are 0 and 1, as
-// src/framerate.cpp's 60 FPS) or a number (the emulated vblank's rate, video_mode_refresh_rate, which some games
-// follow). A rate above 60 is offered only where the monitor reaches it, and marked experimental.
+// key. Here src/framerate.cpp's rb2_frame_rate, the frame rate itself: 60 as on the console, above it the emulated
+// vblank's rate (src/options.cpp), which the game follows at its own speed. A rate above 60 is offered only where the
+// monitor reaches it, and marked experimental.
 inline constexpr const char* kFrameRateCvar = GAME_FRAME_RATE_CVAR;
-inline constexpr bool kFrameRateIsBool = true;
-inline constexpr std::array<FrameRate, 2> kFrameRates{{{0, 30}, {1, 60}}};
-inline constexpr int kFrameRateDefault = 0;
+inline constexpr bool kFrameRateIsBool = false;
+inline constexpr std::array<FrameRate, 6> kFrameRates{{{60, 60}, {120, 120}, {144, 144}, {160, 160}, {165, 165}, {240, 240}}};
+inline constexpr int kFrameRateDefault = 60;
 
 // The Xenos path's MSAA turned off (src/msaa.cpp): the Graphics page's antialiasing row with Xenos, the game's own
 // antialiasing (its label, "2× MSAA") or none.
@@ -130,15 +130,16 @@ inline constexpr std::array<Language, 0> kLanguages{};
 // Switches of the game's own (src/), each a boolean cvar with a row in the Settings tab (game_types.h's Toggle:
 // {cvar, default, group, needs}; ToggleGroup::kScreenEffects puts it under Graphics); their titles, hints and help are
 // game.cpp's (GameTexts::toggles and toggle_help, in this order). The game's screen effects (src/screen_fx.cpp,
-// docs/screen-effects.md), all on as on the console: the bloom, the depth of field, the venues' color looks, the film
-// grain, the trails and the looks' emulated low frame rate.
+// docs/screen-effects.md): the bloom, the depth of field, the venues' color looks, the film grain and the trails, on as
+// on the console, and the looks' emulated film frame rate, off: the stage at the full frame rate, as the note highway
+// (Gustavo, 2026-11-16).
 inline constexpr std::array<Toggle, 6> kToggles{{
     {"rb2_fx_bloom", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_depth_of_field", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_color", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_grain", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_trails", true, ToggleGroup::kScreenEffects},
-    {"rb2_fx_low_fps", true, ToggleGroup::kScreenEffects},
+    {"rb2_fx_low_fps", false, ToggleGroup::kScreenEffects},
 }};
 
 // Whether some switch is in `group`.

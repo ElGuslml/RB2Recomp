@@ -6,8 +6,8 @@ the library's checklist is `native_x_renderer/docs/integrating-a-game.md`.
 
 **Status (2026-11-16):** NativeXRenderer draws the title, the menus, the song list and songs as the Xenos path does
 (screenshots compared at the same spots at 1x; also run at 2x), the characters' faces and instruments included; 60 FPS. The
-observer matches every draw call. **The Xenos path stays the default** (`kNativeXRendererDefault` in
-`launcher/game.h`) until a full play test; the launcher's renderer card or `--native_x_renderer=true` turns it on.
+observer matches every draw call. **The default renderer** since Gustavo's play test (2026-11-16,
+`kNativeXRendererDefault` in `launcher/game.h`): a launcher without a renderer chosen draws with it.
 
 ## The addresses
 
@@ -83,7 +83,6 @@ The renderer's own CPU time is about 1.2 ms a frame in songs. At 2x (2560x1440 i
 
 - DLSS and FSR 3.1 need the game's views marked (`kHasDlaa` false); the shadow quality row.
 - The pipeline list from a full play (now from the menus and three songs).
-- A full play test (every instrument, the Rocker Maker, the tour), then NativeXRenderer as the default.
 
 ## Turning it off
 

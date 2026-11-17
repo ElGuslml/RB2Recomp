@@ -26,6 +26,8 @@
 #include <rex/logging.h>
 #include <rex/ppc/context.h>
 
+#include "framerate.h"
+
 #include <array>
 #include <atomic>
 #include <cstdint>
@@ -43,9 +45,10 @@ REXCVAR_DEFINE_BOOL(rb2_fx_grain, true, "RB2", "Screen effects: the film grain o
 REXCVAR_DEFINE_BOOL(rb2_fx_trails, true, "RB2",
                     "Screen effects: the trails, ghost images left behind what moves (the venues' video looks); "
                     "false = off");
-REXCVAR_DEFINE_BOOL(rb2_fx_low_fps, true, "RB2",
+REXCVAR_DEFINE_BOOL(rb2_fx_low_fps, false, "RB2",
                     "Screen effects: the emulated film frame rate of the venues' looks (the stage's picture updated "
-                    "about 24 times a second); false = the full frame rate, the stage drawn in every frame");
+                    "about 24 times a second, as on the console); false (the default) = the full frame rate, the "
+                    "stage drawn in every frame as the note highway");
 
 namespace {
 
@@ -164,7 +167,14 @@ REX_HOOK_RAW(sub_822F7CC0) {
   base[dof + kDofEnabled] = enabled;
 }
 
-// 0x821E3AC4 (sub_821E3A58, after lfs f0,336(r11)): the selected look's emulated frame rate.
+// 0x821E3AC4 (sub_821E3A58, after lfs f0,336(r11)): the selected look's emulated frame rate. Off, 0. On, scaled to the
+// vertical blank's rate: sub_821E3970 holds the stage for 120 / fps frames, alternating 2 and 3 for 24, which is 24 a
+// second at 60 frames a second only (src/framerate.cpp).
 void RB2LowFpsHook(PPCRegister& f0) {
-  if (!REXCVAR_GET(rb2_fx_low_fps)) f0.f64 = 0.0;
+  if (!REXCVAR_GET(rb2_fx_low_fps)) {
+    f0.f64 = 0.0;
+    return;
+  }
+  const double rate = rb2::VblankRate();
+  if (f0.f64 > 0.0 && rate > 60.0) f0.f64 *= 60.0 / rate;
 }

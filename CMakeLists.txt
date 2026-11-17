@@ -67,6 +67,7 @@ set(RB2_SOURCES
     src/ark.cpp
     src/boot.cpp
     src/fence_stamps.cpp
+    src/framerate.cpp
     src/gpu_wait.cpp
     src/main.cpp
     src/native_x_renderer_rb2.cpp

@@ -96,8 +96,8 @@ these recompilations) with this game's profile, texts, colors and art in `launch
 
 NativeXRenderer (`native_x_renderer/`, a submodule: a native renderer that hooks the game's Direct3D calls and draws
 with Vulkan) draws this game when the launcher's NativeXRenderer card is chosen or with `--native_x_renderer=true`
-(`src/native_x_renderer_rb2.cpp`, [docs/native-x-renderer-rb2.md](docs/native-x-renderer-rb2.md)); the Xenos path is
-the default until it has been played through.
+(`src/native_x_renderer_rb2.cpp`, [docs/native-x-renderer-rb2.md](docs/native-x-renderer-rb2.md)): the default
+renderer; the launcher's Xenos card draws with the SDK's.
 
 ## Credits
 

@@ -21,7 +21,7 @@
 // The launcher rows and the options a game turns on once it has the feature (as KameoRecomp, GRAWRecomp and
 // POTCAWERecomp did, in this order):
 // - 60 FPS: the cvar of src/framerate.cpp's option (for example "rb2_60fps"); "" = no row.
-#define GAME_FRAME_RATE_CVAR ""
+#define GAME_FRAME_RATE_CVAR "rb2_frame_rate"
 // - Ultrawide: the cvar of src/widescreen.cpp's option, the game's cameras widened for a screen wider than 16:9
 //   (for example "rb2_ultrawide"); "" = no row. On the Xenos path the image is then stretched over the screen
 //   (present_letterbox = false, src/options.cpp).
