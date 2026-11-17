@@ -9,7 +9,14 @@
 
 #include "native_x_renderer_rb2.h"
 
+#include "ark.h"
+
 #include <native_x_renderer/hooks.h>
+
+#include <cstdint>
+#include <filesystem>
+#include <functional>
+#include <vector>
 
 // Draws. DrawVerticesUP (sub_826BE000, 5 engine sites) calls BeginVertices and commits its packets inline
 // ([dev+48] = [dev+13444]); EndVertices (sub_826BE568) is that same store, called by the engine's own pair after
@@ -127,6 +134,22 @@ const native_x_renderer::Profile& NativeXRendererProfile() {
     o.surface_height_minus_one = {3, 15};
     o.buffer_address = 24;
     o.buffer_size = 28;
+    // Antialiasing (FXAA, SMAA: D41). The scene renderer (sub_82610094's caller chain) draws the 3D scene into the
+    // 1280x720 target 0x414255d0 and resolves its depth (0x8260C9A4) and then its color (0x8260C9D4, flags 0x300); a
+    // full-screen pass (the post-processing with the film grain, which also reads the previous frame's result) draws
+    // over it and is resolved at 0x8260CA24; the tiled composite then draws the HUD, the highway and the menus over that.
+    // The color copy before the post-processing is antialiased: the grain is not taken for edges. Once a frame, only in
+    // frames with a 3D scene (the loading screens have none).
+    p.scene_resolve_caller = 0x8260C9D4;
+    // The pipeline list (D129, D136): the game's compiled shaders are one file in its archives, ./xbox_shaders in
+    // main_xbox_0.ark, 5.3 MB stored as it is: 4,142 XDK shader containers (2,071 vertex, 2,071 pixel, compiler 0x11).
+    // NativeXRenderer does not read ARKs; the game's reader hands it the file (src/ark.cpp).
+    p.title_id = 0x45410869;
+    p.read_shader_archives = [](const std::filesystem::path& game_data_root,
+                                const std::function<void(const uint8_t* data, size_t size)>& add) {
+      std::vector<uint8_t> shaders;
+      if (rb2::ReadArkFile(game_data_root, "./xbox_shaders", shaders)) add(shaders.data(), shaders.size());
+    };
     return p;
   }();
   return profile;

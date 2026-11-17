@@ -44,6 +44,20 @@ resolve back into guest memory when the game locks its texture (D171): 12 textur
 at 1x, up to 4.2 ms at 2x; none while playing. `native_x_renderer_read_back_locks = false` turns it off (the faces then
 show colored noise).
 
+## Antialiasing
+
+FXAA and SMAA (`native_x_renderer_antialiasing`, SMAA by default; the launcher's antialiasing row) are applied to the
+copy of the 3D scene before the game's post-processing: the profile's `scene_resolve_caller = 0x8260C9D4`, the scene
+renderer's color resolve of the 1280x720 scene target (flags `0x300`), once a frame in every frame with a 3D scene (the
+menus' venue, songs; none in the loading screens). The post-processing that follows (the film grain, a blend with the
+previous frame's image, resolved at `0x8260CA24`) is not antialiased, so its grain is not taken for edges, and the
+HUD, the highway and the menus are drawn after it, sharp. Checked: applied 600 times in 600 frames with each, 60 FPS.
+
+## Pipeline list
+
+`45410869.pipelines.list` ([compiling-shaders.md](compiling-shaders.md)): the game's shaders are read out of its archive
+(`xbox_shaders` in `main_xbox_0.ark`) by `src/ark.cpp` for the profile's `read_shader_archives`; `title_id` 0x45410869.
+
 ## D3D's fence stamps
 
 `src/fence_stamps.cpp`, [fence-stamps.md](fence-stamps.md): in a song, about 15 buffer copies a frame instead of 27.
@@ -61,9 +75,8 @@ The renderer's own CPU time is about 1.2 ms a frame in songs. At 2x (2560x1440 i
 
 ## Not done yet
 
-- Antialiasing: the profile names no scene resolve (`scene_resolve_caller`), so the launcher's FXAA and SMAA do nothing.
-  DLSS and FSR 3.1 need the game's views marked (`kHasDlaa` false).
-- A pipeline list (the first run compiles at its draws), the shadow quality row.
+- DLSS and FSR 3.1 need the game's views marked (`kHasDlaa` false); the shadow quality row.
+- The pipeline list from a full play (now from the menus and three songs).
 - A full play test (every instrument, the Rocker Maker, the tour), then NativeXRenderer as the default.
 
 ## Turning it off
