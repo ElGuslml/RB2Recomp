@@ -65,6 +65,7 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${RB2_SOURCES_MA
 # Sources
 set(RB2_SOURCES
     src/boot.cpp
+    src/gpu_wait.cpp
     src/main.cpp
     src/options.cpp
     src/song_key.cpp

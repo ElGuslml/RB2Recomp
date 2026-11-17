@@ -10,3 +10,11 @@
 # Reached only by tail calls (the first codegen's UnresolvedCall errors, 2026-11-15):
 0x8264A330 = {}   # a leaf after the previous function's final b; the getter at 0x82647130 (lbz r3,14(r3)) branches to it
 0x82698380 = {}   # a one-instruction thunk (b 0x82697FE0); the this-adjusting thunk at 0x826993C0 (addi r3,r3,-16) branches to it
+
+# The game's waits for the GPU without spinning (src/gpu_wait.cpp, docs/cpu-gpu-waits.md): the D3D library's six
+# waits (the present sub_826C6660, the fence sub_826C88D8, sub_826C7B60, sub_826C7BF8, sub_826CC700, sub_826CC928) call
+# sub_826BC0A0 for every check while their condition is false; the main thread kept a core at 99 % there.
+# rb2_gpu_wait_sleep_us = 0 turns it off.
+[[midasm_hook]]
+address = 0x826BC0A0   # mflr r12 (entry of sub_826BC0A0: a check of a wait for the GPU, its condition still false)
+name = "RB2GpuWaitHook"

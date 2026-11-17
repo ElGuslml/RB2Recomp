@@ -7,3 +7,4 @@ the symptom, the cause, the fix and how to turn the fix off, so that you can che
 |---|---|
 | [boot-exception-filter.md](boot-exception-filter.md): the game closed at its start (a deliberate write to address 0 that the console turns into the start of the main loop) | Fixed (`src/boot.cpp`) |
 | [song-audio-key.md](song-audio-key.md): some songs never finished loading, their previews silent (the encrypted audio's key) | Fixed (`src/song_key.cpp`, SDK `XeKeysSetKey` / `XeKeysAesCbc`) |
+| [cpu-gpu-waits.md](cpu-gpu-waits.md): a core at 99 % at all times (the graphics library's waits for the GPU) | Fixed (`src/gpu_wait.cpp`) |
