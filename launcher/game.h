@@ -129,8 +129,17 @@ inline constexpr std::array<Language, 0> kLanguages{};
 
 // Switches of the game's own (src/), each a boolean cvar with a row in the Settings tab (game_types.h's Toggle:
 // {cvar, default, group, needs}; ToggleGroup::kScreenEffects puts it under Graphics); their titles, hints and help are
-// game.cpp's (GameTexts::toggles and toggle_help, in this order).
-inline constexpr std::array<Toggle, 0> kToggles{};
+// game.cpp's (GameTexts::toggles and toggle_help, in this order). The game's screen effects (src/screen_fx.cpp,
+// docs/screen-effects.md), all on as on the console: the bloom, the depth of field, the venues' color looks, the film
+// grain, the trails and the looks' emulated low frame rate.
+inline constexpr std::array<Toggle, 6> kToggles{{
+    {"rb2_fx_bloom", true, ToggleGroup::kScreenEffects},
+    {"rb2_fx_depth_of_field", true, ToggleGroup::kScreenEffects},
+    {"rb2_fx_color", true, ToggleGroup::kScreenEffects},
+    {"rb2_fx_grain", true, ToggleGroup::kScreenEffects},
+    {"rb2_fx_trails", true, ToggleGroup::kScreenEffects},
+    {"rb2_fx_low_fps", true, ToggleGroup::kScreenEffects},
+}};
 
 // Whether some switch is in `group`.
 constexpr bool HasToggles(ToggleGroup group) {

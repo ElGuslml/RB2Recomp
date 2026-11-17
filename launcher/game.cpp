@@ -1,7 +1,8 @@
-// This game's own texts (game.h): the Instruments page's words (a controller's two parts, the keyboard's strum
-// switch) and the guitar's and the drums' functions on the Keyboard and Gamepad pages, in the launcher's languages
-// (English, German, French, Spanish, Italian). The first run's screens are the launcher's own. GH Warriors of Rock's,
-// with Rock Band's words: Overdrive, a kit of four pads and a kick pedal (no cymbals in Rock Band 2).
+// This game's own texts (game.h): the screen effects' switches, the Instruments page's words (a controller's two
+// parts, the keyboard's strum switch) and the guitar's and the drums' functions on the Keyboard and Gamepad pages, in
+// the launcher's languages (English, German, French, Spanish, Italian). The first run's screens are the launcher's own.
+// GH Warriors of Rock's, with Rock Band's words: Overdrive, a kit of four pads and a kick pedal (no cymbals in Rock
+// Band 2).
 
 #include "game.h"
 
@@ -13,7 +14,22 @@ const GameTexts& GameTextsFor(uint32_t language) {
   static const GameTexts kEnglish{
       .welcome_title = nullptr,
       .welcome_text = nullptr,
-      .toggles = {},
+      .toggles = {
+          "Bloom", "The glow around lights and bright surfaces.",
+          "Depth of field", "The background blurred in some camera shots.",
+          "Color looks", "The venues' black and white, sepia, negative and tinted looks.",
+          "Film grain", "The grain over the image.",
+          "Trails", "Ghost images left behind what moves, in some looks.",
+          "Film frame rate", "Some looks update the stage only about 24 times a second.",
+      },
+      .toggle_help = {
+          "The halo of light around the stage's lights and the brightest surfaces. Off, the image is sharper and flatter.",
+          "Blurs the background in some camera shots, as a camera's lens does. Off, everything stays sharp.",
+          "The looks the venues switch between during a song: black and white, sepia, photo negative, photocopy, posterized colors, tints and stronger contrast. Off, the scene keeps its own colors; the grey image while the band is failing and Overdrive's look go with them.",
+          "A fine grain over the image, as on film or old video.",
+          "Some looks leave fading copies of what moves behind it, as an old video camera does. Off, there are no trails.",
+          "Some looks show the stage as film does: its picture changes only about 24 times a second while the note highway and the HUD stay smooth. Off, the stage moves at the full frame rate; it is then drawn in every frame, more work for the processor and the graphics card.",
+      },
       .keyboard_tap_title = "Strum when a fret is pressed",
       .keyboard_tap_hint = "Each fret key strums as you press it; frets pressed within 20 ms of each other are one chord, one strum.",
       .part_instrument = "Guitar",
@@ -22,7 +38,22 @@ const GameTexts& GameTextsFor(uint32_t language) {
   static const GameTexts kGerman{
       .welcome_title = nullptr,
       .welcome_text = nullptr,
-      .toggles = {},
+      .toggles = {
+          "Bloom", "Das Leuchten um Lichter und helle Flächen.",
+          "Tiefenschärfe", "Der unscharfe Hintergrund in manchen Kameraeinstellungen.",
+          "Farblooks", "Die Schwarzweiß-, Sepia-, Negativ- und Farbfilter der Spielorte.",
+          "Filmkorn", "Das Korn über dem Bild.",
+          "Nachzieheffekt", "Geisterbilder hinter allem, was sich bewegt, in manchen Looks.",
+          "Film-Bildrate", "Manche Looks zeigen die Bühne nur etwa 24-mal pro Sekunde neu.",
+      },
+      .toggle_help = {
+          "Der Lichtschein um die Bühnenlichter und die hellsten Flächen. Aus ist das Bild schärfer und flacher.",
+          "Macht den Hintergrund in manchen Kameraeinstellungen unscharf, wie ein Kameraobjektiv. Aus bleibt alles scharf.",
+          "Die Looks, zwischen denen die Spielorte während eines Songs wechseln: Schwarzweiß, Sepia, Fotonegativ, Fotokopie, posterisierte Farben, Tönungen und stärkerer Kontrast. Aus behält die Szene ihre eigenen Farben; das graue Bild, wenn die Band zu scheitern droht, und der Look des Overdrive fallen mit weg.",
+          "Ein feines Korn über dem Bild, wie bei Film oder altem Video.",
+          "Manche Looks lassen verblassende Kopien hinter allem, was sich bewegt, wie eine alte Videokamera. Aus gibt es keine Spuren.",
+          "Manche Looks zeigen die Bühne wie ein Film: Ihr Bild ändert sich nur etwa 24-mal pro Sekunde, während Notenspur und HUD flüssig bleiben. Aus bewegt sich die Bühne mit der vollen Bildrate; sie wird dann in jedem Bild gezeichnet, mehr Arbeit für Prozessor und Grafikkarte.",
+      },
       .keyboard_tap_title = "Anschlag beim Drücken eines Bunds",
       .keyboard_tap_hint = "Jede Bundtaste schlägt an, wenn du sie drückst; Bünde, die du innerhalb von 20 ms drückst, sind ein Akkord, ein Anschlag.",
       .part_instrument = "Gitarre",
@@ -31,7 +62,22 @@ const GameTexts& GameTextsFor(uint32_t language) {
   static const GameTexts kFrench{
       .welcome_title = nullptr,
       .welcome_text = nullptr,
-      .toggles = {},
+      .toggles = {
+          "Bloom", "Le halo autour des lumières et des surfaces claires.",
+          "Profondeur de champ", "L'arrière-plan flou dans certains plans de caméra.",
+          "Looks de couleur", "Les looks noir et blanc, sépia, négatif et teintés des salles.",
+          "Grain de film", "Le grain sur l'image.",
+          "Traînées", "Des images fantômes derrière ce qui bouge, dans certains looks.",
+          "Cadence de film", "Certains looks ne rafraîchissent la scène qu'environ 24 fois par seconde.",
+      },
+      .toggle_help = {
+          "Le halo de lumière autour des projecteurs de la scène et des surfaces les plus claires. Désactivé, l'image est plus nette et plus plate.",
+          "Rend l'arrière-plan flou dans certains plans, comme l'objectif d'une caméra. Désactivé, tout reste net.",
+          "Les looks entre lesquels les salles alternent pendant une chanson : noir et blanc, sépia, négatif photo, photocopie, couleurs postérisées, teintes et contraste renforcé. Désactivé, la scène garde ses propres couleurs ; l'image grise quand le groupe est sur le point d'échouer et le look de l'Overdrive disparaissent avec eux.",
+          "Un grain fin sur l'image, comme sur un film ou une vieille vidéo.",
+          "Certains looks laissent des copies qui s'estompent derrière ce qui bouge, comme une vieille caméra vidéo. Désactivé, il n'y a pas de traînées.",
+          "Certains looks montrent la scène comme un film : son image ne change qu'environ 24 fois par seconde, tandis que la piste de notes et l'interface restent fluides. Désactivé, la scène bouge à la cadence complète ; elle est alors dessinée à chaque image, plus de travail pour le processeur et la carte graphique.",
+      },
       .keyboard_tap_title = "Gratter en appuyant sur une frette",
       .keyboard_tap_hint = "Chaque touche de frette gratte quand vous l'appuyez ; des frettes appuyées à moins de 20 ms d'écart forment un accord, un seul grattage.",
       .part_instrument = "Guitare",
@@ -40,7 +86,22 @@ const GameTexts& GameTextsFor(uint32_t language) {
   static const GameTexts kSpanish{
       .welcome_title = nullptr,
       .welcome_text = nullptr,
-      .toggles = {},
+      .toggles = {
+          "Bloom", "El resplandor alrededor de las luces y las superficies brillantes.",
+          "Profundidad de campo", "El fondo desenfocado en algunas tomas de cámara.",
+          "Estilos de color", "Los estilos en blanco y negro, sepia, negativo y con tintes de los escenarios.",
+          "Grano de película", "El grano sobre la imagen.",
+          "Estelas", "Imágenes fantasma detrás de lo que se mueve, en algunos estilos.",
+          "Cuadros de película", "Algunos estilos actualizan el escenario solo unas 24 veces por segundo.",
+      },
+      .toggle_help = {
+          "El halo de luz alrededor de las luces del escenario y de las superficies más brillantes. Desactivado, la imagen es más nítida y más plana.",
+          "Desenfoca el fondo en algunas tomas, como lo hace el lente de una cámara. Desactivado, todo queda nítido.",
+          "Los estilos entre los que cambian los escenarios durante una canción: blanco y negro, sepia, negativo, fotocopia, colores posterizados, tintes y más contraste. Desactivado, la escena conserva sus propios colores; con ellos se van la imagen gris cuando la banda está por fallar y el estilo del Overdrive.",
+          "Un grano fino sobre la imagen, como en una película o un video antiguo.",
+          "Algunos estilos dejan copias que se desvanecen detrás de lo que se mueve, como una cámara de video antigua. Desactivado, no hay estelas.",
+          "Algunos estilos muestran el escenario como una película: su imagen cambia solo unas 24 veces por segundo mientras la autopista de notas y el HUD siguen fluidos. Desactivado, el escenario se mueve a la tasa de cuadros completa; se dibuja entonces en cada cuadro, más trabajo para el procesador y la tarjeta gráfica.",
+      },
       .keyboard_tap_title = "Rasguear al pulsar un traste",
       .keyboard_tap_hint = "Cada tecla de traste rasguea al pulsarla; los trastes pulsados con menos de 20 ms de diferencia son un acorde, un rasgueo.",
       .part_instrument = "Guitarra",
@@ -49,7 +110,22 @@ const GameTexts& GameTextsFor(uint32_t language) {
   static const GameTexts kItalian{
       .welcome_title = nullptr,
       .welcome_text = nullptr,
-      .toggles = {},
+      .toggles = {
+          "Bloom", "Il bagliore attorno alle luci e alle superfici chiare.",
+          "Profondità di campo", "Lo sfondo sfocato in alcune inquadrature.",
+          "Look di colore", "I look in bianco e nero, seppia, negativo e colorati dei locali.",
+          "Grana della pellicola", "La grana sull'immagine.",
+          "Scie", "Immagini fantasma dietro ciò che si muove, in alcuni look.",
+          "Fotogrammi da pellicola", "Alcuni look aggiornano il palco solo circa 24 volte al secondo.",
+      },
+      .toggle_help = {
+          "L'alone di luce attorno alle luci del palco e alle superfici più chiare. Disattivato, l'immagine è più nitida e più piatta.",
+          "Sfoca lo sfondo in alcune inquadrature, come l'obiettivo di una telecamera. Disattivato, tutto resta nitido.",
+          "I look tra cui i locali passano durante una canzone: bianco e nero, seppia, negativo fotografico, fotocopia, colori posterizzati, tinte e contrasto più forte. Disattivato, la scena mantiene i propri colori; l'immagine grigia quando la band sta per fallire e il look dell'Overdrive spariscono con essi.",
+          "Una grana fine sull'immagine, come su una pellicola o un vecchio video.",
+          "Alcuni look lasciano copie che sfumano dietro ciò che si muove, come una vecchia videocamera. Disattivato, non ci sono scie.",
+          "Alcuni look mostrano il palco come una pellicola: la sua immagine cambia solo circa 24 volte al secondo mentre la corsia delle note e l'HUD restano fluidi. Disattivato, il palco si muove al frame rate pieno; viene allora disegnato in ogni fotogramma, più lavoro per il processore e la scheda grafica.",
+      },
       .keyboard_tap_title = "Plettrata alla pressione di un tasto",
       .keyboard_tap_hint = "Ogni tasto plettra quando lo premi; i tasti premuti entro 20 ms l'uno dall'altro sono un accordo, una plettrata.",
       .part_instrument = "Chitarra",

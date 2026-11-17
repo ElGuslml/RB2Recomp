@@ -15,3 +15,4 @@ the symptom, the cause, the fix and how to turn the fix off, so that you can che
 | [fence-stamps.md](fence-stamps.md): the graphics library's fence stamps made the renderers copy and compare memory every frame | Fixed (`src/fence_stamps.cpp`) |
 | [ultrawide.md](ultrawide.md): black bars at the sides on a screen wider than 16:9 | First version (`src/widescreen.cpp`; the launcher's image format) |
 | [compiling-shaders.md](compiling-shaders.md): with NativeXRenderer, stutters the first time something is shown | Pipeline list (`src/ark.cpp`; the launcher's "Compiling shaders") |
+| [screen-effects.md](screen-effects.md): the bloom, depth of field, color looks, film grain, trails and film frame rate | Switches (`src/screen_fx.cpp`; the launcher's screen effects) |

@@ -71,6 +71,7 @@ set(RB2_SOURCES
     src/main.cpp
     src/native_x_renderer_rb2.cpp
     src/options.cpp
+    src/screen_fx.cpp
     src/song_key.cpp
     src/startup.cpp
     src/widescreen.cpp

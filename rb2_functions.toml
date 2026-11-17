@@ -40,3 +40,10 @@ jump_address_on_true = 0x826B7294
 address = 0x821E14EC   # addi r3,r31,500 (sub_821E1470, RndCam's projection update: f31 = the view's height / width)
 name = "RB2CameraAspectHook"
 registers = ["r31", "f31"]
+
+# Screen effects (src/screen_fx.cpp, docs/screen-effects.md): the selected look's emulated frame rate, read as 0 with
+# rb2_fx_low_fps = false.
+[[midasm_hook]]
+address = 0x821E3AC4   # lis r11,-32256 (sub_821E3A58, after lfs f0,336(r11): the look's emulate_fps)
+name = "RB2LowFpsHook"
+registers = ["f0"]
