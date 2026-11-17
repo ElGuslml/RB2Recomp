@@ -84,6 +84,11 @@ clear_memory_page_state = false
 # 3 = 4x (the SDK default), 2 = 2x, 0 = off, -1 = only what the game asks. Rock Band 2 Launcher's
 # "Anisotropic filtering" row sets it.
 anisotropic_override = 5
+# Copy each render-to-texture result (resolve) back into the game's memory as soon as it is done.
+# The game draws the characters' faces into textures on the GPU and reads them back on the CPU:
+# without it they came out as a mosaic of other data (docs/character-faces.md). About 0.1 core more
+# in a song, 60 FPS kept. "none" = off (the SDK default).
+readback_resolve = "full"
 )";
 
 uint32_t Crc32(const std::vector<char>& data) {
