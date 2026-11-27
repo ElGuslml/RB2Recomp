@@ -89,6 +89,10 @@ anisotropic_override = 5
 # without it they came out as a mosaic of other data (docs/character-faces.md). About 0.1 core more
 # in a song, 60 FPS kept. "none" = off (the SDK default).
 readback_resolve = "full"
+# NativeXRenderer's ambient occlusion (Rock Band 2 Launcher's Graphics row, off by default) computed at half the 3D
+# view's width and height and enlarged onto it by depth (its D184): the game's own 720 lines at 1440, as in GH Warriors
+# of Rock (Ultra 1.36 -> 0.41 ms of the GPU a frame there). "full" = at the view's resolution.
+native_x_renderer_ao_resolution = "half"
 # Report a controller (and the keyboard's emulated one) as a guitar: the game gives a plain gamepad
 # the vocals, which need a microphone (usb_microphone_1, Rock Band 2 Launcher's Microphone). A real
 # guitar or drum kit keeps its own kind; the launcher's Instrument row sets a controller to sing or

@@ -141,6 +141,13 @@ const native_x_renderer::Profile& NativeXRendererProfile() {
     // The color copy before the post-processing is antialiased: the grain is not taken for edges. Once a frame, only in
     // frames with a 3D scene (the loading screens have none).
     p.scene_resolve_caller = 0x8260C9D4;
+    // Ambient occlusion (native_x_renderer_ao, library D178, D184): the main 3D view is found from the draws (D119) and
+    // ends at the same copy, once a frame with a scene (436 of 436 in the trace rb2_048); the highway and the HUD are
+    // drawn after it, in the tiled composite, so they get none. The scene's depth is D24FS8, 1x, the color's size. The
+    // game has no occlusion of its own. The reach in the game's units, inches here (a character is about 72 units
+    // tall): 18, about 46 cm (GH Warriors of Rock's 0.5 m). local_docs/evidence/16/ao-dof.md.
+    p.upscale_resolve_caller = 0x8260C9D4;
+    p.ao_radius = 18.0f;
     // Ultrawide (src/widescreen.cpp): the game's perspective cameras that draw to the screen are widened by
     // AspectFactor(), so NativeXRenderer fills a wider output (D43) instead of showing 16:9 with bars.
     p.widens_cameras = true;

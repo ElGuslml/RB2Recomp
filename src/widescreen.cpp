@@ -149,6 +149,8 @@ void SetOutputSize(uint32_t width, uint32_t height) {
   }
 }
 
+double AspectFactor() { return g_aspect_factor.load(std::memory_order_relaxed); }
+
 std::unique_ptr<rex::ui::ImGuiDialog> CreateMenuBars(rex::ui::ImGuiDrawer* drawer) {
   return drawer ? std::make_unique<MenuBarsDialog>(drawer) : nullptr;
 }

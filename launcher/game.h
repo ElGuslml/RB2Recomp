@@ -99,6 +99,12 @@ inline constexpr bool kHasDlaa = false;
 // native_x_renderer_shadow_scale = 4, and their image is right.
 inline constexpr bool kShadowQuality = kHasNativeXRenderer && false;
 
+// Settings > Graphics' Ambient occlusion row (RecompLauncher 3.31; NativeXRenderer's native_x_renderer_ao, found from the
+// game's 3D view at its upscale point, src/native_x_renderer_rb2.cpp): XeGTAO on the venue, the band and the crowd (the
+// game has none of its own), its radius from the profile (18 inches); the note highway and the HUD, drawn after that
+// point, are left as they are. Computed at half resolution (src/startup.cpp). Off until the player turns it on.
+inline constexpr bool kAmbientOcclusion = kHasNativeXRenderer && true;
+
 // The Graphics page's frame rate row: kFrameRateCvar's choices (game_types.h's FrameRate) and the value without the
 // key. Here src/framerate.cpp's rb2_frame_rate, the frame rate itself: 60 as on the console, above it the emulated
 // vblank's rate (src/options.cpp), which the game follows at its own speed. A rate above 60 is offered only where the
@@ -178,7 +184,9 @@ inline constexpr const char* kStrumLeniencies[] = {"0", "30", "60", "90", "120"}
 inline constexpr const char* kHopoLeniencies[] = {"0", "30", "60", "90", "120"};
 // Mods > Tools: the game's own autoplay for every player but player 1, or for all (src/autoplay.cpp, docs/autoplay.md).
 inline constexpr const char* kAutoplays[] = {"none", "others", "all"};
-inline constexpr std::array<Choice, 9> kChoices{{
+// Graphics > Screen effects: the depth of field's strength, under its switch (src/screen_fx.cpp, docs/screen-effects.md).
+inline constexpr const char* kDofStrengths[] = {"100", "75", "50", "25"};
+inline constexpr std::array<Choice, 10> kChoices{{
     {"rb2_highway_scale", kHighwayScales, "100", ToggleGroup::kModsHighway, " %"},
     {"rb2_highway_length", kHighwayLengths, "100", ToggleGroup::kModsHighway, " %"},
     {"rb2_highway_perspective", kHighwayPerspectives, "100", ToggleGroup::kModsHighway, " %"},
@@ -188,6 +196,8 @@ inline constexpr std::array<Choice, 9> kChoices{{
     {"rb2_strum_leniency_ms", kStrumLeniencies, "60", ToggleGroup::kModsGameplay, " ms"},
     {"rb2_hopo_leniency_ms", kHopoLeniencies, "60", ToggleGroup::kModsGameplay, " ms"},
     {"rb2_autoplay", kAutoplays, "none", ToggleGroup::kModsTools, "", true},
+    {"rb2_fx_depth_of_field_strength", kDofStrengths, "100", ToggleGroup::kScreenEffects, " %", false,
+     "rb2_fx_depth_of_field"},
 }};
 // Launcher 3.30's Mods > Highway gallery and preview (read from a Neversoft pak): not for this game's engine; its rows
 // above are shown without them.

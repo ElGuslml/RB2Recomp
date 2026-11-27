@@ -37,4 +37,13 @@ are looks as well. The film frame rate off draws the stage in every frame: more 
 graphics card. With the film frame rate on and the game above 60 FPS (`docs/frame-rate.md`), the look's rate is scaled
 to the frame rate, so the stage stays at 24 a second.
 
+**The depth of field's strength** (2026-11-27; the row under its switch, `rb2_fx_depth_of_field_strength`: 100, 75,
+50, 25 %). Each camera shot's keyframes give the blur: `max_blur` is 1 in 73 % of the venues' keyframes and `min_blur`
+0.25 or more in a third (the subject in focus blurred too). `REX_HOOK_RAW(sub_822F7B68)` (NgDOFProc::Set, the only
+way the shots' values get in) scales `max_blur` and `min_blur` by the strength; the focal plane stays where the shot
+puts it. And on a screen wider than 16:9 the blur's horizontal reach is the console's again: its passes place seven
+taps at fixed fractions of the screen (`sub_822F7610`), so with the cameras widened the horizontal blur covered 1.34
+times more of the scene than the vertical one at 3440x1440; the horizontal pass gets the game's width scale
+(`0x82A05534`) divided by the ultrawide factor.
+
 **Turning them on again.** The switches in the launcher, or `rb2_fx_<effect> = true`.

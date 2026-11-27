@@ -18,6 +18,9 @@ namespace rb2 {
 // cameras are widened); else rb2_ultrawide and the window's aspect ratio.
 void SetOutputSize(uint32_t width, uint32_t height);
 
+// The factor the cameras are widened by: the screen's aspect ratio over 16:9, 1 when not widened.
+double AspectFactor();
+
 // The bars outside a song, a dialog that stays for the session (ReXApp::OnCreateDialogs; destroyed in OnShutdown).
 std::unique_ptr<rex::ui::ImGuiDialog> CreateMenuBars(rex::ui::ImGuiDrawer* drawer);
 

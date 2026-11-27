@@ -20,6 +20,17 @@
 // looks update the stage's picture 24 times a second) is read by sub_821E3A58 from the selected look ([0x82A5DDB4])
 // when the main loop decides whether to draw the scene again: RB2LowFpsHook reads it as 0, and the scene is drawn in
 // every frame (a song's frames then had 600-680 draw calls instead of the 33-37 of the frames that only composite).
+//
+// The depth of field's strength (rb2_fx_depth_of_field_strength): each camera shot's keyframes carry blur_depth,
+// max_blur and min_blur (0-1; max_blur is 1 in 73 % of the venues' keyframes, min_blur 0.25 or more in a third, which
+// blurs the subject in focus too), handed every frame to NgDOFProc::Set (sub_822F7B68: f1 the focal distance, f2 the
+// blur depth, f3 max_blur, f4 min_blur; the only way they get in; it clamps them to 0-1). The hook scales max and min
+// by the strength: the focal plane and the zone in focus stay where the shot puts them, the background is blended less
+// with the blurred copy. And on a screen wider than 16:9 (src/widescreen.cpp) the blur's horizontal reach: its passes
+// (sub_822F7610(pass, w, h): r3 0 the horizontal pass, else the vertical) place seven taps at fixed fractions of the
+// screen, times the game's width scale (0x82A05534, 1), so with the cameras widened the horizontal blur covered the
+// factor more of the scene's proportions (1.34 times at 3440x1440) than the vertical one. The horizontal pass gets the
+// width scale divided by the factor for its call.
 
 #include <rex/cvar.h>
 #include <rex/hook.h>
@@ -27,7 +38,9 @@
 #include <rex/ppc/context.h>
 
 #include "framerate.h"
+#include "widescreen.h"
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <cstdint>
@@ -49,6 +62,9 @@ REXCVAR_DEFINE_BOOL(rb2_fx_low_fps, false, "RB2",
                     "Screen effects: the emulated film frame rate of the venues' looks (the stage's picture updated "
                     "about 24 times a second, as on the console); false (the default) = the full frame rate, the "
                     "stage drawn in every frame as the note highway");
+REXCVAR_DEFINE_INT32(rb2_fx_depth_of_field_strength, 100, "RB2",
+                     "Screen effects: the depth of field's strength in percent (100, 75, 50 or 25 in the launcher): "
+                     "how much the camera shots blur what is out of focus; 100 = as on the console");
 
 namespace {
 
@@ -165,6 +181,43 @@ REX_HOOK_RAW(sub_822F7CC0) {
   base[dof + kDofEnabled] = 0;
   __imp__sub_822F7CC0(ctx, base);
   base[dof + kDofEnabled] = enabled;
+}
+
+REX_EXTERN(__imp__sub_822F7B68);
+REX_EXTERN(__imp__sub_822F7610);
+
+// NgDOFProc::Set (r3 the object, r4 the camera, f1 focal distance, f2 blur depth, f3 max_blur, f4 min_blur): the
+// strength scales the blur.
+REX_HOOK_RAW(sub_822F7B68) {
+  const int32_t strength = std::clamp(REXCVAR_GET(rb2_fx_depth_of_field_strength), 0, 100);
+  if (strength != 100) {
+    const double scale = strength / 100.0;
+    ctx.f3.f64 *= scale;
+    ctx.f4.f64 *= scale;
+  }
+  __imp__sub_822F7B68(ctx, base);
+}
+
+// The depth of field's blur taps (r3 the pass: 0 horizontal; r4, r5 the blur texture's size): the horizontal pass's
+// reach divided by the ultrawide factor.
+REX_HOOK_RAW(sub_822F7610) {
+  constexpr uint32_t kWidthScale = 0x82A05534;
+  const double factor = rb2::AspectFactor();
+  if ((ctx.r3.u32 & 0xFF) != 0 || factor <= 1.0) {
+    __imp__sub_822F7610(ctx, base);
+    return;
+  }
+  uint32_t bits = LoadWord(base, kWidthScale);
+  float width_scale;
+  std::memcpy(&width_scale, &bits, sizeof(width_scale));
+  const float narrowed = float(width_scale / factor);
+  uint32_t narrowed_bits;
+  std::memcpy(&narrowed_bits, &narrowed, sizeof(narrowed_bits));
+  narrowed_bits = __builtin_bswap32(narrowed_bits);
+  std::memcpy(base + kWidthScale, &narrowed_bits, sizeof(narrowed_bits));
+  __imp__sub_822F7610(ctx, base);
+  bits = __builtin_bswap32(bits);
+  std::memcpy(base + kWidthScale, &bits, sizeof(bits));
 }
 
 // 0x821E3AC4 (sub_821E3A58, after lfs f0,336(r11)): the selected look's emulated frame rate. Off, 0. On, scaled to the

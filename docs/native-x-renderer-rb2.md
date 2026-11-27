@@ -53,6 +53,19 @@ menus' venue, songs; none in the loading screens). The post-processing that foll
 previous frame's image, resolved at `0x8260CA24`) is not antialiased, so its grain is not taken for edges, and the
 HUD, the highway and the menus are drawn after it, sharp. Checked: applied 600 times in 600 frames with each, 60 FPS.
 
+## Ambient occlusion
+
+2026-11-27 (built, to be tuned in the game). The library's XeGTAO (`native_x_renderer_ao`, its D178 and D184; the
+launcher's Graphics row, off by default) needs the game's main 3D view: the profile names the scene's color copy
+before the post-processing as the upscale point (`upscale_resolve_caller = 0x8260C9D4`, the antialiasing's copy, once
+in every frame with a scene), and the library finds the view's start and camera from the draws (D119). The highway
+and the HUD are drawn after it, in the tiled composite: no occlusion on them. The game has none of its own. The
+radius, `ao_radius = 18`, is in the game's units, inches (a character is about 72 units tall): about 46 cm, GH
+Warriors of Rock's 0.5 m; `native_x_renderer_ao_radius` overrides it and `native_x_renderer_ao_debug` shows it.
+Computed at half resolution (`src/startup.cpp`'s `native_x_renderer_ao_resolution = "half"`). To check: the log's
+camera line (near, far, field of view), telephoto shots (a field of view under 5 degrees takes the last view's camera),
+translucent beams and haze darkened with what is behind them.
+
 ## Ultrawide
 
 `src/widescreen.cpp` widens the game's cameras ([ultrawide.md](ultrawide.md)) and the profile says so
