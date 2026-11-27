@@ -20,8 +20,11 @@
 // (ui/gen/track_panel.dtb: coop_track_panel, h2h_track_panel): the game screen polls it in every frame, hidden while
 // the song loads (finish_load: set_showing FALSE) and shown from the song's intro (intro_start: set_showing
 // {gamemode get show_track}). Its Poll (sub_829BC048, slot 6 of its vtable 0x8214BEB4) is hooked: a panel polled
-// while its showing byte (+44, SetShowing sub_821D2E90's stb r4,44(r3)) is set marks the time; the bars are off while
-// that was in the last 250 ms.
+// while its showing byte is set marks the time; the bars are off while that was in the last 250 ms. The byte is +45:
+// UIPanel's handler (sub_822BE308, reached through the Hmx::Object base, this + 56) stores set_showing at -11 of it,
+// and UIScreen's Draw (sub_822BB5C8) draws only the panels with +45 set. (+44 is another flag: UIScreen's Poll,
+// sub_822BC3E0, polls only the panels with +44 clear; the first version read +44, never set in a polled panel, and the
+// bars stayed in the songs.)
 
 #include "widescreen.h"
 
@@ -78,8 +81,8 @@ float LoadFloat(const uint8_t* base, uint32_t address) {
 constexpr uint32_t kCamYFov = 700;
 constexpr uint32_t kCamTargetTexture = 736;
 
-// UIPanel: its showing byte (SetShowing, sub_821D2E90).
-constexpr uint32_t kPanelShowing = 44;
+// UIPanel: its showing byte (set_showing in sub_822BE308; read by UIScreen's Draw, sub_822BB5C8).
+constexpr uint32_t kPanelShowing = 45;
 
 // When a TrackPanel was last polled while shown (steady clock ticks, 0 if never).
 std::atomic<int64_t> g_track_shown{0};

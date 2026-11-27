@@ -2,7 +2,8 @@
 
 **Status: a first version (2026-11-16).** Checked at 3440×1440 with NativeXRenderer and on the Xenos path: the title
 screen, the main menu, the song list and a song (the band, the note highway, the HUD). Black bars in the menus
-(2026-11-27, `rb2_menu_bars`): built, not yet checked in the game.
+(2026-11-27, `rb2_menu_bars`): the first version's bars stayed in the songs (the panel's wrong byte, below); corrected,
+to be checked again.
 
 ## Symptom
 
@@ -40,8 +41,10 @@ ImGui layer covers everything beside the image's 16:9 middle, with either render
 A song is told by the note highway's UI panel, `TrackPanel` (`ui/gen/track_panel.dtb`): the game screen polls it in
 every frame; it is hidden while the song loads (`finish_load`: `set_showing FALSE`) and shown from the song's intro
 (`intro_start`: `set_showing {gamemode get show_track}`). `REX_HOOK_RAW(sub_829BC048)` (TrackPanel's Poll) marks the
-time when the panel it polls is shown (its byte at +44, SetShowing's); the bars stay off while that was in the last
-250 ms. A mode without the track (`show_track` false) keeps the bars.
+time when the panel it polls is shown (its byte at +45: where UIPanel's handler `sub_822BE308` stores `set_showing`,
+and what UIScreen's Draw `sub_822BB5C8` tests); the bars stay off while that was in the last 250 ms. A mode without
+the track (`show_track` false) keeps the bars. The first version read +44, a flag UIScreen's Poll (`sub_822BC3E0`)
+wants clear before it polls a panel: never set in a polled panel, so the bars stayed in the songs.
 
 ## With NativeXRenderer
 
