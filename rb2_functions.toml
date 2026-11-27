@@ -58,3 +58,55 @@ registers = ["f29"]
 address = 0x823287C4   # lwz r8,332(r31) (after fdivs f30,f31,f0: the spring's step, 60 / fps)
 name = "RB2ShakeStepHook"
 registers = ["f30"]
+
+# Mods > Gameplay (src/gameplay.cpp, docs/gameplay.md): each hook leaves the game's value alone at the option's default.
+# The strum limit: BeatMatcher::Swing drops a strum within f12 = 52 ms of the last one.
+[[midasm_hook]]
+address = 0x826540D4   # fadds f12,f13,f12 (sub_82654088, after lfs f12 = 52.0: last strum + 52 >= now -> dropped)
+name = "RB2StrumLimitHook"
+registers = ["f12"]
+# The hit window's early side for hammer-ons, and the 60 ms a hammer-on gets past the window (also when it is missed).
+[[midasm_hook]]
+address = 0x82667EEC   # fcmpu cr6,f12,f13 (sub_82667E58: f12 = -slop, f13 = offset + now - gem)
+name = "RB2HammerEarlyHook"
+registers = ["f12"]
+[[midasm_hook]]
+address = 0x82667EF8   # fsubs f13,f13,f12 (sub_82667E58: f12 = [180], 60)
+name = "RB2HammerLateHook"
+registers = ["f12"]
+[[midasm_hook]]
+address = 0x82667E34   # fadds f0,f0,f13 (sub_82667E10, a hammer-on gem's late edge: f0 = [180], f13 = slop)
+name = "RB2HammerMissHook"
+registers = ["f0"]
+# A strum with the wrong frets inside a gem's window waits f0 = 60 ms for the right ones.
+[[midasm_hook]]
+address = 0x82667C24   # fadds f0,f0,f31 (sub_826678A0: f0 = [180], f31 = now; the pending strum's expiry)
+name = "RB2StrumLeniencyHook"
+registers = ["f0"]
+# The hammer-on lock (anti-ghosting): true skips it.
+[[midasm_hook]]
+address = 0x82668064   # stw r30,152(r31) (sub_82667E58: a wrong fret inside the window locks the gem's hammer-on)
+name = "RB2HammerLockHook"
+jump_address_on_true = 0x82668068
+# An overstrum ends the sustain: true skips that (guitar and bass).
+[[midasm_hook]]
+address = 0x82663408   # mr r3,r31 (sub_82663398, before bl 0x82662ec8: the sustain ended), then stfs f31,92(r31)
+name = "RB2OverstrumSustainHook"
+registers = ["r31"]
+jump_address_on_true = 0x82663410
+# HOPOs on chords: IsHopo's r3 = the developers' $chord_hopos.
+[[midasm_hook]]
+address = 0x82640E3C   # lwz r11,12(r30) (sub_82640DB0, after bl 0x82619930: r3 = $chord_hopos)
+name = "RB2ChordHoposHook"
+registers = ["r3"]
+# Sustain drop leniency: a fret let go, or a chord's fret pressed again, while the drop waits.
+[[midasm_hook]]
+address = 0x82667DD4   # mr r4,r11 (sub_82667D80, FretButtonUp: before bl 0x82663c10, the sustain dropped)
+name = "RB2SustainReleaseHook"
+registers = ["r31", "r11"]
+jump_address_on_true = 0x82667DDC
+[[midasm_hook]]
+address = 0x82667D3C   # mr r3,r31 (sub_82667CE0, FretButtonDown: r4 = the gem to drop, r30 = the fret pressed)
+name = "RB2SustainPressHook"
+registers = ["r31", "r30", "r4"]
+jump_address_on_true = 0x82667D44

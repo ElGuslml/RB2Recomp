@@ -20,3 +20,4 @@ the symptom, the cause, the fix and how to turn the fix off, so that you can che
 | [audio-mixer-barrier.md](audio-mixer-barrier.md): the sound stops, two processors stay at 100 % and a song never ends (a race between the audio library's two mixing threads) | Fixed (`src/audio_barrier.cpp`) |
 | [guitar-effects.md](guitar-effects.md): the guitar's sound effects without a Rock Band guitar (its effects switch) | The launcher's effect and the D-pad (`src/guitar_fx.cpp`) |
 | [highway.md](highway.md): the note highway's size, length and perspective, as in GH Warriors of Rock | The launcher's Mods > Highway (`src/highway.cpp`) |
+| [gameplay.md](gameplay.md): Mods > Gameplay: no strum limit, the hit window's presets, sustain leniency, infinite front-end, RB2's own margins | Options (`src/gameplay.cpp`) |

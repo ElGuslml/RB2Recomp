@@ -135,8 +135,10 @@ inline constexpr std::array<Language, 0> kLanguages{};
 // (Gustavo, 2026-11-16). Game: ultrawide's black bars outside a song (src/widescreen.cpp, docs/ultrawide.md), on.
 // Mods > Sound: the D-pad's left and right change the guitar's effect during a song (src/guitar_fx.cpp,
 // docs/guitar-effects.md), on (Gustavo, 2026-11-27). Mods > Highway: the notes at the console's speed whatever the
-// perspective, off as on the console, under the perspective's row (src/highway.cpp, docs/highway.md).
-inline constexpr std::array<Toggle, 9> kToggles{{
+// perspective, off as on the console, under the perspective's row (src/highway.cpp, docs/highway.md). Mods > Gameplay
+// (src/gameplay.cpp, docs/gameplay.md; Gustavo, 2026-11-27): no strum limit, the infinite front-end, the hammer-on lock
+// (on, as on the console), an overstrum keeping the sustain, HOPOs on chords.
+inline constexpr std::array<Toggle, 14> kToggles{{
     {"rb2_fx_bloom", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_depth_of_field", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_color", true, ToggleGroup::kScreenEffects},
@@ -146,6 +148,11 @@ inline constexpr std::array<Toggle, 9> kToggles{{
     {"rb2_menu_bars", true, ToggleGroup::kGame},
     {"rb2_guitar_fx_dpad", true, ToggleGroup::kModsSound},
     {"rb2_highway_keep_speed", false, ToggleGroup::kModsHighway, "rb2_highway_perspective"},
+    {"rb2_no_strum_limit", false, ToggleGroup::kModsGameplay},
+    {"rb2_infinite_front_end", false, ToggleGroup::kModsGameplay},
+    {"rb2_anti_ghosting", true, ToggleGroup::kModsGameplay},
+    {"rb2_overstrum_keeps_sustain", false, ToggleGroup::kModsGameplay},
+    {"rb2_chord_hopos", false, ToggleGroup::kModsGameplay},
 }};
 
 // Rows of the game's own with several values (game_types.h's Choice, launcher 3.29). Mods > Highway, GH Warriors of
@@ -159,11 +166,23 @@ inline constexpr const char* kHighwayScales[] = {"80", "85", "90", "95", "100", 
 inline constexpr const char* kHighwayLengths[] = {"100", "125", "150", "170"};
 inline constexpr const char* kHighwayPerspectives[] = {"25", "50", "75", "100", "125", "150"};
 inline constexpr const char* kGuitarEffects[] = {"switch", "wah", "flanger", "echo", "chorus", "none"};
-inline constexpr std::array<Choice, 4> kChoices{{
+// Mods > Gameplay (launcher 3.38; src/gameplay.cpp, docs/gameplay.md): the hit window's presets (the game's 100 ms
+// before and after, GH Warriors of Rock's 116 / 100, YARG's 70 / 70, a wide 130 / 130), the sustain drop leniency
+// (0-200 ms by 5, GH Warriors of Rock's row), and RB2's own margins: a strum's wait for the right frets and a HOPO's
+// margin past the window (60 ms on the console).
+inline constexpr const char* kHitWindows[] = {"original", "wor", "yarg", "wide"};
+inline constexpr const char* kSustainLeniencies[] = {"0", "5", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55", "60", "65", "70", "75", "80", "85", "90", "95", "100", "105", "110", "115", "120", "125", "130", "135", "140", "145", "150", "155", "160", "165", "170", "175", "180", "185", "190", "195", "200"};
+inline constexpr const char* kStrumLeniencies[] = {"0", "30", "60", "90", "120"};
+inline constexpr const char* kHopoLeniencies[] = {"0", "30", "60", "90", "120"};
+inline constexpr std::array<Choice, 8> kChoices{{
     {"rb2_highway_scale", kHighwayScales, "100", ToggleGroup::kModsHighway, " %"},
     {"rb2_highway_length", kHighwayLengths, "100", ToggleGroup::kModsHighway, " %"},
     {"rb2_highway_perspective", kHighwayPerspectives, "100", ToggleGroup::kModsHighway, " %"},
     {"rb2_guitar_fx", kGuitarEffects, "switch", ToggleGroup::kModsSound, "", true},
+    {"rb2_hit_window", kHitWindows, "original", ToggleGroup::kModsGameplay, "", true},
+    {"rb2_sustain_leniency_ms", kSustainLeniencies, "0", ToggleGroup::kModsGameplay, " ms"},
+    {"rb2_strum_leniency_ms", kStrumLeniencies, "60", ToggleGroup::kModsGameplay, " ms"},
+    {"rb2_hopo_leniency_ms", kHopoLeniencies, "60", ToggleGroup::kModsGameplay, " ms"},
 }};
 // Launcher 3.30's Mods > Highway gallery and preview (read from a Neversoft pak): not for this game's engine; its rows
 // above are shown without them.
@@ -171,18 +190,8 @@ inline constexpr bool kHighwayPreview = false;
 inline constexpr HighwayGallery kHighwayGallery{};
 inline constexpr HighwayAssets kHighwayAssets{};
 
-// Whether some switch is in `group`.
-constexpr bool HasToggles(ToggleGroup group) {
-  for (const Toggle& toggle : kToggles) {
-    if (toggle.group == group) return true;
-  }
-  return false;
-}
-
-// The Settings tab has a Game category (page_settings.cpp) when the game has a language row or switches of its own.
-// Read by RecompLauncher before 3.6 only (from 3.6 the Game category is always there, with the launcher's language);
-// kept for a reference game whose launcher is older.
-inline constexpr bool kHasGamePage = !kLanguages.empty() || HasToggles(ToggleGroup::kGame);
+// (HasToggles and kHasGamePage, read by RecompLauncher before 3.6 only, left out: from 3.37 the launcher has a
+// HasToggles of its own, which a game's one made ambiguous; GH Warriors of Rock's profile has neither.)
 
 // --- Downloadable content ---
 

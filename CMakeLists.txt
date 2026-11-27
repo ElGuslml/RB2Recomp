@@ -69,6 +69,7 @@ set(RB2_SOURCES
     src/boot.cpp
     src/fence_stamps.cpp
     src/framerate.cpp
+    src/gameplay.cpp
     src/gpu_wait.cpp
     src/guitar_fx.cpp
     src/highway.cpp
