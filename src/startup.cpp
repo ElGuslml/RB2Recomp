@@ -93,6 +93,14 @@ readback_resolve = "full"
 # view's width and height and enlarged onto it by depth (its D184): the game's own 720 lines at 1440, as in GH Warriors
 # of Rock (Ultra 1.36 -> 0.41 ms of the GPU a frame there). "full" = at the view's resolution.
 native_x_renderer_ao_resolution = "half"
+# The ambient occlusion's denoise (NativeXRenderer D187): without DLSS or FSR 3.1 its noise is not accumulated away, so
+# four edge-aware passes instead of two, each blurring more (the pixel's own weight 0.5 instead of XeGTAO's 1.2): the
+# grain on the characters' skin gone in a song (Gustavo, 3440x1440, 2026-11-27). Above 60 FPS src/options.cpp also has
+# the noise change every frame.
+native_x_renderer_ao_denoise = 4
+native_x_renderer_ao_denoise_blur = 0.5
+# The ambient occlusion's strength: 1.5 (an exponent on its multiplier; 1 as computed), Gustavo's choice in a song.
+native_x_renderer_ao_strength = 1.5
 # Report a controller (and the keyboard's emulated one) as a guitar: the game gives a plain gamepad
 # the vocals, which need a microphone (usb_microphone_1, Rock Band 2 Launcher's Microphone). A real
 # guitar or drum kit keeps its own kind; the launcher's Instrument row sets a controller to sing or

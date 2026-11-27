@@ -140,6 +140,10 @@ void LoadLauncherOptions(const std::filesystem::path& options_path,
     if (frame_rate > 60) {
       rex::cvar::SetFlagByName("video_mode_refresh_rate", std::to_string(rate));
       REXLOG_INFO("[options] " GAME_FRAME_RATE_CVAR " {}: the emulated vertical blank at {:.2f} Hz", frame_rate, rate);
+      // NativeXRenderer's ambient occlusion (the launcher's row): without a temporal upscaler its noise is the same in
+      // every frame; changed every frame (its D187) the eye averages the grain away at a high frame rate (Gustavo at
+      // 160, 2026-11-27), where at 60 it could shimmer. Above 60 only; at 60 rb2.toml's value counts.
+      rex::cvar::SetFlagByName("native_x_renderer_ao_noise_moves", "true");
     }
   }
 

@@ -62,9 +62,18 @@ in every frame with a scene), and the library finds the view's start and camera 
 and the HUD are drawn after it, in the tiled composite: no occlusion on them. The game has none of its own. The
 radius, `ao_radius = 18`, is in the game's units, inches (a character is about 72 units tall): about 46 cm, GH
 Warriors of Rock's 0.5 m; `native_x_renderer_ao_radius` overrides it and `native_x_renderer_ao_debug` shows it.
-Computed at half resolution (`src/startup.cpp`'s `native_x_renderer_ao_resolution = "half"`). To check: the log's
-camera line (near, far, field of view), telephoto shots (a field of view under 5 degrees takes the last view's camera),
-translucent beams and haze darkened with what is behind them.
+Computed at half resolution (`src/startup.cpp`'s `native_x_renderer_ao_resolution = "half"`). The log's camera line
+in a song: near 6, far 6000, fields of view 73.2 x 34.5 degrees at 3440x1440 (ultrawide), applied in every frame
+with a scene.
+
+Without DLSS or FSR 3.1 (this game has neither) XeGTAO's noise is the same in every frame and only its spatial
+denoise removes it: two passes left grain on the characters' skin at every quality and at full resolution
+(Gustavo's captures of the occlusion alone, `native_x_renderer_ao_debug`). The library's D187 lets a game choose:
+here (`src/startup.cpp`) four passes, each blurring more (`native_x_renderer_ao_denoise_blur = 0.5`, XeGTAO's 1.2),
+and above 60 FPS the noise changed every frame (`src/options.cpp`: `native_x_renderer_ao_noise_moves`), which the
+eye averages away; the strength 1.5 (`native_x_renderer_ao_strength`). Gustavo, 2026-11-27, Ultra at half resolution
+at 160 FPS: smooth in a song. The launcher's quality row only changes XeGTAO's samples (Low 1 slice x 2 steps,
+Medium 2 x 2, High 3 x 3, Ultra 9 x 3); the rest is the same for all.
 
 ## Ultrawide
 
