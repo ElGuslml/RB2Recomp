@@ -132,19 +132,33 @@ inline constexpr std::array<Language, 0> kLanguages{};
 // game.cpp's (GameTexts::toggles and toggle_help, in this order). The game's screen effects (src/screen_fx.cpp,
 // docs/screen-effects.md): the bloom, the depth of field, the venues' color looks, the film grain and the trails, on as
 // on the console, and the looks' emulated film frame rate, off: the stage at the full frame rate, as the note highway
-// (Gustavo, 2026-11-16).
-inline constexpr std::array<Toggle, 6> kToggles{{
+// (Gustavo, 2026-11-16). Mods > Highway: the notes at the console's speed whatever the perspective, off as on the
+// console, under the perspective's row (src/highway.cpp, docs/highway.md).
+inline constexpr std::array<Toggle, 7> kToggles{{
     {"rb2_fx_bloom", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_depth_of_field", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_color", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_grain", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_trails", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_low_fps", false, ToggleGroup::kScreenEffects},
+    {"rb2_highway_keep_speed", false, ToggleGroup::kModsHighway, "rb2_highway_perspective"},
 }};
 
-// Rows of the game's own with several values (game_types.h's Choice, launcher 3.29): none yet.
-inline constexpr std::array<Choice, 0> kChoices{};
-// Launcher 3.30's Mods > Highway (its gallery and preview, read from a Neversoft pak): not for this game's engine.
+// Rows of the game's own with several values (game_types.h's Choice, launcher 3.29). Mods > Highway, GH Warriors of
+// Rock's rows (Gustavo, 2026-11-27): the note highway's size with one player (80-120 % by 5), its length in time (the
+// console's highway continued in its own perspective, the notes seen earlier at the same speed: 100, 125, 150, 170 %)
+// and its perspective (25-150 % by 25), each a change of the track configuration the game applies (src/highway.cpp).
+// Their titles, hints and help are game.cpp's (GameTexts::choices, choice_help).
+inline constexpr const char* kHighwayScales[] = {"80", "85", "90", "95", "100", "105", "110", "115", "120"};
+inline constexpr const char* kHighwayLengths[] = {"100", "125", "150", "170"};
+inline constexpr const char* kHighwayPerspectives[] = {"25", "50", "75", "100", "125", "150"};
+inline constexpr std::array<Choice, 3> kChoices{{
+    {"rb2_highway_scale", kHighwayScales, "100", ToggleGroup::kModsHighway, " %"},
+    {"rb2_highway_length", kHighwayLengths, "100", ToggleGroup::kModsHighway, " %"},
+    {"rb2_highway_perspective", kHighwayPerspectives, "100", ToggleGroup::kModsHighway, " %"},
+}};
+// Launcher 3.30's Mods > Highway gallery and preview (read from a Neversoft pak): not for this game's engine; its rows
+// above are shown without them.
 inline constexpr bool kHighwayPreview = false;
 inline constexpr HighwayGallery kHighwayGallery{};
 inline constexpr HighwayAssets kHighwayAssets{};

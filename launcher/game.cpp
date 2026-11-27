@@ -1,5 +1,6 @@
-// This game's own texts (game.h): the screen effects' switches, the Instruments page's words (a controller's two
-// parts, the keyboard's strum switch) and the guitar's and the drums' functions on the Keyboard and Gamepad pages, in
+// This game's own texts (game.h): the screen effects' switches, the note highway's rows (GH Warriors of Rock's, with
+// Rock Band 2's times), the Instruments page's words (a controller's two parts, the keyboard's strum switch) and the
+// guitar's and the drums' functions on the Keyboard and Gamepad pages, in
 // the launcher's languages (English, German, French, Spanish, Italian). The first run's screens are the launcher's own.
 // GH Warriors of Rock's, with Rock Band's words: Overdrive, a kit of four pads and a kick pedal (no cymbals in Rock
 // Band 2).
@@ -21,6 +22,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Film grain", "The grain over the image.",
           "Trails", "Ghost images left behind what moves, in some looks.",
           "Film frame rate", "Some looks update the stage only about 24 times a second.",
+          "Notes at the console's speed", "The notes reach the strike line as fast as at 100 %.",
       },
       .toggle_help = {
           "The halo of light around the stage's lights and the brightest surfaces. Off, the image is sharper and flatter.",
@@ -29,6 +31,17 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "A fine grain over the image, as on film or old video.",
           "Some looks leave fading copies of what moves behind it, as an old video camera does. Off, there are no trails.",
           "Some looks show the stage as film does: its picture changes only about 24 times a second while the note highway and the HUD stay smooth. Off, the stage moves at the full frame rate; it is then drawn in every frame, more work for the processor and the graphics card.",
+          "With a perspective other than 100 %, the notes take the same time to cross the highway, so they reach the strike line slower below 100 % (about an eighth slower at 75 %) and faster above it. On, the time on the highway changes with the perspective so they reach it at the console's speed: below 100 % each note shows for less time (on Expert 1.04 s instead of 1.2 at 75 %; a longer highway gives it back), above 100 % for longer. The game's Breakneck Speed works on top of it as usual. Off, the console's times.",
+      },
+      .choices = {
+          "Highway scale", "The note highway's size when you play alone.",
+          "Highway length", "Notes seen earlier, from further away.",
+          "Highway perspective", "How tilted the highway looks: flatter or steeper.",
+      },
+      .choice_help = {
+          "Makes the note highway smaller or larger when you play alone, anchored at the strike line. At 80 % more of the stage shows around it. 100 % is the console's size; with two or more players the game's own sizes stay.",
+          "Shows each note that much earlier, as in Clone Hero: the console's highway continues beyond its far end in its own perspective, so it gets a little taller and the extra notes come from further away, while every note still reaches the strike line at the same speed. On Expert a note normally shows 1.2 s before you play it; at 150 %, 1.8 s. The timing to hit the notes does not change. It applies to every player; with three players it stops at 143 %, where the highway ends. 100 % is the console's highway.",
+          "The highway's perspective, as if the camera looked from farther away (below 100 %: the far end wider and its notes larger, more of the highway easy to read) or closer (above 100 %: the far end narrower and more compressed); the strike line stays where it is, as wide. The notes take the same time to cross the highway, so below 100 % they move slower near the strike line (about an eighth slower at 75 %) and above 100 % faster: the switch under it keeps the console's speed. The length above continues the same perspective. 100 % is the console's.",
       },
       .keyboard_tap_title = "Strum when a fret is pressed",
       .keyboard_tap_hint = "Each fret key strums as you press it; frets pressed within 20 ms of each other are one chord, one strum.",
@@ -45,6 +58,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Filmkorn", "Das Korn über dem Bild.",
           "Nachzieheffekt", "Geisterbilder hinter allem, was sich bewegt, in manchen Looks.",
           "Film-Bildrate", "Manche Looks zeigen die Bühne nur etwa 24-mal pro Sekunde neu.",
+          "Noten im Tempo der Konsole", "Die Noten erreichen die Schlaglinie so schnell wie bei 100 %.",
       },
       .toggle_help = {
           "Der Lichtschein um die Bühnenlichter und die hellsten Flächen. Aus ist das Bild schärfer und flacher.",
@@ -53,6 +67,17 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Ein feines Korn über dem Bild, wie bei Film oder altem Video.",
           "Manche Looks lassen verblassende Kopien hinter allem, was sich bewegt, wie eine alte Videokamera. Aus gibt es keine Spuren.",
           "Manche Looks zeigen die Bühne wie ein Film: Ihr Bild ändert sich nur etwa 24-mal pro Sekunde, während Notenspur und HUD flüssig bleiben. Aus bewegt sich die Bühne mit der vollen Bildrate; sie wird dann in jedem Bild gezeichnet, mehr Arbeit für Prozessor und Grafikkarte.",
+          "Mit einer Perspektive außer 100 % brauchen die Noten gleich lang über die Bahn, erreichen die Schlaglinie also unter 100 % langsamer (bei 75 % etwa ein Achtel) und über 100 % schneller. Eingeschaltet ändert sich die Zeit auf der Bahn mit der Perspektive, sodass sie sie im Tempo der Konsole erreichen: Unter 100 % ist jede Note kürzer zu sehen (auf Experte bei 75 % 1,04 s statt 1,2; eine längere Bahn gleicht das aus), über 100 % länger. Breakneck Speed im Spiel wirkt wie gewohnt zusätzlich. Aus: die Zeiten der Konsole.",
+      },
+      .choices = {
+          "Notenbahn-Größe", "Die Größe der Notenbahn, wenn du allein spielst.",
+          "Notenbahn-Länge", "Noten früher sehen, von weiter her.",
+          "Notenbahn-Perspektive", "Wie geneigt die Bahn wirkt: flacher oder steiler.",
+      },
+      .choice_help = {
+          "Macht die Notenbahn kleiner oder größer, wenn du allein spielst, verankert an der Schlaglinie. Bei 80 % ist mehr von der Bühne zu sehen. 100 % ist die Größe der Konsole; mit zwei oder mehr Spielern bleiben die Größen des Spiels.",
+          "Zeigt jede Note entsprechend früher, wie in Clone Hero: Die Notenbahn der Konsole setzt sich über ihr fernes Ende hinaus in ihrer eigenen Perspektive fort, wird dadurch etwas höher, und die zusätzlichen Noten kommen von weiter her, während jede Note die Schlaglinie mit derselben Geschwindigkeit erreicht. Auf Experte erscheint eine Note normalerweise 1,2 s, bevor du sie spielst; bei 150 % 1,8 s. Das Timing zum Treffen der Noten ändert sich nicht. Gilt für alle Spieler; mit drei Spielern endet sie bei 143 %, wo die Bahn aufhört. 100 % ist die Notenbahn der Konsole.",
+          "Die Perspektive der Notenbahn, als blicke die Kamera von weiter weg (unter 100 %: das ferne Ende breiter, seine Noten größer, mehr von der Bahn gut lesbar) oder von näher (über 100 %: das ferne Ende schmaler und gestauchter); die Schlaglinie bleibt, wo sie ist, und so breit. Die Noten brauchen gleich lang über die Bahn, daher bewegen sie sich unter 100 % nahe der Schlaglinie langsamer (bei 75 % etwa ein Achtel) und über 100 % schneller: Der Schalter darunter behält das Tempo der Konsole. Die Länge oben setzt dieselbe Perspektive fort. 100 % ist die der Konsole.",
       },
       .keyboard_tap_title = "Anschlag beim Drücken eines Bunds",
       .keyboard_tap_hint = "Jede Bundtaste schlägt an, wenn du sie drückst; Bünde, die du innerhalb von 20 ms drückst, sind ein Akkord, ein Anschlag.",
@@ -69,6 +94,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Grain de film", "Le grain sur l'image.",
           "Traînées", "Des images fantômes derrière ce qui bouge, dans certains looks.",
           "Cadence de film", "Certains looks ne rafraîchissent la scène qu'environ 24 fois par seconde.",
+          "Notes à la vitesse de la console", "Les notes arrivent à la ligne de frappe aussi vite qu'à 100 %.",
       },
       .toggle_help = {
           "Le halo de lumière autour des projecteurs de la scène et des surfaces les plus claires. Désactivé, l'image est plus nette et plus plate.",
@@ -77,6 +103,17 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Un grain fin sur l'image, comme sur un film ou une vieille vidéo.",
           "Certains looks laissent des copies qui s'estompent derrière ce qui bouge, comme une vieille caméra vidéo. Désactivé, il n'y a pas de traînées.",
           "Certains looks montrent la scène comme un film : son image ne change qu'environ 24 fois par seconde, tandis que la piste de notes et l'interface restent fluides. Désactivé, la scène bouge à la cadence complète ; elle est alors dessinée à chaque image, plus de travail pour le processeur et la carte graphique.",
+          "Avec une perspective autre que 100 %, les notes mettent le même temps à parcourir la piste : elles arrivent donc à la ligne de frappe plus lentement sous 100 % (environ un huitième de moins à 75 %) et plus vite au-dessus. Activé, le temps sur la piste change avec la perspective pour qu'elles y arrivent à la vitesse de la console : sous 100 % chaque note reste visible moins longtemps (en Expert 1,04 s au lieu de 1,2 à 75 % ; une piste plus longue le rend), au-dessus de 100 % plus longtemps. Le Breakneck Speed du jeu s'ajoute comme d'habitude. Désactivé, les temps de la console.",
+      },
+      .choices = {
+          "Taille de la piste", "La taille de la piste de notes quand vous jouez seul.",
+          "Longueur de la piste", "Les notes vues plus tôt, venant de plus loin.",
+          "Perspective de la piste", "L'inclinaison de la piste : plus plate ou plus raide.",
+      },
+      .choice_help = {
+          "Réduit ou agrandit la piste de notes quand vous jouez seul, ancrée à la ligne de frappe. À 80 %, on voit davantage la scène autour. 100 % est la taille de la console ; à deux joueurs ou plus, les tailles du jeu restent.",
+          "Montre chaque note d'autant plus tôt, comme dans Clone Hero : la piste de la console se prolonge au-delà de son bout lointain dans sa propre perspective, elle devient donc un peu plus haute et les notes en plus viennent de plus loin, tandis que chaque note arrive à la ligne de frappe à la même vitesse. En Expert, une note apparaît normalement 1,2 s avant que vous la jouiez ; à 150 %, 1,8 s. Le timing pour toucher les notes ne change pas. S'applique à tous les joueurs ; à trois joueurs elle s'arrête à 143 %, là où la piste finit. 100 % est la piste de la console.",
+          "La perspective de la piste, comme si la caméra regardait de plus loin (sous 100 % : le bout lointain plus large et ses notes plus grandes, plus de piste facile à lire) ou de plus près (au-dessus de 100 % : le bout lointain plus étroit et plus tassé) ; la ligne de frappe reste à sa place, aussi large. Les notes mettent le même temps à parcourir la piste : sous 100 % elles avancent donc plus lentement près de la ligne de frappe (environ un huitième de moins à 75 %), et plus vite au-dessus de 100 % ; l'interrupteur dessous garde la vitesse de la console. La longueur ci-dessus prolonge la même perspective. 100 % est celle de la console.",
       },
       .keyboard_tap_title = "Gratter en appuyant sur une frette",
       .keyboard_tap_hint = "Chaque touche de frette gratte quand vous l'appuyez ; des frettes appuyées à moins de 20 ms d'écart forment un accord, un seul grattage.",
@@ -93,6 +130,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Grano de película", "El grano sobre la imagen.",
           "Estelas", "Imágenes fantasma detrás de lo que se mueve, en algunos estilos.",
           "Cuadros de película", "Algunos estilos actualizan el escenario solo unas 24 veces por segundo.",
+          "Notas a la velocidad de la consola", "Las notas llegan a la línea de golpe tan rápido como al 100 %.",
       },
       .toggle_help = {
           "El halo de luz alrededor de las luces del escenario y de las superficies más brillantes. Desactivado, la imagen es más nítida y más plana.",
@@ -101,6 +139,17 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Un grano fino sobre la imagen, como en una película o un video antiguo.",
           "Algunos estilos dejan copias que se desvanecen detrás de lo que se mueve, como una cámara de video antigua. Desactivado, no hay estelas.",
           "Algunos estilos muestran el escenario como una película: su imagen cambia solo unas 24 veces por segundo mientras la autopista de notas y el HUD siguen fluidos. Desactivado, el escenario se mueve a la tasa de cuadros completa; se dibuja entonces en cada cuadro, más trabajo para el procesador y la tarjeta gráfica.",
+          "Con una perspectiva distinta de 100 % las notas tardan lo mismo en recorrer el highway, así que llegan a la línea de golpe más lento bajo 100 % (cerca de una octava parte menos al 75 %) y más rápido sobre 100 %. Activado, el tiempo en el highway cambia con la perspectiva para que lleguen a la velocidad de la consola: bajo 100 % cada nota se ve menos tiempo (en Experto 1,04 s en vez de 1,2 al 75 %; un highway más largo lo devuelve), sobre 100 % más tiempo. El Breakneck Speed del juego funciona encima como siempre. Desactivado, los tiempos de la consola.",
+      },
+      .choices = {
+          "Escala del highway", "El tamaño del highway de notas cuando tocas solo.",
+          "Largo del highway", "Las notas se ven antes, desde más lejos.",
+          "Perspectiva del highway", "Qué tan inclinado se ve el highway: más plano o más empinado.",
+      },
+      .choice_help = {
+          "Hace el highway de notas más pequeño o más grande cuando tocas solo, anclado en la línea de golpe. Al 80 % se ve más del escenario alrededor. 100 % es el tamaño de la consola; con dos o más jugadores se quedan los tamaños del juego.",
+          "Muestra cada nota así de antes, como en Clone Hero: el highway de la consola continúa más allá de su extremo lejano en su propia perspectiva, así que se hace un poco más alto y las notas de más vienen desde más lejos, mientras cada nota llega a la línea de golpe a la misma velocidad. En Experto una nota aparece normalmente 1,2 s antes de tocarla; al 150 %, 1,8 s. El momento para acertar las notas no cambia. Vale para todos los jugadores; con tres jugadores llega hasta 143 %, donde termina el highway. 100 % es el highway de la consola.",
+          "La perspectiva del highway, como si la cámara mirara desde más lejos (bajo 100 %: el extremo lejano más ancho y sus notas más grandes, se lee más del highway) o desde más cerca (sobre 100 %: el extremo lejano más angosto y más comprimido); la línea de golpe se queda en su lugar, igual de ancha. Las notas tardan lo mismo en recorrer el highway, así que bajo 100 % se mueven más lento cerca de la línea de golpe (cerca de una octava parte menos al 75 %) y sobre 100 % más rápido: el interruptor de abajo mantiene la velocidad de la consola. El largo de arriba continúa la misma perspectiva. 100 % es la de la consola.",
       },
       .keyboard_tap_title = "Rasguear al pulsar un traste",
       .keyboard_tap_hint = "Cada tecla de traste rasguea al pulsarla; los trastes pulsados con menos de 20 ms de diferencia son un acorde, un rasgueo.",
@@ -117,6 +166,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Grana della pellicola", "La grana sull'immagine.",
           "Scie", "Immagini fantasma dietro ciò che si muove, in alcuni look.",
           "Fotogrammi da pellicola", "Alcuni look aggiornano il palco solo circa 24 volte al secondo.",
+          "Note alla velocità della console", "Le note arrivano alla linea di battuta veloci come al 100 %.",
       },
       .toggle_help = {
           "L'alone di luce attorno alle luci del palco e alle superfici più chiare. Disattivato, l'immagine è più nitida e più piatta.",
@@ -125,6 +175,17 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Una grana fine sull'immagine, come su una pellicola o un vecchio video.",
           "Alcuni look lasciano copie che sfumano dietro ciò che si muove, come una vecchia videocamera. Disattivato, non ci sono scie.",
           "Alcuni look mostrano il palco come una pellicola: la sua immagine cambia solo circa 24 volte al secondo mentre la corsia delle note e l'HUD restano fluidi. Disattivato, il palco si muove al frame rate pieno; viene allora disegnato in ogni fotogramma, più lavoro per il processore e la scheda grafica.",
+          "Con una prospettiva diversa dal 100 % le note impiegano lo stesso tempo a percorrere la pista, quindi arrivano alla linea di battuta più lente sotto il 100 % (circa un ottavo in meno al 75 %) e più veloci sopra. Attivato, il tempo sulla pista cambia con la prospettiva perché vi arrivino alla velocità della console: sotto il 100 % ogni nota resta visibile meno a lungo (in Esperto 1,04 s invece di 1,2 al 75 %; una pista più lunga lo restituisce), sopra il 100 % più a lungo. Il Breakneck Speed del gioco si aggiunge come sempre. Disattivato, i tempi della console.",
+      },
+      .choices = {
+          "Dimensione della pista", "La dimensione della pista delle note quando suoni da solo.",
+          "Lunghezza della pista", "Le note viste prima, da più lontano.",
+          "Prospettiva della pista", "Quanto è inclinata la pista: più piatta o più ripida.",
+      },
+      .choice_help = {
+          "Rende la pista delle note più piccola o più grande quando suoni da solo, ancorata alla linea di battuta. All'80 % si vede più palco intorno. 100 % è la dimensione della console; con due o più giocatori restano le dimensioni del gioco.",
+          "Mostra ogni nota altrettanto prima, come in Clone Hero: la pista della console prosegue oltre la sua estremità lontana nella sua stessa prospettiva, quindi diventa un po' più alta e le note in più arrivano da più lontano, mentre ogni nota arriva alla linea di battuta alla stessa velocità. In Esperto una nota appare normalmente 1,2 s prima di suonarla; al 150 %, 1,8 s. Il tempo per colpire le note non cambia. Vale per tutti i giocatori; con tre giocatori arriva al 143 %, dove finisce la pista. 100 % è la pista della console.",
+          "La prospettiva della pista, come se la telecamera guardasse da più lontano (sotto il 100 %: l'estremità lontana più larga e le sue note più grandi, si legge più pista) o da più vicino (sopra il 100 %: l'estremità lontana più stretta e più compressa); la linea di battuta resta al suo posto, larga uguale. Le note impiegano lo stesso tempo a percorrere la pista, quindi sotto il 100 % si muovono più lente vicino alla linea di battuta (circa un ottavo in meno al 75 %) e sopra il 100 % più veloci: l'interruttore sotto mantiene la velocità della console. La lunghezza sopra prosegue la stessa prospettiva. 100 % è quella della console.",
       },
       .keyboard_tap_title = "Plettrata alla pressione di un tasto",
       .keyboard_tap_hint = "Ogni tasto plettra quando lo premi; i tasti premuti entro 20 ms l'uno dall'altro sono un accordo, una plettrata.",

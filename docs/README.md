@@ -18,3 +18,4 @@ the symptom, the cause, the fix and how to turn the fix off, so that you can che
 | [screen-effects.md](screen-effects.md): the bloom, depth of field, color looks, film grain, trails and film frame rate | Switches (`src/screen_fx.cpp`; the launcher's screen effects) |
 | [frame-rate.md](frame-rate.md): 120, 144, 160, 165 or 240 FPS | First version (`src/framerate.cpp`; the launcher's frame rate row) |
 | [audio-mixer-barrier.md](audio-mixer-barrier.md): the sound stops, two processors stay at 100 % and a song never ends (a race between the audio library's two mixing threads) | Fixed (`src/audio_barrier.cpp`) |
+| [highway.md](highway.md): the note highway's size, length and perspective, as in GH Warriors of Rock | The launcher's Mods > Highway (`src/highway.cpp`) |
