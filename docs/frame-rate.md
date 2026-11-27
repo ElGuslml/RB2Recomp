@@ -12,23 +12,37 @@ rate when the choice is that rate, as in the Guitar Hero games), and the game pr
 clocks are real time: a song's time comes from its audio, the band and the crowd follow it.
 
 What counts frames instead of time is corrected where it is found:
-- The venues' film frame rate (the screen effects' "Film frame rate", `docs/screen-effects.md`) holds the stage for
-  `120 / fps` frames, 24 a second at 60 frames a second only: it is given `fps × 60 / rate`, so it stays 24 at any rate
-  (at 120 FPS the stage was drawn 120 times in 600 frames, 24 a second, as at 60). It is off by default. While it
-  holds the stage the characters are not updated either, and the hair and the camera shake below take the look's rate
-  as theirs.
-- The characters' hair (`CharHair::Poll`, `sub_823E06E8`): one simulation step a frame, its stiffness and friction
-  applied per step. It is run once per 1/60 s of frames (half the frames at 120 FPS). With the film frame rate off it
-  is given 60 steps a second, not the look's 24: the characters are then updated in every frame, and in the looks with
-  a film rate the hair moved 2.5 times too fast, at 60 FPS too.
+- The venues' film frame rate (the screen effects' "Film frame rate", `docs/screen-effects.md`) draws the stage once
+  in a cycle of `120 / fps` half frames, 24 a second at 60 frames a second only: it is given `fps × 60 / rate`, so it
+  stays 24 at any rate (at 120 FPS the stage was drawn 120 times in 600 frames, 24 a second, as at 60). It is off by
+  default. The characters, their hair and the camera's shots are still updated in every frame but one of a cycle: 36
+  times a second on the console with a look of 24, 135 at 160 FPS.
+- What hangs and sways (`CharHair::Poll`, `sub_823E06E8`: the characters' hair, the menus' banners, the birds'
+  wings): one simulation step a frame, its stiffness and friction applied per step, and its bones placed from the
+  simulation's points in every frame. It is stepped 60 times a second of real time, and in every frame its bones are
+  placed between the last two steps' points by the time since the last one, so it moves in every frame. With the film
+  frame rate off it is given 60 steps a second, not the look's 24: the characters are then updated in every frame,
+  and in the looks with a film rate the hair moved 2.5 times too fast, at 60 FPS too. With it on, the look's rate and
+  the console's 36 steps a second.
 - The camera shake of some shots (`sub_82328590`): its spring steps by 60 / fps a call and kicks with a fixed chance a
-  call. Both are given the rate it is really called at (two `[[midasm_hook]]`s, `0x823285FC` and `0x823287C4`).
+  call. Both are given the rate it is really called at (two `[[midasm_hook]]`s, `0x823285FC` and `0x823287C4`); with
+  the film frame rate on, the console's calls a second over the calls here.
 - The menus' button legend (HelpBarPanel, `sub_824DFFF8` for each of its 9 slots): its icons switch after a number of
   calls and fade by a step a call. Each slot is run once per 1/60 s of frames.
 
 Checked at 60 and 120 FPS by counting the calls (a temporary probe): the hair 420 steps a second of 420 calls at 60
 (7 characters' hair) and 360 of 720 at 120 (6), the legend's slots 540 steps a second at both, the shake's step 1.0 at
 60 and 0.5 at 120.
+
+**The banner, the wings and the hair in two poses (2026-11-26).** Symptom, above 60 FPS: the instrument banner, the
+main menu's eagle and the characters' hair trembled, each drawn in two poses in turn. Cause: the first version ran
+the hair's poll only in the frames that owed a step, and in the others nothing placed its bones, which then sat where
+their parents carry them (at 160 FPS, 100 frames a second in that pose and 60 in the simulated one: 10 and 6 of 16
+screenshots). With the film frame rate on, the characters' hair and the camera shake were also taken to be updated 24
+times a second and were left alone: they are updated in most frames, so the hair stepped 136 times a second (5.7 times
+too fast at 160 FPS) and the shake 3.75 times the console's. Fix: the two entries above. Checked at 160 FPS: 16
+screenshots of the banner in one pose; the hair 60 steps a second of 160 polls, and 36 with the film frame rate on;
+the shake's step 0.375 (60 / 160), and 2.5 × 0.266 with the film frame rate on.
 
 Known to count frames, not corrected yet (a read of the code, 2026-11-17): the vocals' detection of a sung wobble (3 to
 8 frames), the lens flares' fades, the sustained notes' tail fading; likely the trails and the lag calibration's one

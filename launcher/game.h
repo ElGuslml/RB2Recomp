@@ -142,6 +142,13 @@ inline constexpr std::array<Toggle, 6> kToggles{{
     {"rb2_fx_low_fps", false, ToggleGroup::kScreenEffects},
 }};
 
+// Rows of the game's own with several values (game_types.h's Choice, launcher 3.29): none yet.
+inline constexpr std::array<Choice, 0> kChoices{};
+// Launcher 3.30's Mods > Highway (its gallery and preview, read from a Neversoft pak): not for this game's engine.
+inline constexpr bool kHighwayPreview = false;
+inline constexpr HighwayGallery kHighwayGallery{};
+inline constexpr HighwayAssets kHighwayAssets{};
+
 // Whether some switch is in `group`.
 constexpr bool HasToggles(ToggleGroup group) {
   for (const Toggle& toggle : kToggles) {
@@ -268,6 +275,10 @@ struct GameTexts {
   std::array<const char*, kToggles.size() * 2> toggles;
   // kToggles' help, the Settings tab's panel for the row in focus; null: the hint.
   std::array<const char*, kToggles.size()> toggle_help{};
+  // kChoices' rows (launcher 3.29): a title and a hint each, their help and their values' names.
+  std::array<const char*, kChoices.size() * 2> choices{};
+  std::array<const char*, kChoices.size()> choice_help{};
+  std::array<std::array<const char*, 2>, kChoices.size()> choice_values{};
   // The first run's last screen (the game installed), in the game's spirit; null: the launcher's own.
   const char* done_title = nullptr;
   const char* done_text = nullptr;
