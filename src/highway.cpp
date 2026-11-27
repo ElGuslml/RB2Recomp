@@ -30,6 +30,12 @@
 //     the strike line keeps its place and its width; D so that the far end's depth over the strike line's is the
 //     console's to the power p (25 %: 5.5 times as far, fov 3.9 degrees; 150 %: half as far, 38.6 degrees). Composed
 //     with the size, so 100 % keeps the console's perspective at any size;
+//   - the highway's foot kept on the screen: a steeper perspective or a larger size enlarges the part below the strike
+//     line (the multiplier, the Overdrive meter) more than the strike line, and took it past the screen's bottom
+//     (Gustavo's capture at 150 %). The track's point at the bottom of the console's view (y = -14.3 with one player)
+//     is kept at least where the console has it: the camera lowered along its own up axis, which changes no depth (the
+//     perspective and the strike line's width stay) and lifts the near part more than the far one; the strike line
+//     rises a little (150 %: 83 % -> 75.5 % of the screen's height);
 //   - keep speed: with a perspective other than 100 %, the view time x s, s the notes' speed at the strike line
 //     against the console's at the same size, so they cross it at the console's speed on the screen; practice's own
 //     speeds / s.
@@ -189,6 +195,26 @@ double ScreenY(const Rig& rig, double y) {
   return ((y - rig.cy) * rig.uy - rig.cz * rig.uz) / (Depth(rig, y) * rig.tan_half);
 }
 
+// The track's point at the bottom of the view (its screen height -1), within the highway's surface (y >= -50; the
+// surface's end when all of it is in view).
+double BottomOfView(const Rig& rig) {
+  constexpr double kSurfaceStart = -50.0;
+  if (Depth(rig, kSurfaceStart) <= 1.0 || ScreenY(rig, kSurfaceStart) >= -1.0) return kSurfaceStart;
+  double low = kSurfaceStart, high = 0.0;
+  for (int i = 0; i < 60; ++i) {
+    const double middle = 0.5 * (low + high);
+    if (ScreenY(rig, middle) < -1.0) {
+      low = middle;
+    } else {
+      high = middle;
+    }
+  }
+  return 0.5 * (low + high);
+}
+
+// The strike line's height on the screen, in percent from the top.
+double PercentFromTop(const Rig& rig, double y) { return (1.0 - ScreenY(rig, y)) * 50.0; }
+
 // The notes' speed on the screen at the strike line, for a strike line of the same width (its width is 1 / (depth x
 // tan(fov / 2)) times a constant).
 double SpeedForWidth(const Rig& rig) {
@@ -298,9 +324,21 @@ REX_HOOK_RAW(sub_823A97A0) {
   double back = target_ratio > 1.0001 ? (far_depth - target_ratio * near_depth) / (target_ratio - 1.0) : 0.0;
   back = std::max(back, 10.0 - near_depth);  // The camera stays well before the strike line.
   const double t = kCameraTilt * kDegrees;
-  const double new_y = y_pos / scale - back * std::cos(t), new_z = z_pos / scale - back * std::sin(t);
+  double new_y = y_pos / scale - back * std::cos(t), new_z = z_pos / scale - back * std::sin(t);
   const double new_fov = 2.0 * std::atan(std::tan(fov * kDegrees * 0.5) * near_depth / (near_depth + back)) / kDegrees;
-  const Rig changed = MakeRig(new_y, new_z, new_fov, pitch);
+  Rig changed = MakeRig(new_y, new_z, new_fov, pitch);
+
+  // The highway's foot: the console's bottom-of-view point at least as high as the console has it (the camera lowered
+  // along its up axis: no depth changes).
+  const double foot = BottomOfView(console);
+  const double foot_wanted = ScreenY(console, foot);
+  double lowered = 0.0;
+  if (Depth(changed, foot) > 1.0 && ScreenY(changed, foot) < foot_wanted) {
+    lowered = (foot_wanted - ScreenY(changed, foot)) * Depth(changed, foot) * changed.tan_half;
+    new_y += lowered * std::sin(t);
+    new_z -= lowered * std::cos(t);
+    changed = MakeRig(new_y, new_z, new_fov, pitch);
+  }
   const double speed = SpeedForWidth(changed) / SpeedForWidth(console);
   const double keep = keep_speed && perspective_percent != 100 ? speed : 1.0;
 
@@ -316,10 +354,11 @@ REX_HOOK_RAW(sub_823A97A0) {
     g_speed_factor = keep;
   }
   REXLOG_INFO("[highway] {} gem track(s): camera ({:.2f}, {:.2f}) fov {:.2f} -> ({:.2f}, {:.2f}) fov {:.2f}; length "
-              "{:.2f} (asked {:.2f}), size {:.2f}, perspective {:.2f}; the notes' speed at the strike line x{:.3f}, "
-              "view time x{:.3f}",
-              gem_tracks, y_pos, z_pos, fov, new_y, new_z, new_fov, length, length_asked, scale, p, speed,
-              length * keep);
+              "{:.2f} (asked {:.2f}), size {:.2f}, perspective {:.2f}; the strike line at {:.1f} % of the screen's "
+              "height (console {:.1f} %, the camera lowered {:.2f} to keep the foot at y = {:.1f} in view); the notes' "
+              "speed at the strike line x{:.3f}, view time x{:.3f}",
+              gem_tracks, y_pos, z_pos, fov, new_y, new_z, new_fov, length, length_asked, scale, p,
+              PercentFromTop(changed, 0.0), PercentFromTop(console, 0.0), lowered, foot, speed, length * keep);
 
   __imp__sub_823A97A0(ctx, base);
 

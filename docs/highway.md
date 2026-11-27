@@ -28,6 +28,12 @@ a note is on the highway: 2.4 s on Easy to 1.2 s on Expert) gives every track it
     strike line keeps its place and width while the far end's depth over the strike line's becomes the console's to
     the power p (1 player: 25 % puts the camera 5.5 times as far with a 3.9° field of view, 150 % half as far with
     38.6°). Composed with the size, so 100 % keeps the console's perspective at any size.
+  - **The highway's foot kept on the screen**: a steeper perspective or a larger size enlarges the part below the
+    strike line (the multiplier, the Overdrive meter) more than the strike line, and took it past the screen's bottom
+    (perspective 150 %, size 80 %: the console's bottom-of-view point at 108.6 % of the screen's height). That point
+    (y = −14.3 with one player) is kept at least where the console has it: the camera lowered along its own up axis,
+    which changes no depth (the perspective and the strike line's width stay); the strike line rises a little (1
+    player, 150 %: from 83 % to 75.5 % of the screen's height; 150 % at size 80 %: 77 %). Below 100 % nothing moves.
   - **The notes at the console's speed** (with a perspective other than 100 %): the view time × s, s the notes' speed
     at the strike line against the console's for the same width (1 player: 0.67 at 25 %, 0.87 at 75 %, 1.35 at
     150 %).
@@ -35,7 +41,8 @@ a note is on the highway: 2.4 s on Easy to 1.2 s on Expert) gives every track it
   panel's factor (length × the speed's).
 - `sub_822B05A0` (TrackDir::SetYPerSecond, practice's own speeds): divided by the speed's factor.
 
-The log has one line per configuration applied: `[highway] N gem track(s): camera (y, z) fov ... -> ...; length ...`.
+The log has one line per configuration applied: `[highway] N gem track(s): camera (y, z) fov ... -> ...; length ...;
+the strike line at ... % of the screen's height (console ... %, the camera lowered ...)`.
 
 The camera rig's constants (`track/tracksystem.milo`): scaler.grp turned +40° about X, game.cam −6°; the track on
 z = 0 along y, the strike line at y = 0.
