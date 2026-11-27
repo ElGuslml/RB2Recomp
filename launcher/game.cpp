@@ -1,5 +1,6 @@
-// This game's own texts (game.h): the screen effects' switches, the Instruments page's words (a controller's two
-// parts, the keyboard's strum switch) and the guitar's and the drums' functions on the Keyboard and Gamepad pages, in
+// This game's own texts (game.h): the screen effects' switches, the menus' black bars, the guitar's effects (its row
+// and the D-pad's switch), the Instruments page's words (a controller's two parts, the keyboard's strum switch) and
+// the guitar's and the drums' functions on the Keyboard and Gamepad pages, in
 // the launcher's languages (English, German, French, Spanish, Italian). The first run's screens are the launcher's own.
 // GH Warriors of Rock's, with Rock Band's words: Overdrive, a kit of four pads and a kick pedal (no cymbals in Rock
 // Band 2).
@@ -21,6 +22,8 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Film grain", "The grain over the image.",
           "Trails", "Ghost images left behind what moves, in some looks.",
           "Film frame rate", "Some looks update the stage only about 24 times a second.",
+          "Black bars in the menus", "With an ultrawide format: the menus at 16:9, black at the sides; songs fill the screen.",
+          "Change effects with the D-pad", "Left and right on the D-pad pick the guitar's effect during a song.",
       },
       .toggle_help = {
           "The halo of light around the stage's lights and the brightest surfaces. Off, the image is sharper and flatter.",
@@ -29,7 +32,16 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "A fine grain over the image, as on film or old video.",
           "Some looks leave fading copies of what moves behind it, as an old video camera does. Off, there are no trails.",
           "Some looks show the stage as film does: its picture changes only about 24 times a second while the note highway and the HUD stay smooth. Off, the stage moves at the full frame rate; it is then drawn in every frame, more work for the processor and the graphics card.",
+          "With an image format wider than 16:9, the menus, the loading screens and the videos, made for 16:9, are shown with black bars at the sides. From a song's intro the stage fills the whole screen. Off, the menus fill the screen too; their art, made for 16:9, ends before the edges.",
+          "During a song, left and right on the D-pad step through the guitar's sound effects: wah, flanger, echo, chorus and none, with any guitar or controller, as a Rock Band guitar's effects switch does. The effect's icon on the track shows which one. The choice stays from song to song; a Rock Band guitar's switch, when moved, takes over again. On the keyboard: Shift + Left and Shift + Right.",
       },
+      .choices = {
+          "Guitar effect", "The guitar's sound effect in a song.",
+      },
+      .choice_help = {
+          "A Rock Band guitar picks its sound effect with its five-way switch; on other guitars and controllers the game reads no switch, and their effect stays off. Effects switch: as on the console. Wah, Flanger, Echo, Chorus: that effect for every guitar. None: no effect, even with a Rock Band guitar.",
+      },
+      .choice_values = {{{"Effects switch", "Wah", "Flanger", "Echo", "Chorus", "None"}}},
       .keyboard_tap_title = "Strum when a fret is pressed",
       .keyboard_tap_hint = "Each fret key strums as you press it; frets pressed within 20 ms of each other are one chord, one strum.",
       .part_instrument = "Guitar",
@@ -45,6 +57,8 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Filmkorn", "Das Korn über dem Bild.",
           "Nachzieheffekt", "Geisterbilder hinter allem, was sich bewegt, in manchen Looks.",
           "Film-Bildrate", "Manche Looks zeigen die Bühne nur etwa 24-mal pro Sekunde neu.",
+          "Schwarze Balken in Menüs", "Bei Ultrawide: Menüs in 16:9, schwarz an den Seiten; Songs füllen den Bildschirm.",
+          "Effekte mit dem Steuerkreuz wechseln", "Links und rechts auf dem Steuerkreuz wählen im Song den Gitarreneffekt.",
       },
       .toggle_help = {
           "Der Lichtschein um die Bühnenlichter und die hellsten Flächen. Aus ist das Bild schärfer und flacher.",
@@ -53,7 +67,16 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Ein feines Korn über dem Bild, wie bei Film oder altem Video.",
           "Manche Looks lassen verblassende Kopien hinter allem, was sich bewegt, wie eine alte Videokamera. Aus gibt es keine Spuren.",
           "Manche Looks zeigen die Bühne wie ein Film: Ihr Bild ändert sich nur etwa 24-mal pro Sekunde, während Notenspur und HUD flüssig bleiben. Aus bewegt sich die Bühne mit der vollen Bildrate; sie wird dann in jedem Bild gezeichnet, mehr Arbeit für Prozessor und Grafikkarte.",
+          "Bei einem Bildformat breiter als 16:9 erscheinen die Menüs, die Ladebildschirme und die Videos, die für 16:9 gemacht sind, mit schwarzen Balken an den Seiten. Ab dem Intro eines Songs füllt die Bühne den ganzen Bildschirm. Aus füllen auch die Menüs den Bildschirm; ihre für 16:9 gemachte Grafik endet vor den Rändern.",
+          "Während eines Songs schalten links und rechts auf dem Steuerkreuz durch die Klangeffekte der Gitarre: Wah, Flanger, Echo, Chorus und keiner, mit jeder Gitarre und jedem Controller, wie der Effektschalter einer Rock-Band-Gitarre. Das Symbol des Effekts auf der Spur zeigt, welcher es ist. Die Wahl bleibt von Song zu Song; wird der Schalter einer Rock-Band-Gitarre bewegt, gilt wieder er. Auf der Tastatur: Umschalt + Links und Umschalt + Rechts.",
       },
+      .choices = {
+          "Gitarreneffekt", "Der Klangeffekt der Gitarre im Song.",
+      },
+      .choice_help = {
+          "Eine Rock-Band-Gitarre wählt ihren Klangeffekt mit ihrem Fünfwegeschalter; bei anderen Gitarren und Controllern liest das Spiel keinen Schalter, und ihr Effekt bleibt aus. Effektschalter: wie auf der Konsole. Wah, Flanger, Echo, Chorus: dieser Effekt für jede Gitarre. Keiner: kein Effekt, auch nicht mit einer Rock-Band-Gitarre.",
+      },
+      .choice_values = {{{"Effektschalter", "Wah", "Flanger", "Echo", "Chorus", "Keiner"}}},
       .keyboard_tap_title = "Anschlag beim Drücken eines Bunds",
       .keyboard_tap_hint = "Jede Bundtaste schlägt an, wenn du sie drückst; Bünde, die du innerhalb von 20 ms drückst, sind ein Akkord, ein Anschlag.",
       .part_instrument = "Gitarre",
@@ -69,6 +92,8 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Grain de film", "Le grain sur l'image.",
           "Traînées", "Des images fantômes derrière ce qui bouge, dans certains looks.",
           "Cadence de film", "Certains looks ne rafraîchissent la scène qu'environ 24 fois par seconde.",
+          "Bandes noires dans les menus", "En ultra-large : les menus en 16:9, noir sur les côtés ; les chansons remplissent l'écran.",
+          "Changer d'effet avec la croix", "Gauche et droite sur la croix choisissent l'effet de la guitare pendant une chanson.",
       },
       .toggle_help = {
           "Le halo de lumière autour des projecteurs de la scène et des surfaces les plus claires. Désactivé, l'image est plus nette et plus plate.",
@@ -77,7 +102,16 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Un grain fin sur l'image, comme sur un film ou une vieille vidéo.",
           "Certains looks laissent des copies qui s'estompent derrière ce qui bouge, comme une vieille caméra vidéo. Désactivé, il n'y a pas de traînées.",
           "Certains looks montrent la scène comme un film : son image ne change qu'environ 24 fois par seconde, tandis que la piste de notes et l'interface restent fluides. Désactivé, la scène bouge à la cadence complète ; elle est alors dessinée à chaque image, plus de travail pour le processeur et la carte graphique.",
+          "Avec un format d'image plus large que 16:9, les menus, les écrans de chargement et les vidéos, faits pour le 16:9, sont affichés avec des bandes noires sur les côtés. Dès l'intro d'une chanson, la scène remplit tout l'écran. Désactivé, les menus remplissent aussi l'écran ; leurs images, faites pour le 16:9, s'arrêtent avant les bords.",
+          "Pendant une chanson, gauche et droite sur la croix directionnelle passent d'un effet sonore de la guitare à l'autre : wah, flanger, écho, chorus et aucun, avec n'importe quelle guitare ou manette, comme le sélecteur d'effets d'une guitare Rock Band. L'icône de l'effet sur la piste indique lequel. Le choix reste d'une chanson à l'autre ; le sélecteur d'une guitare Rock Band, quand on le bouge, reprend la main. Au clavier : Maj + Gauche et Maj + Droite.",
       },
+      .choices = {
+          "Effet de guitare", "L'effet sonore de la guitare pendant une chanson.",
+      },
+      .choice_help = {
+          "Une guitare Rock Band choisit son effet sonore avec son sélecteur à cinq positions ; sur les autres guitares et manettes, le jeu ne lit aucun sélecteur, et leur effet reste coupé. Sélecteur d'effets : comme sur la console. Wah, Flanger, Écho, Chorus : cet effet pour toutes les guitares. Aucun : pas d'effet, même avec une guitare Rock Band.",
+      },
+      .choice_values = {{{"Sélecteur d'effets", "Wah", "Flanger", "Écho", "Chorus", "Aucun"}}},
       .keyboard_tap_title = "Gratter en appuyant sur une frette",
       .keyboard_tap_hint = "Chaque touche de frette gratte quand vous l'appuyez ; des frettes appuyées à moins de 20 ms d'écart forment un accord, un seul grattage.",
       .part_instrument = "Guitare",
@@ -93,6 +127,8 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Grano de película", "El grano sobre la imagen.",
           "Estelas", "Imágenes fantasma detrás de lo que se mueve, en algunos estilos.",
           "Cuadros de película", "Algunos estilos actualizan el escenario solo unas 24 veces por segundo.",
+          "Barras negras en los menús", "En ultrawide: los menús en 16:9, negro a los lados; las canciones llenan la pantalla.",
+          "Cambiar efectos con la cruceta", "Izquierda y derecha en la cruceta eligen el efecto de la guitarra durante la canción.",
       },
       .toggle_help = {
           "El halo de luz alrededor de las luces del escenario y de las superficies más brillantes. Desactivado, la imagen es más nítida y más plana.",
@@ -101,7 +137,16 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Un grano fino sobre la imagen, como en una película o un video antiguo.",
           "Algunos estilos dejan copias que se desvanecen detrás de lo que se mueve, como una cámara de video antigua. Desactivado, no hay estelas.",
           "Algunos estilos muestran el escenario como una película: su imagen cambia solo unas 24 veces por segundo mientras la autopista de notas y el HUD siguen fluidos. Desactivado, el escenario se mueve a la tasa de cuadros completa; se dibuja entonces en cada cuadro, más trabajo para el procesador y la tarjeta gráfica.",
+          "Con un formato de imagen más ancho que 16:9, los menús, las pantallas de carga y los videos, hechos para 16:9, se muestran con barras negras a los lados. Desde la intro de una canción el escenario llena toda la pantalla. Desactivado, los menús también llenan la pantalla; su arte, hecho para 16:9, termina antes de los bordes.",
+          "Durante una canción, izquierda y derecha en la cruceta recorren los efectos de sonido de la guitarra: wah, flanger, eco, chorus y ninguno, con cualquier guitarra o control, como el selector de efectos de una guitarra de Rock Band. El ícono del efecto en la pista muestra cuál es. La elección se mantiene de una canción a otra; el selector de una guitarra de Rock Band, al moverlo, vuelve a mandar. En el teclado: Mayús + Izquierda y Mayús + Derecha.",
       },
+      .choices = {
+          "Efecto de la guitarra", "El efecto de sonido de la guitarra durante la canción.",
+      },
+      .choice_help = {
+          "Una guitarra de Rock Band elige su efecto de sonido con su selector de cinco posiciones; en otras guitarras y controles el juego no lee ningún selector y su efecto queda apagado. Selector de efectos: como en la consola. Wah, Flanger, Eco, Chorus: ese efecto para todas las guitarras. Ninguno: sin efecto, incluso con una guitarra de Rock Band.",
+      },
+      .choice_values = {{{"Selector de efectos", "Wah", "Flanger", "Eco", "Chorus", "Ninguno"}}},
       .keyboard_tap_title = "Rasguear al pulsar un traste",
       .keyboard_tap_hint = "Cada tecla de traste rasguea al pulsarla; los trastes pulsados con menos de 20 ms de diferencia son un acorde, un rasgueo.",
       .part_instrument = "Guitarra",
@@ -117,6 +162,8 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Grana della pellicola", "La grana sull'immagine.",
           "Scie", "Immagini fantasma dietro ciò che si muove, in alcuni look.",
           "Fotogrammi da pellicola", "Alcuni look aggiornano il palco solo circa 24 volte al secondo.",
+          "Bande nere nei menu", "In ultrawide: i menu in 16:9, nero ai lati; le canzoni riempiono lo schermo.",
+          "Cambia effetto con la croce", "Sinistra e destra sulla croce scelgono l'effetto della chitarra durante la canzone.",
       },
       .toggle_help = {
           "L'alone di luce attorno alle luci del palco e alle superfici più chiare. Disattivato, l'immagine è più nitida e più piatta.",
@@ -125,7 +172,16 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Una grana fine sull'immagine, come su una pellicola o un vecchio video.",
           "Alcuni look lasciano copie che sfumano dietro ciò che si muove, come una vecchia videocamera. Disattivato, non ci sono scie.",
           "Alcuni look mostrano il palco come una pellicola: la sua immagine cambia solo circa 24 volte al secondo mentre la corsia delle note e l'HUD restano fluidi. Disattivato, il palco si muove al frame rate pieno; viene allora disegnato in ogni fotogramma, più lavoro per il processore e la scheda grafica.",
+          "Con un formato d'immagine più largo di 16:9, i menu, le schermate di caricamento e i video, fatti per il 16:9, sono mostrati con bande nere ai lati. Dall'intro di una canzone il palco riempie tutto lo schermo. Disattivato, anche i menu riempiono lo schermo; la loro grafica, fatta per il 16:9, finisce prima dei bordi.",
+          "Durante una canzone, sinistra e destra sulla croce direzionale scorrono gli effetti sonori della chitarra: wah, flanger, eco, chorus e nessuno, con qualsiasi chitarra o controller, come il selettore di effetti di una chitarra Rock Band. L'icona dell'effetto sulla corsia mostra quale. La scelta resta da una canzone all'altra; il selettore di una chitarra Rock Band, se spostato, torna a decidere. Sulla tastiera: Maiusc + Sinistra e Maiusc + Destra.",
       },
+      .choices = {
+          "Effetto della chitarra", "L'effetto sonoro della chitarra durante la canzone.",
+      },
+      .choice_help = {
+          "Una chitarra Rock Band sceglie il suo effetto sonoro con il selettore a cinque posizioni; sulle altre chitarre e controller il gioco non legge nessun selettore e il loro effetto resta spento. Selettore di effetti: come sulla console. Wah, Flanger, Eco, Chorus: quell'effetto per ogni chitarra. Nessuno: nessun effetto, anche con una chitarra Rock Band.",
+      },
+      .choice_values = {{{"Selettore di effetti", "Wah", "Flanger", "Eco", "Chorus", "Nessuno"}}},
       .keyboard_tap_title = "Plettrata alla pressione di un tasto",
       .keyboard_tap_hint = "Ogni tasto plettra quando lo premi; i tasti premuti entro 20 ms l'uno dall'altro sono un accordo, una plettrata.",
       .part_instrument = "Chitarra",

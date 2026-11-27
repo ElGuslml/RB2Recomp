@@ -132,18 +132,27 @@ inline constexpr std::array<Language, 0> kLanguages{};
 // game.cpp's (GameTexts::toggles and toggle_help, in this order). The game's screen effects (src/screen_fx.cpp,
 // docs/screen-effects.md): the bloom, the depth of field, the venues' color looks, the film grain and the trails, on as
 // on the console, and the looks' emulated film frame rate, off: the stage at the full frame rate, as the note highway
-// (Gustavo, 2026-11-16).
-inline constexpr std::array<Toggle, 6> kToggles{{
+// (Gustavo, 2026-11-16). Game: ultrawide's black bars outside a song (src/widescreen.cpp, docs/ultrawide.md), on.
+// Mods > Sound: the D-pad's left and right change the guitar's effect during a song (src/guitar_fx.cpp,
+// docs/guitar-effects.md), on (Gustavo, 2026-11-27).
+inline constexpr std::array<Toggle, 8> kToggles{{
     {"rb2_fx_bloom", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_depth_of_field", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_color", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_grain", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_trails", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_low_fps", false, ToggleGroup::kScreenEffects},
+    {"rb2_menu_bars", true, ToggleGroup::kGame},
+    {"rb2_guitar_fx_dpad", true, ToggleGroup::kModsSound},
 }};
 
-// Rows of the game's own with several values (game_types.h's Choice, launcher 3.29): none yet.
-inline constexpr std::array<Choice, 0> kChoices{};
+// Rows of the game's own with several values (game_types.h's Choice, launcher 3.29). Mods > Sound: the guitar's sound
+// effect, a Rock Band guitar's effects switch as on the console, or one effect for every guitar (src/guitar_fx.cpp).
+// Their titles, hints, help and values' names are game.cpp's (GameTexts::choices, choice_help, choice_values).
+inline constexpr const char* kGuitarEffects[] = {"switch", "wah", "flanger", "echo", "chorus", "none"};
+inline constexpr std::array<Choice, 1> kChoices{{
+    {"rb2_guitar_fx", kGuitarEffects, "switch", ToggleGroup::kModsSound, "", true},
+}};
 // Launcher 3.30's Mods > Highway (its gallery and preview, read from a Neversoft pak): not for this game's engine.
 inline constexpr bool kHighwayPreview = false;
 inline constexpr HighwayGallery kHighwayGallery{};
@@ -278,7 +287,7 @@ struct GameTexts {
   // kChoices' rows (launcher 3.29): a title and a hint each, their help and their values' names.
   std::array<const char*, kChoices.size() * 2> choices{};
   std::array<const char*, kChoices.size()> choice_help{};
-  std::array<std::array<const char*, 2>, kChoices.size()> choice_values{};
+  std::array<std::array<const char*, 6>, kChoices.size()> choice_values{};
   // The first run's last screen (the game installed), in the game's spirit; null: the launcher's own.
   const char* done_title = nullptr;
   const char* done_text = nullptr;

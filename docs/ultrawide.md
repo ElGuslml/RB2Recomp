@@ -1,8 +1,8 @@
 # Ultrawide displays
 
 **Status: a first version (2026-11-16).** Checked at 3440×1440 with NativeXRenderer and on the Xenos path: the title
-screen, the main menu, the song list and a song (the band, the note highway, the HUD). The menus' 16:9 art does not
-reach the sides (a later version can cover them with black bars, as GH Metallica's does outside a song).
+screen, the main menu, the song list and a song (the band, the note highway, the HUD). Black bars in the menus
+(2026-11-27, `rb2_menu_bars`): built, not yet checked in the game.
 
 ## Symptom
 
@@ -30,6 +30,19 @@ screen's aspect ratio itself), and the cameras are widened by the same factor (t
   screen. Cameras that render to textures (the faces, the song list's panels) and parallel projections are left as
   they are.
 
+## Black bars outside a song
+
+The menus are 3D scenes, widened as the rest, but their art was made for 16:9 and ends before the sides; the loading
+screens and the videos are 16:9 too. With `rb2_menu_bars` (on; the launcher's Settings > Game) a dialog of the SDK's
+ImGui layer covers everything beside the image's 16:9 middle, with either renderer (GH Warriors of Rock's
+`ghwor_menu_bars`), except during a song.
+
+A song is told by the note highway's UI panel, `TrackPanel` (`ui/gen/track_panel.dtb`): the game screen polls it in
+every frame; it is hidden while the song loads (`finish_load`: `set_showing FALSE`) and shown from the song's intro
+(`intro_start`: `set_showing {gamemode get show_track}`). `REX_HOOK_RAW(sub_829BC048)` (TrackPanel's Poll) marks the
+time when the panel it polls is shown (its byte at +44, SetShowing's); the bars stay off while that was in the last
+250 ms. A mode without the track (`show_track` false) keeps the bars.
+
 ## With NativeXRenderer
 
 NativeXRenderer renders at the screen's aspect ratio when its image format is "fill the screen"
@@ -37,6 +50,8 @@ NativeXRenderer renders at the screen's aspect ratio when its image format is "f
 its factor whatever `rb2_ultrawide` says. 60 FPS.
 
 ## Turning it off
+
+The bars alone: Rock Band 2 Launcher's Settings > Game > "Black bars in the menus", or `--rb2_menu_bars=false`.
 
 Choose 16:9 in Rock Band 2 Launcher's image format (it writes `rb2_ultrawide = false` and, for NativeXRenderer,
 `native_x_renderer_fill_screen = false`), or start the game with `--rb2_ultrawide=false`

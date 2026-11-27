@@ -10,6 +10,7 @@
 #include <rex/logging.h>
 #include <rex/system/kernel_state.h>
 #include <rex/system/xthread.h>
+#include <rex/ui/imgui_dialog.h>
 
 #include <native_x_renderer/native_x_renderer.h>
 
@@ -29,8 +30,7 @@ class Rb2App : public rex::ReXApp {
         PPCImageConfig));
   }
 
-  // Other hooks the SDK offers (rex/rex_app.h): OnPostInitLogging, OnLoadXexImage, OnPostLoadXexImage,
-  // OnCreateDialogs, OnShutdown.
+  // Other hooks the SDK offers (rex/rex_app.h): OnPostInitLogging, OnLoadXexImage, OnPostLoadXexImage.
   // Use the "xenos" GPU emulation (rexgpu-xenos.dll) unless another one was given.
   void OnPreSetup(rex::RuntimeConfig& config) override {
     if (config.gpu_plugin.empty()) {
@@ -92,6 +92,11 @@ class Rb2App : public rex::ReXApp {
     rb2::SetOutputSize(pixel_width, pixel_height);
   }
 
+  // Ultrawide's black bars outside a song (src/widescreen.cpp, rb2_menu_bars): a dialog of the SDK's ImGui layer for
+  // the whole session.
+  void OnCreateDialogs(rex::ui::ImGuiDrawer* drawer) override { menu_bars_ = rb2::CreateMenuBars(drawer); }
+  void OnShutdown() override { menu_bars_.reset(); }
+
   // On exit, log whether the game asked to launch another executable.
   void OnGuestThreadExit(rex::system::XThread* thread) override {
     (void)thread;
@@ -103,4 +108,7 @@ class Rb2App : public rex::ReXApp {
     REXLOG_INFO("[rb2] Title exited. launch_path='{}' flags=0x{:X} launch_data={} bytes",
                 ld.launch_path, ld.launch_flags, ld.launch_data.size());
   }
+
+ private:
+  std::unique_ptr<rex::ui::ImGuiDialog> menu_bars_;
 };

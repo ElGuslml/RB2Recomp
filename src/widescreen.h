@@ -1,7 +1,15 @@
-// rb2 - ultrawide displays (docs/ultrawide.md): the game's 3D cameras widened for a screen wider than 16:9.
+// rb2 - ultrawide displays (docs/ultrawide.md): the game's 3D cameras widened for a screen wider than 16:9, and
+// black bars at the sides outside a song (rb2_menu_bars): the menus, the loading screens and the videos were made for
+// 16:9. Drawn over the image by a dialog of the SDK's ImGui layer, so with either renderer.
 #pragma once
 
 #include <cstdint>
+#include <memory>
+
+namespace rex::ui {
+class ImGuiDialog;
+class ImGuiDrawer;
+}  // namespace rex::ui
 
 namespace rb2 {
 
@@ -9,5 +17,8 @@ namespace rb2 {
 // cameras are widened by. With NativeXRenderer drawing, its own factor (it fills the output when the profile says the
 // cameras are widened); else rb2_ultrawide and the window's aspect ratio.
 void SetOutputSize(uint32_t width, uint32_t height);
+
+// The bars outside a song, a dialog that stays for the session (ReXApp::OnCreateDialogs; destroyed in OnShutdown).
+std::unique_ptr<rex::ui::ImGuiDialog> CreateMenuBars(rex::ui::ImGuiDrawer* drawer);
 
 }  // namespace rb2

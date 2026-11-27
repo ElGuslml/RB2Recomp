@@ -13,23 +13,41 @@
 // [cam+700] and f31) and the projection (its horizontal scale from f31 over the half angle's tangent). A vertical field
 // of view of 0 is a parallel projection. RB2CameraAspectHook divides f31 there by the factor, for the perspective
 // cameras that draw to the screen (no target texture): a 16:9 view's width grows by the factor, its height stays.
+//
+// The bars (rb2_menu_bars): the menus are 3D scenes too, widened as the rest, but their art was made for 16:9 and ends
+// before the sides. Outside a song a dialog of the SDK's ImGui layer covers everything beside the image's 16:9 middle
+// (GH Warriors of Rock's ghwor_menu_bars). A song is told by the note highway's UI panel, TrackPanel
+// (ui/gen/track_panel.dtb: coop_track_panel, h2h_track_panel): the game screen polls it in every frame, hidden while
+// the song loads (finish_load: set_showing FALSE) and shown from the song's intro (intro_start: set_showing
+// {gamemode get show_track}). Its Poll (sub_829BC048, slot 6 of its vtable 0x8214BEB4) is hooked: a panel polled
+// while its showing byte (+44, SetShowing sub_821D2E90's stb r4,44(r3)) is set marks the time; the bars are off while
+// that was in the last 250 ms.
 
 #include "widescreen.h"
 
+#include <imgui.h>
 #include <native_x_renderer/native_x_renderer.h>
 #include <rex/cvar.h>
+#include <rex/hook.h>
 #include <rex/logging.h>
 #include <rex/ppc/context.h>
 #include <rex/system/kernel_state.h>
 #include <rex/system/xmemory.h>
+#include <rex/ui/imgui_dialog.h>
 
+#include <algorithm>
 #include <atomic>
+#include <chrono>
+#include <cmath>
 #include <cstring>
 
 REXCVAR_DEFINE_BOOL(rb2_ultrawide, false, "RB2",
                     "Ultrawide on the Xenos path: the game's 3D cameras see as much more at the sides as the window "
                     "is wider than 16:9 (the presenter stretches the 1280x720 image: needs present_letterbox = false, "
                     "which src/options.cpp sets). With NativeXRenderer, native_x_renderer_fill_screen does this instead");
+REXCVAR_DEFINE_BOOL(rb2_menu_bars, true, "RB2",
+                    "With ultrawide: black bars at the sides outside a song (the menus, the loading screens and the "
+                    "videos were made for 16:9); from the song's intro the stage fills the screen");
 
 namespace {
 
@@ -59,6 +77,44 @@ float LoadFloat(const uint8_t* base, uint32_t address) {
 // RndCam fields (sub_821E1470).
 constexpr uint32_t kCamYFov = 700;
 constexpr uint32_t kCamTargetTexture = 736;
+
+// UIPanel: its showing byte (SetShowing, sub_821D2E90).
+constexpr uint32_t kPanelShowing = 44;
+
+// When a TrackPanel was last polled while shown (steady clock ticks, 0 if never).
+std::atomic<int64_t> g_track_shown{0};
+
+int64_t Now() { return std::chrono::steady_clock::now().time_since_epoch().count(); }
+
+bool InSong() {
+  const int64_t last = g_track_shown.load(std::memory_order_relaxed);
+  constexpr int64_t kWindow =
+      std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::milliseconds(250)).count();
+  return last != 0 && Now() - last < kWindow;
+}
+
+// Black over the sides of the image, beside its 16:9 middle (as wide as the image over the factor), while no song is
+// shown. The background draw list: under any dialog (the achievements' toasts, the keyboard).
+class MenuBarsDialog : public rex::ui::ImGuiDialog {
+ public:
+  explicit MenuBarsDialog(rex::ui::ImGuiDrawer* drawer) : ImGuiDialog(drawer) {}
+  bool WantsContinuousPaint() override { return false; }
+
+ protected:
+  void OnDraw(ImGuiIO& io) override {
+    const double factor = g_aspect_factor.load(std::memory_order_relaxed);
+    if (factor <= 1.0 || !REXCVAR_GET(rb2_menu_bars) || InSong()) return;
+    // The image as the presentation places it: as wide as the factor says, as large as fits the window (NativeXRenderer
+    // may draw another aspect ratio than the window's, native_x_renderer_aspect, with bars of its own).
+    const float width = io.DisplaySize.x, height = io.DisplaySize.y;
+    const double image_height = std::min(double(height), double(width) / (kGuestAspect * factor));
+    const float bar = std::floor(float((double(width) - image_height * kGuestAspect) * 0.5));
+    if (bar <= 0.0f) return;
+    ImDrawList* draw = ImGui::GetBackgroundDrawList();
+    draw->AddRectFilled(ImVec2(0.0f, 0.0f), ImVec2(bar, height), IM_COL32(0, 0, 0, 255));
+    draw->AddRectFilled(ImVec2(width - bar, 0.0f), ImVec2(width, height), IM_COL32(0, 0, 0, 255));
+  }
+};
 
 }  // namespace
 
@@ -90,7 +146,21 @@ void SetOutputSize(uint32_t width, uint32_t height) {
   }
 }
 
+std::unique_ptr<rex::ui::ImGuiDialog> CreateMenuBars(rex::ui::ImGuiDrawer* drawer) {
+  return drawer ? std::make_unique<MenuBarsDialog>(drawer) : nullptr;
+}
+
 }  // namespace rb2
+
+REX_EXTERN(__imp__sub_829BC048);
+
+// TrackPanel::Poll (r3 the panel), every frame while the game screen is up: a shown panel marks a song.
+REX_HOOK_RAW(sub_829BC048) {
+  if (base[ctx.r3.u32 + kPanelShowing] != 0) {
+    g_track_shown.store(Now(), std::memory_order_relaxed);
+  }
+  __imp__sub_829BC048(ctx, base);
+}
 
 // 0x821E14EC (sub_821E1470, a camera's projection update): r31 the camera, f31 its view's height over width, which the
 // frustum and the projection are built from next.

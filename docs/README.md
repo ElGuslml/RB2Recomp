@@ -13,8 +13,9 @@ the symptom, the cause, the fix and how to turn the fix off, so that you can che
 | [instruments.md](instruments.md): a controller or the keyboard as a guitar or drums, the PC's microphone for the vocals | Set up (`src/startup.cpp`, `launcher/game.h`) |
 | [native-x-renderer-rb2.md](native-x-renderer-rb2.md): NativeXRenderer, the native renderer, draws the game (its tiled final image, the faces the game reads back) | The default renderer (`src/native_x_renderer_rb2.cpp`; the launcher's renderer cards) |
 | [fence-stamps.md](fence-stamps.md): the graphics library's fence stamps made the renderers copy and compare memory every frame | Fixed (`src/fence_stamps.cpp`) |
-| [ultrawide.md](ultrawide.md): black bars at the sides on a screen wider than 16:9 | First version (`src/widescreen.cpp`; the launcher's image format) |
+| [ultrawide.md](ultrawide.md): black bars at the sides on a screen wider than 16:9 | First version (`src/widescreen.cpp`; the launcher's image format); the menus' own black bars (`rb2_menu_bars`) |
 | [compiling-shaders.md](compiling-shaders.md): with NativeXRenderer, stutters the first time something is shown | Pipeline list (`src/ark.cpp`; the launcher's "Compiling shaders") |
 | [screen-effects.md](screen-effects.md): the bloom, depth of field, color looks, film grain, trails and film frame rate | Switches (`src/screen_fx.cpp`; the launcher's screen effects) |
 | [frame-rate.md](frame-rate.md): 120, 144, 160, 165 or 240 FPS | First version (`src/framerate.cpp`; the launcher's frame rate row) |
 | [audio-mixer-barrier.md](audio-mixer-barrier.md): the sound stops, two processors stay at 100 % and a song never ends (a race between the audio library's two mixing threads) | Fixed (`src/audio_barrier.cpp`) |
+| [guitar-effects.md](guitar-effects.md): the guitar's sound effects without a Rock Band guitar (its effects switch) | The launcher's effect and the D-pad (`src/guitar_fx.cpp`) |
