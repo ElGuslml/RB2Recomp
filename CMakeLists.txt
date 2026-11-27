@@ -66,6 +66,7 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${RB2_SOURCES_MA
 set(RB2_SOURCES
     src/ark.cpp
     src/audio_barrier.cpp
+    src/autoplay.cpp
     src/boot.cpp
     src/fence_stamps.cpp
     src/framerate.cpp
@@ -73,9 +74,11 @@ set(RB2_SOURCES
     src/gpu_wait.cpp
     src/guitar_fx.cpp
     src/highway.cpp
+    src/intro.cpp
     src/main.cpp
     src/native_x_renderer_rb2.cpp
     src/options.cpp
+    src/quit_prompt.cpp
     src/screen_fx.cpp
     src/song_key.cpp
     src/startup.cpp

@@ -137,8 +137,9 @@ inline constexpr std::array<Language, 0> kLanguages{};
 // docs/guitar-effects.md), on (Gustavo, 2026-11-27). Mods > Highway: the notes at the console's speed whatever the
 // perspective, off as on the console, under the perspective's row (src/highway.cpp, docs/highway.md). Mods > Gameplay
 // (src/gameplay.cpp, docs/gameplay.md; Gustavo, 2026-11-27): no strum limit, the infinite front-end, the hammer-on lock
-// (on, as on the console), an overstrum keeping the sustain, HOPOs on chords.
-inline constexpr std::array<Toggle, 14> kToggles{{
+// (on, as on the console), an overstrum keeping the sustain, HOPOs on chords. Game > Starting the game: the logos'
+// minimum time and the intro cinematic skipped (src/intro.cpp, docs/intro.md), off as on the console.
+inline constexpr std::array<Toggle, 15> kToggles{{
     {"rb2_fx_bloom", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_depth_of_field", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_color", true, ToggleGroup::kScreenEffects},
@@ -153,6 +154,7 @@ inline constexpr std::array<Toggle, 14> kToggles{{
     {"rb2_anti_ghosting", true, ToggleGroup::kModsGameplay},
     {"rb2_overstrum_keeps_sustain", false, ToggleGroup::kModsGameplay},
     {"rb2_chord_hopos", false, ToggleGroup::kModsGameplay},
+    {"rb2_skip_intro", false, ToggleGroup::kStart},
 }};
 
 // Rows of the game's own with several values (game_types.h's Choice, launcher 3.29). Mods > Highway, GH Warriors of
@@ -174,7 +176,9 @@ inline constexpr const char* kHitWindows[] = {"original", "wor", "yarg", "wide"}
 inline constexpr const char* kSustainLeniencies[] = {"0", "5", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55", "60", "65", "70", "75", "80", "85", "90", "95", "100", "105", "110", "115", "120", "125", "130", "135", "140", "145", "150", "155", "160", "165", "170", "175", "180", "185", "190", "195", "200"};
 inline constexpr const char* kStrumLeniencies[] = {"0", "30", "60", "90", "120"};
 inline constexpr const char* kHopoLeniencies[] = {"0", "30", "60", "90", "120"};
-inline constexpr std::array<Choice, 8> kChoices{{
+// Mods > Tools: the game's own autoplay for every player but player 1, or for all (src/autoplay.cpp, docs/autoplay.md).
+inline constexpr const char* kAutoplays[] = {"none", "others", "all"};
+inline constexpr std::array<Choice, 9> kChoices{{
     {"rb2_highway_scale", kHighwayScales, "100", ToggleGroup::kModsHighway, " %"},
     {"rb2_highway_length", kHighwayLengths, "100", ToggleGroup::kModsHighway, " %"},
     {"rb2_highway_perspective", kHighwayPerspectives, "100", ToggleGroup::kModsHighway, " %"},
@@ -183,6 +187,7 @@ inline constexpr std::array<Choice, 8> kChoices{{
     {"rb2_sustain_leniency_ms", kSustainLeniencies, "0", ToggleGroup::kModsGameplay, " ms"},
     {"rb2_strum_leniency_ms", kStrumLeniencies, "60", ToggleGroup::kModsGameplay, " ms"},
     {"rb2_hopo_leniency_ms", kHopoLeniencies, "60", ToggleGroup::kModsGameplay, " ms"},
+    {"rb2_autoplay", kAutoplays, "none", ToggleGroup::kModsTools, "", true},
 }};
 // Launcher 3.30's Mods > Highway gallery and preview (read from a Neversoft pak): not for this game's engine; its rows
 // above are shown without them.

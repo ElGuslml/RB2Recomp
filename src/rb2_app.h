@@ -17,6 +17,7 @@
 #include "native_x_renderer_rb2.h"
 #include "options.h"
 #include "project.h"
+#include "quit_prompt.h"
 #include "startup.h"
 #include "widescreen.h"
 
@@ -83,6 +84,8 @@ class Rb2App : public rex::ReXApp {
     native_x_renderer::Initialize(rb2::NativeXRendererProfile(),
                                   runtime() ? runtime()->graphics_system() : nullptr, window(),
                                   runtime() ? runtime()->cache_root() : std::filesystem::path());
+    // B on the title screen asks whether to quit (src/quit_prompt.cpp).
+    rb2::RegisterQuitPrompt();
     // Ultrawide (src/widescreen.cpp): the cameras' aspect ratio follows the window.
     if (window()) {
       rb2::SetOutputSize(window()->GetActualPhysicalWidth(), window()->GetActualPhysicalHeight());

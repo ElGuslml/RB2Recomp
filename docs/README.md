@@ -21,3 +21,6 @@ the symptom, the cause, the fix and how to turn the fix off, so that you can che
 | [guitar-effects.md](guitar-effects.md): the guitar's sound effects without a Rock Band guitar (its effects switch) | The launcher's effect and the D-pad (`src/guitar_fx.cpp`) |
 | [highway.md](highway.md): the note highway's size, length and perspective, as in GH Warriors of Rock | The launcher's Mods > Highway (`src/highway.cpp`) |
 | [gameplay.md](gameplay.md): Mods > Gameplay: no strum limit, the hit window's presets, sustain leniency, infinite front-end, RB2's own margins | Options (`src/gameplay.cpp`) |
+| [quit-prompt.md](quit-prompt.md): B on the title screen asks whether to quit | The SDK's prompt (`src/quit_prompt.cpp`) |
+| [intro.md](intro.md): the logos and the intro cinematic before the title | A launcher switch (`src/intro.cpp`) |
+| [autoplay.md](autoplay.md): the game plays a part itself | A launcher row (`src/autoplay.cpp`) |

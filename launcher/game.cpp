@@ -31,6 +31,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Hammer-on lock", "A wrong fret inside a HOPO's window means it must be strummed.",
           "Overstrum keeps the sustain", "Strumming during a long note does not end it.",
           "HOPOs on chords", "Chords close together can be hammered too.",
+          "Skip the intro videos", "The logos end once loaded; no intro movie.",
       },
       .toggle_help = {
           "The halo of light around the stage's lights and the brightest surfaces. Off, the image is sharper and flatter.",
@@ -47,6 +48,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Rock Band 2's anti-ghosting: pressing a fret that is not the HOPO's while it is inside the hit window locks its hammer-on, and the note must then be strummed. On, as on the console. Off, a wrong fret never locks it, as with YARG's anti-ghosting off.",
           "On the console an overstrum (a strum with no note to hit) while you hold a long note ends it, and you lose its remaining points. On, the long note goes on; the overstrum still breaks your streak. Guitar and bass. Off, as on the console.",
           "The developers' option chord_hopos, left in the game: any note close enough to the one before (the song's HOPO threshold) whose frets differ from it is a HOPO, chords included. It applies when the song loads. Off, as on the console: only single notes that share no fret with the previous one.",
+          "At each start the game shows its logos while it loads, then its intro movie. With this on, the logos end as soon as the game has loaded and the intro movie is not played: the title screen comes right away.",
       },
       .choices = {
           "Highway scale", "The note highway's size when you play alone.",
@@ -57,6 +59,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Sustain drop leniency", "How long a long note forgives letting go of its fret.",
           "Strum leniency", "How long a strum waits for the right frets.",
           "HOPO leniency", "How long after the window a HOPO can still be hammered.",
+          "Autoplay", "Instruments the game plays by itself.",
       },
       .choice_help = {
           "Makes the note highway smaller or larger when you play alone, anchored at the strike line. At 80 % more of the stage shows around it. 100 % is the console's size; with two or more players the game's own sizes stay.",
@@ -67,8 +70,9 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "As in Clone Hero: when you let go of a long note's fret, the note goes on for this long as if you still held it. Let go a moment early to reach the next note, or lift a finger for an instant, and the sustain is not dropped; press the fret again within it and the sustain goes on; if the note ends within it, it counts as held to the end. While it forgives, the note keeps scoring as if held. Off (0), as on the console, a sustain ends the moment you let go.",
           "When you strum with the wrong frets while a note is inside the hit window, the game waits this long for you to fix them before it counts an overstrum; fix them in time and the note is hit. 60 ms is the console's; YARG uses 50.",
           "A hammer-on or pull-off can still be played this long after the hit window closes, and only then is the note missed. 60 ms is the console's; 0 closes HOPOs with the window.",
+          "Rock Band 2's own autoplay, the one its tutorials use: every note of an instrument is hit by itself, and the vocals' phrases are sung. None: as on the console. The other instruments: every player in the band but player 1 (the first in the band), so you play your part with the rest of the band beside you; they still join the band with their controllers. All: every player, you too, to watch a song. It applies at each song's start. Scores made this way may be saved as yours.",
       },
-      .choice_values = {{{}, {}, {}, {"Effects switch", "Wah", "Flanger", "Echo", "Chorus", "None"}, {"Original (-100 / +100 ms)", "Warriors of Rock (-116 / +100 ms)", "YARG (-70 / +70 ms)", "Wide (-130 / +130 ms)"}, {"Off"}, {}, {}}},
+      .choice_values = {{{}, {}, {}, {"Effects switch", "Wah", "Flanger", "Echo", "Chorus", "None"}, {"Original (-100 / +100 ms)", "Warriors of Rock (-116 / +100 ms)", "YARG (-70 / +70 ms)", "Wide (-130 / +130 ms)"}, {"Off"}, {}, {}, {"None", "The other instruments", "All"}}},
       .keyboard_tap_title = "Strum when a fret is pressed",
       .keyboard_tap_hint = "Each fret key strums as you press it; frets pressed within 20 ms of each other are one chord, one strum.",
       .part_instrument = "Guitar",
@@ -92,6 +96,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Hammer-on-Sperre", "Ein falscher Bund im Fenster eines HOPO verlangt einen Anschlag.",
           "Überanschlag behält den Sustain", "Anschlagen während einer langen Note beendet sie nicht.",
           "HOPOs auf Akkorden", "Auch nahe beieinander liegende Akkorde lassen sich hämmern.",
+          "Intro-Videos überspringen", "Die Logos enden nach dem Laden; kein Intro-Film.",
       },
       .toggle_help = {
           "Der Lichtschein um die Bühnenlichter und die hellsten Flächen. Aus ist das Bild schärfer und flacher.",
@@ -108,6 +113,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Das Anti-Ghosting von Rock Band 2: Drückst du einen Bund, der nicht zum HOPO gehört, während er im Trefferfenster ist, wird sein Hammer-on gesperrt und die Note muss angeschlagen werden. Ein, wie auf der Konsole. Aus sperrt ein falscher Bund nie, wie YARG ohne Anti-Ghosting.",
           "Auf der Konsole beendet ein Überanschlag (ein Anschlag ohne Note) eine gehaltene lange Note, und ihre restlichen Punkte gehen verloren. Eingeschaltet geht die lange Note weiter; der Überanschlag bricht trotzdem deine Serie. Gitarre und Bass. Aus: wie auf der Konsole.",
           "Die im Spiel gebliebene Entwickleroption chord_hopos: Jede Note, die nah genug an der vorherigen liegt (die HOPO-Schwelle des Songs) und andere Bünde hat, ist ein HOPO, Akkorde eingeschlossen. Gilt beim Laden des Songs. Aus, wie auf der Konsole: nur Einzelnoten, die keinen Bund mit der vorherigen teilen.",
+          "Das Spiel zeigt bei jedem Start seine Logos, während es lädt, und danach seinen Intro-Film. Eingeschaltet enden die Logos, sobald das Spiel geladen ist, und der Intro-Film wird nicht gezeigt: Der Titelbildschirm kommt sofort.",
       },
       .choices = {
           "Notenbahn-Größe", "Die Größe der Notenbahn, wenn du allein spielst.",
@@ -118,6 +124,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Sustain-Toleranz", "Wie lange eine lange Note das Loslassen ihres Bunds verzeiht.",
           "Anschlag-Toleranz", "Wie lange ein Anschlag auf die richtigen Bünde wartet.",
           "HOPO-Toleranz", "Wie lange nach dem Fenster ein HOPO noch gehämmert werden kann.",
+          "Autoplay", "Instrumente, die das Spiel selbst spielt.",
       },
       .choice_help = {
           "Macht die Notenbahn kleiner oder größer, wenn du allein spielst, verankert an der Schlaglinie. Bei 80 % ist mehr von der Bühne zu sehen. 100 % ist die Größe der Konsole; mit zwei oder mehr Spielern bleiben die Größen des Spiels.",
@@ -128,8 +135,9 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Wie in Clone Hero: Lässt du den Bund einer langen Note los, geht sie so lange weiter, als hieltest du ihn noch. Lass einen Moment früher los, um die nächste Note zu erreichen, oder hebe einen Finger kurz an, und der Sustain bricht nicht ab; drückst du den Bund darin wieder, geht er weiter; endet die Note darin, zählt sie als bis zum Ende gehalten. Währenddessen punktet die Note weiter, als würde sie gehalten. Aus (0), wie auf der Konsole, endet ein Sustain, sobald du loslässt.",
           "Schlägst du mit den falschen Bünden an, während eine Note im Trefferfenster ist, wartet das Spiel so lange, bis du sie korrigierst, bevor es einen Überanschlag zählt; korrigierst du rechtzeitig, triffst du die Note. 60 ms sind die der Konsole; YARG nutzt 50.",
           "Ein Hammer-on oder Pull-off kann noch so lange nach dem Schließen des Trefferfensters gespielt werden, erst dann gilt die Note als verfehlt. 60 ms sind die der Konsole; 0 schließt HOPOs mit dem Fenster.",
+          "Das eigene Autoplay von Rock Band 2, das seine Tutorials nutzen: Jede Note eines Instruments wird von selbst getroffen, und die Phrasen des Gesangs werden gesungen. Keine: wie auf der Konsole. Die anderen Instrumente: jeder Spieler der Band außer Spieler 1 (dem ersten der Band), damit du deinen Part mit der restlichen Band spielst; sie treten der Band weiterhin mit ihren Controllern bei. Alle: jeder Spieler, du auch, um einem Song zuzusehen. Gilt beim Start jedes Songs. So erzielte Punkte können als deine gespeichert werden.",
       },
-      .choice_values = {{{}, {}, {}, {"Effektschalter", "Wah", "Flanger", "Echo", "Chorus", "Keiner"}, {"Original (-100 / +100 ms)", "Warriors of Rock (-116 / +100 ms)", "YARG (-70 / +70 ms)", "Weit (-130 / +130 ms)"}, {"Aus"}, {}, {}}},
+      .choice_values = {{{}, {}, {}, {"Effektschalter", "Wah", "Flanger", "Echo", "Chorus", "Keiner"}, {"Original (-100 / +100 ms)", "Warriors of Rock (-116 / +100 ms)", "YARG (-70 / +70 ms)", "Weit (-130 / +130 ms)"}, {"Aus"}, {}, {}, {"Keine", "Die anderen Instrumente", "Alle"}}},
       .keyboard_tap_title = "Anschlag beim Drücken eines Bunds",
       .keyboard_tap_hint = "Jede Bundtaste schlägt an, wenn du sie drückst; Bünde, die du innerhalb von 20 ms drückst, sind ein Akkord, ein Anschlag.",
       .part_instrument = "Gitarre",
@@ -153,6 +161,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Verrou de hammer-on", "Une mauvaise frette dans la fenêtre d'un HOPO oblige à le gratter.",
           "Le grattage dans le vide garde le sustain", "Gratter pendant une note longue ne la termine pas.",
           "HOPO sur les accords", "Les accords rapprochés peuvent aussi se jouer en hammer-on.",
+          "Passer les vidéos d'intro", "Les logos s'arrêtent une fois chargé ; pas de film d'intro.",
       },
       .toggle_help = {
           "Le halo de lumière autour des projecteurs de la scène et des surfaces les plus claires. Désactivé, l'image est plus nette et plus plate.",
@@ -169,6 +178,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "L'anti-ghosting de Rock Band 2 : presser une frette qui n'est pas celle du HOPO pendant qu'il est dans la fenêtre de frappe verrouille son hammer-on, et la note doit alors être grattée. Activé, comme sur la console. Désactivé, une mauvaise frette ne le verrouille jamais, comme YARG sans anti-ghosting.",
           "Sur la console, un grattage dans le vide (sans note à toucher) pendant une note longue la termine, et vous perdez ses points restants. Activé, la note longue continue ; le grattage dans le vide casse quand même votre série. Guitare et basse. Désactivé, comme sur la console.",
           "L'option des développeurs chord_hopos, restée dans le jeu : toute note assez proche de la précédente (le seuil de HOPO du morceau) dont les frettes diffèrent est un HOPO, accords compris. Elle s'applique au chargement du morceau. Désactivé, comme sur la console : seules les notes simples qui ne partagent aucune frette avec la précédente.",
+          "À chaque démarrage, le jeu montre ses logos pendant qu'il charge, puis son film d'intro. Activée, les logos s'arrêtent dès que le jeu est chargé et le film d'intro n'est pas joué : l'écran titre arrive aussitôt.",
       },
       .choices = {
           "Taille de la piste", "La taille de la piste de notes quand vous jouez seul.",
@@ -179,6 +189,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Tolérance de sustain", "Combien de temps une note longue pardonne de lâcher sa frette.",
           "Tolérance de grattage", "Combien de temps un grattage attend les bonnes frettes.",
           "Tolérance de HOPO", "Combien de temps après la fenêtre un HOPO peut encore être joué.",
+          "Jeu automatique", "Les instruments que le jeu joue tout seul.",
       },
       .choice_help = {
           "Réduit ou agrandit la piste de notes quand vous jouez seul, ancrée à la ligne de frappe. À 80 %, on voit davantage la scène autour. 100 % est la taille de la console ; à deux joueurs ou plus, les tailles du jeu restent.",
@@ -189,8 +200,9 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Comme dans Clone Hero : quand vous lâchez la frette d'une note longue, la note continue aussi longtemps que si vous la teniez encore. Lâchez un instant plus tôt pour atteindre la note suivante, ou levez un doigt un instant, et le sustain n'est pas perdu ; pressez de nouveau la frette pendant ce temps et il continue ; si la note se termine pendant ce temps, elle compte comme tenue jusqu'au bout. Pendant ce temps, la note continue de rapporter des points. Désactivée (0), comme sur la console, un sustain se termine dès que vous lâchez.",
           "Si vous grattez avec les mauvaises frettes pendant qu'une note est dans la fenêtre de frappe, le jeu attend ce temps que vous les corrigiez avant de compter un grattage dans le vide ; corrigées à temps, la note est touchée. 60 ms est la valeur de la console ; YARG utilise 50.",
           "Un hammer-on ou un pull-off peut encore être joué ce temps après la fermeture de la fenêtre de frappe, et la note n'est ratée qu'ensuite. 60 ms est la valeur de la console ; 0 ferme les HOPO avec la fenêtre.",
+          "Le jeu automatique de Rock Band 2, celui de ses tutoriels : chaque note d'un instrument est touchée toute seule, et les phrases du chant sont chantées. Aucun : comme sur la console. Les autres instruments : chaque joueur du groupe sauf le joueur 1 (le premier du groupe), pour jouer votre partie avec le reste du groupe à côté ; ils rejoignent toujours le groupe avec leurs manettes. Tous : chaque joueur, vous aussi, pour regarder un morceau. S'applique au début de chaque morceau. Les scores faits ainsi peuvent être enregistrés comme les vôtres.",
       },
-      .choice_values = {{{}, {}, {}, {"Sélecteur d'effets", "Wah", "Flanger", "Écho", "Chorus", "Aucun"}, {"Originale (-100 / +100 ms)", "Warriors of Rock (-116 / +100 ms)", "YARG (-70 / +70 ms)", "Large (-130 / +130 ms)"}, {"Désactivée"}, {}, {}}},
+      .choice_values = {{{}, {}, {}, {"Sélecteur d'effets", "Wah", "Flanger", "Écho", "Chorus", "Aucun"}, {"Originale (-100 / +100 ms)", "Warriors of Rock (-116 / +100 ms)", "YARG (-70 / +70 ms)", "Large (-130 / +130 ms)"}, {"Désactivée"}, {}, {}, {"Aucun", "Les autres instruments", "Tous"}}},
       .keyboard_tap_title = "Gratter en appuyant sur une frette",
       .keyboard_tap_hint = "Chaque touche de frette gratte quand vous l'appuyez ; des frettes appuyées à moins de 20 ms d'écart forment un accord, un seul grattage.",
       .part_instrument = "Guitare",
@@ -214,6 +226,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Bloqueo de hammer-on", "Un traste equivocado en la ventana de un HOPO obliga a rasguearlo.",
           "Rasguear de más no corta el sustain", "Rasguear durante una nota larga no la termina.",
           "HOPOs en acordes", "Los acordes cercanos también se pueden tocar con hammer-on.",
+          "Saltar los videos de introducción", "Los logos terminan al cargar; sin película de intro.",
       },
       .toggle_help = {
           "El halo de luz alrededor de las luces del escenario y de las superficies más brillantes. Desactivado, la imagen es más nítida y más plana.",
@@ -230,6 +243,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "El anti-ghosting de Rock Band 2: presionar un traste que no es el del HOPO mientras está dentro de la ventana de acierto bloquea su hammer-on, y la nota hay que rasguearla. Activado, como en la consola. Desactivado, un traste equivocado nunca lo bloquea, como YARG sin anti-ghosting.",
           "En la consola, rasguear de más (un rasgueo sin nota que acertar) mientras sostienes una nota larga la termina, y pierdes sus puntos restantes. Activado, la nota larga sigue; el rasgueo de más igual rompe tu racha. Guitarra y bajo. Desactivado, como en la consola.",
           "La opción de los desarrolladores chord_hopos, que quedó en el juego: cualquier nota lo bastante cerca de la anterior (el umbral de HOPO de la canción) cuyos trastes sean distintos es un HOPO, acordes incluidos. Se aplica al cargar la canción. Desactivado, como en la consola: solo notas sueltas que no comparten traste con la anterior.",
+          "En cada inicio el juego muestra sus logos mientras carga y después su película de introducción. Activado, los logos terminan en cuanto el juego cargó y la película de introducción no se reproduce: la pantalla de título llega enseguida.",
       },
       .choices = {
           "Escala del highway", "El tamaño del highway de notas cuando tocas solo.",
@@ -240,6 +254,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Tolerancia de sustain", "Cuánto perdona una nota larga que sueltes su traste.",
           "Tolerancia de rasgueo", "Cuánto espera un rasgueo los trastes correctos.",
           "Tolerancia de HOPO", "Cuánto después de la ventana se puede tocar un HOPO.",
+          "Autoplay", "Instrumentos que el juego toca solo.",
       },
       .choice_help = {
           "Hace el highway de notas más pequeño o más grande cuando tocas solo, anclado en la línea de golpe. Al 80 % se ve más del escenario alrededor. 100 % es el tamaño de la consola; con dos o más jugadores se quedan los tamaños del juego.",
@@ -250,8 +265,9 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Como en Clone Hero: al soltar el traste de una nota larga, la nota sigue este tiempo como si lo mantuvieras. Suelta un momento antes para llegar a la siguiente nota, o levanta un dedo un instante, y el sustain no se pierde; presiona el traste de nuevo dentro de ese tiempo y sigue; si la nota termina dentro de ese tiempo, cuenta como sostenida hasta el final. Mientras perdona, la nota sigue sumando puntos. Desactivada (0), como en la consola, un sustain termina en cuanto sueltas.",
           "Si rasgueas con los trastes equivocados mientras una nota está dentro de la ventana de acierto, el juego espera este tiempo a que los corrijas antes de contar un rasgueo de más; si los corriges a tiempo, aciertas la nota. 60 ms es el de la consola; YARG usa 50.",
           "Un hammer-on o pull-off se puede tocar todavía este tiempo después de que cierra la ventana de acierto, y solo entonces la nota cuenta como fallada. 60 ms es el de la consola; 0 cierra los HOPOs con la ventana.",
+          "El autoplay propio de Rock Band 2, el que usan sus tutoriales: cada nota de un instrumento se acierta sola, y las frases de la voz se cantan. Nadie: como en la consola. Los demás instrumentos: cada jugador de la banda menos el jugador 1 (el primero de la banda), para que toques tu parte con el resto de la banda a tu lado; los demás se siguen uniendo a la banda con sus controles. Todos: cada jugador, tú también, para ver una canción. Se aplica al empezar cada canción. Los puntajes hechos así pueden guardarse como tuyos.",
       },
-      .choice_values = {{{}, {}, {}, {"Selector de efectos", "Wah", "Flanger", "Eco", "Chorus", "Ninguno"}, {"Original (-100 / +100 ms)", "Warriors of Rock (-116 / +100 ms)", "YARG (-70 / +70 ms)", "Amplia (-130 / +130 ms)"}, {"Desactivada"}, {}, {}}},
+      .choice_values = {{{}, {}, {}, {"Selector de efectos", "Wah", "Flanger", "Eco", "Chorus", "Ninguno"}, {"Original (-100 / +100 ms)", "Warriors of Rock (-116 / +100 ms)", "YARG (-70 / +70 ms)", "Amplia (-130 / +130 ms)"}, {"Desactivada"}, {}, {}, {"Nadie", "Los demás instrumentos", "Todos"}}},
       .keyboard_tap_title = "Rasguear al pulsar un traste",
       .keyboard_tap_hint = "Cada tecla de traste rasguea al pulsarla; los trastes pulsados con menos de 20 ms de diferencia son un acorde, un rasgueo.",
       .part_instrument = "Guitarra",
@@ -275,6 +291,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Blocco dell'hammer-on", "Un tasto sbagliato nella finestra di un HOPO obbliga a plettrarlo.",
           "La plettrata a vuoto mantiene il sustain", "Plettrare durante una nota lunga non la termina.",
           "HOPO sugli accordi", "Anche gli accordi ravvicinati si possono suonare in hammer-on.",
+          "Salta i video introduttivi", "I loghi finiscono a caricamento finito; niente filmato.",
       },
       .toggle_help = {
           "L'alone di luce attorno alle luci del palco e alle superfici più chiare. Disattivato, l'immagine è più nitida e più piatta.",
@@ -291,6 +308,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "L'anti-ghosting di Rock Band 2: premere un tasto che non è quello dell'HOPO mentre è nella finestra di colpo blocca il suo hammer-on, e la nota va allora plettrata. Attivato, come sulla console. Disattivato, un tasto sbagliato non lo blocca mai, come YARG senza anti-ghosting.",
           "Sulla console una plettrata a vuoto (senza nota da colpire) mentre tieni una nota lunga la termina, e perdi i suoi punti restanti. Attivato, la nota lunga continua; la plettrata a vuoto interrompe comunque la serie. Chitarra e basso. Disattivato, come sulla console.",
           "L'opzione degli sviluppatori chord_hopos, rimasta nel gioco: ogni nota abbastanza vicina alla precedente (la soglia HOPO della canzone) con tasti diversi è un HOPO, accordi compresi. Si applica al caricamento della canzone. Disattivato, come sulla console: solo note singole che non condividono tasti con la precedente.",
+          "A ogni avvio il gioco mostra i suoi loghi mentre carica e poi il suo filmato introduttivo. Attivato, i loghi finiscono appena il gioco è caricato e il filmato introduttivo non viene riprodotto: la schermata del titolo arriva subito.",
       },
       .choices = {
           "Dimensione della pista", "La dimensione della pista delle note quando suoni da solo.",
@@ -301,6 +319,7 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Tolleranza del sustain", "Quanto una nota lunga perdona il rilascio del suo tasto.",
           "Tolleranza della plettrata", "Quanto una plettrata aspetta i tasti giusti.",
           "Tolleranza degli HOPO", "Quanto dopo la finestra si può ancora suonare un HOPO.",
+          "Autoplay", "Gli strumenti che il gioco suona da solo.",
       },
       .choice_help = {
           "Rende la pista delle note più piccola o più grande quando suoni da solo, ancorata alla linea di battuta. All'80 % si vede più palco intorno. 100 % è la dimensione della console; con due o più giocatori restano le dimensioni del gioco.",
@@ -311,8 +330,9 @@ const GameTexts& GameTextsFor(uint32_t language) {
           "Come in Clone Hero: quando rilasci il tasto di una nota lunga, la nota continua per questo tempo come se lo tenessi ancora. Rilascia un attimo prima per raggiungere la nota successiva, o solleva un dito per un istante, e il sustain non si perde; premi di nuovo il tasto in questo tempo e continua; se la nota finisce in questo tempo, conta come tenuta fino alla fine. Intanto la nota continua a dare punti. Disattivata (0), come sulla console, un sustain finisce appena rilasci.",
           "Se plettri con i tasti sbagliati mentre una nota è nella finestra di colpo, il gioco aspetta questo tempo che li correggi prima di contare una plettrata a vuoto; correggendoli in tempo colpisci la nota. 60 ms è il valore della console; YARG usa 50.",
           "Un hammer-on o un pull-off si può ancora suonare per questo tempo dopo la chiusura della finestra di colpo, e solo allora la nota è mancata. 60 ms è il valore della console; 0 chiude gli HOPO con la finestra.",
+          "L'autoplay di Rock Band 2, quello dei suoi tutorial: ogni nota di uno strumento viene colpita da sola, e le frasi della voce vengono cantate. Nessuno: come sulla console. Gli altri strumenti: ogni giocatore della band tranne il giocatore 1 (il primo della band), per suonare la tua parte con il resto della band accanto; gli altri entrano comunque nella band con i loro controller. Tutti: ogni giocatore, anche tu, per guardare una canzone. Si applica all'inizio di ogni canzone. I punteggi fatti così possono essere salvati come tuoi.",
       },
-      .choice_values = {{{}, {}, {}, {"Selettore di effetti", "Wah", "Flanger", "Eco", "Chorus", "Nessuno"}, {"Originale (-100 / +100 ms)", "Warriors of Rock (-116 / +100 ms)", "YARG (-70 / +70 ms)", "Ampia (-130 / +130 ms)"}, {"Disattivata"}, {}, {}}},
+      .choice_values = {{{}, {}, {}, {"Selettore di effetti", "Wah", "Flanger", "Eco", "Chorus", "Nessuno"}, {"Originale (-100 / +100 ms)", "Warriors of Rock (-116 / +100 ms)", "YARG (-70 / +70 ms)", "Ampia (-130 / +130 ms)"}, {"Disattivata"}, {}, {}, {"Nessuno", "Gli altri strumenti", "Tutti"}}},
       .keyboard_tap_title = "Plettrata alla pressione di un tasto",
       .keyboard_tap_hint = "Ogni tasto plettra quando lo premi; i tasti premuti entro 20 ms l'uno dall'altro sono un accordo, una plettrata.",
       .part_instrument = "Chitarra",
