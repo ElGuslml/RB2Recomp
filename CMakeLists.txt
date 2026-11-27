@@ -71,6 +71,7 @@ set(RB2_SOURCES
     src/framerate.cpp
     src/gpu_wait.cpp
     src/guitar_fx.cpp
+    src/highway.cpp
     src/main.cpp
     src/native_x_renderer_rb2.cpp
     src/options.cpp
