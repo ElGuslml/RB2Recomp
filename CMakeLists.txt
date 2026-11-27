@@ -65,6 +65,7 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${RB2_SOURCES_MA
 # Sources
 set(RB2_SOURCES
     src/ark.cpp
+    src/audio_barrier.cpp
     src/boot.cpp
     src/fence_stamps.cpp
     src/framerate.cpp
