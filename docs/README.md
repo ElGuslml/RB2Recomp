@@ -24,3 +24,4 @@ the symptom, the cause, the fix and how to turn the fix off, so that you can che
 | [quit-prompt.md](quit-prompt.md): B on the title screen asks whether to quit | The SDK's prompt (`src/quit_prompt.cpp`) |
 | [intro.md](intro.md): the logos and the intro cinematic before the title | A launcher switch (`src/intro.cpp`) |
 | [autoplay.md](autoplay.md): the game plays a part itself | A launcher row (`src/autoplay.cpp`) |
+| [audio-latency.md](audio-latency.md): the sound about 90 ms late (measured) | 4 frames queued; Low latency audio about 21 ms (`src/startup.cpp`) |
