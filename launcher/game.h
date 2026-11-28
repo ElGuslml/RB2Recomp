@@ -212,11 +212,15 @@ inline constexpr HighwayAssets kHighwayAssets{};
 
 // --- Downloadable content ---
 
-// The DLC page (page_dlc.cpp, dlc.h): Xbox 360 content packages, each installed by the game's --install_content tool
-// mode (SDK change 44) into its user data's content folder. Off until checked with this game's content.
-inline constexpr bool kHasDlcPage = false;
+// The DLC page (page_dlc.cpp, dlc.h; docs/dlc.md): the player's DLC folder, its packages read by the game where they
+// are (SDK change 80: <title ID>\content_packages.txt), as the Guitar Heroes. Rock Band's song DLC is published under
+// the first Rock Band's title ID, 45410829, which RB2's XEX names as its alternate title ID; the SDK lists the packages
+// as the running title's own downloadable content, and XamContentCreateEnumerator's XCONTENT_DATA carries no title ID,
+// so the game reads them as on the console.
+inline constexpr bool kHasDlcPage = true;
 inline constexpr DlcMode kDlcMode = DlcMode::kFolder;
-// Which installed packages the game reads (game_types.h's DlcRule): no check until this game's content is studied.
+// Which packages the game reads (game_types.h's DlcRule): no check, every package of the folder is on. A Rock Band
+// package has only folders at its root (songs\), which DlcRule's files cannot name.
 inline constexpr DlcRule kDlcRule{};
 
 // NativeXRenderer's pipeline list (its D129; RecompLauncher 3.14, pipelines.h): Play first runs the game's
