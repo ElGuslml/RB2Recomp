@@ -75,6 +75,11 @@ eye averages away; the strength 1.5 (`native_x_renderer_ao_strength`). Gustavo, 
 at 160 FPS: smooth in a song. The launcher's quality row only changes XeGTAO's samples (Low 1 slice x 2 steps,
 Medium 2 x 2, High 3 x 3, Ultra 9 x 3); the rest is the same for all.
 
+Since the library's D188 (2026-11-28) the light that translucent draws add over a surface (the venues' light beams,
+haze, glows) is not darkened with the surface behind it: the view's color is copied before each run of them and the
+occlusion takes only the surface's share. On by default; `native_x_renderer_ao_spare_translucent = false` gives the
+whole pixel darkened, as before. Nothing of the game's is needed for it.
+
 ## Ultrawide
 
 `src/widescreen.cpp` widens the game's cameras ([ultrawide.md](ultrawide.md)) and the profile says so
