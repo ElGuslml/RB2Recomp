@@ -68,9 +68,10 @@ when you press PLAY.
 - DLC: choose the folder where you keep your Xbox 360 packages (LIVE, PIRS or CON files, in it or its
   subfolders). The game reads them from there: nothing is copied, and the other ElGus Recomps launchers can
   use the same folder. Rock Band's song packages (the first Rock Band's and Rock Band 2's) add their songs to
-  Quickplay's song list, with the disc's. The packages are listed by the game they were made for, each with a
-  switch; every package of the folder comes turned on, so turn off other games' packages if your folder has
-  them.
+  Quickplay's song list, with the disc's, and so do the songs exported from the first Rock Band (the saved songs
+  the console's export wrote, one package each, with the Song Exporter License package beside them). The packages
+  are listed by the game they were made for, each with a switch; every package of the folder comes turned on, so
+  turn off other games' packages if your folder has them.
 - Achievements: the game's 50 achievements, unlocked or not. In the game, F7 shows the same list.
 - Controls: your guitars, drum kits, controllers, the keyboard and the microphone.
   - A guitar or a controller: what each of its buttons does. A guitar's frets are A, B, Y, X and LB of an

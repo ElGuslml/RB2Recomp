@@ -225,6 +225,13 @@ inline constexpr DlcMode kDlcMode = DlcMode::kFolder;
 // Which packages the game reads (game_types.h's DlcRule): no check, every package of the folder is on. A Rock Band
 // package has only folders at its root (songs\), which DlcRule's files cannot name.
 inline constexpr DlcRule kDlcRule{};
+// The songs exported from the first Rock Band (RecompLauncher 3.40, the SDK's change 129; local_docs/25, docs/dlc.md):
+// on the console each is a saved game of 45410829 (content type 1, a CON package) holding one song as a song DLC does
+// (songs\songs.dta, its MIDI and audio; RB2's disc has their art and data, songs/rb1/). Listed as downloadable content,
+// the game shows them in Quickplay with Rock Band 1's icon and plays them (checked with 29 Fingers). The same game's
+// "netcache" save (the music store's data) has no songs folder and stays out.
+inline constexpr uint32_t kRockBandExportTitles[] = {0x45410829};
+inline constexpr DlcSavedGames kDlcSavedGames{.title_ids = kRockBandExportTitles, .root_folder = "songs"};
 
 // NativeXRenderer's pipeline list (its D129; RecompLauncher 3.14, pipelines.h): Play first runs the game's
 // --native_x_renderer_prepare_pipelines ("Compiling shaders") when the executable, the list (<TITLEID>.pipelines.list

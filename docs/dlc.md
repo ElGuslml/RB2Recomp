@@ -1,7 +1,8 @@
 # Downloadable content (DLC)
 
-**Status: on in the launcher (2026-11-28), to be checked in the game.** The player's DLC folder: the game reads Xbox
-360 content packages where they are, as the Guitar Hero recompilations do (`kDlcMode = kFolder` in `launcher/game.h`).
+**Status: working (2026-11-28).** The player's DLC folder: the game reads Xbox 360 content packages where they are, as
+the Guitar Hero recompilations do (`kDlcMode = kFolder` in `launcher/game.h`): the AC/DC pack's songs in Quickplay, and
+the songs exported from the first Rock Band (below).
 
 ## Your DLC folder
 
@@ -19,6 +20,18 @@ Rock Band's song DLC, the first game's and Rock Band 2's, is published under the
 reads those packages. The game enumerates its content with `XamContentCreateEnumerator`, whose `XCONTENT_DATA` has no
 title ID: the SDK lists the packages of `content_packages.txt` as the running title's own, and the game reads them as
 on the console.
+
+## The songs exported from the first Rock Band
+
+On the console, Rock Band's song export copies the first game's songs to the hard disk: each a saved game of
+`45410829` (a `CON` package of content type 1, named after the song: `29fingers`, `blackholesun`, ...) holding the song
+as a song DLC does (`songs\songs.dta`, its MIDI and audio; Rock Band 2's disc has their art and data), with the "Rock
+Band Song Exporter License" (a `LIVE` package of downloadable content). The launcher and the SDK passed saved games by,
+so the game never saw them. Now (RecompLauncher 3.40's `kDlcSavedGames`, the SDK's change 129) the DLC page takes the
+first Rock Band's saved games with a `songs` folder (not `netcache`, the music store's data), and the SDK lists them as
+downloadable content: the game shows them in Quickplay with the first Rock Band's icon and plays them. Checked with 55
+exported songs: `Content packages: 57 listed ... (55 of them saved games ...)`, the songs in the list, 29 Fingers played.
+Keep the license package in the folder with them.
 
 ## Which packages
 
