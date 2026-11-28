@@ -44,9 +44,11 @@ inline constexpr const char* kBrandIcon =
 inline constexpr const char* kBrandTitle = "";
 inline constexpr const char* kBrandSubtitle = "Rock Band 2";
 // Where the art under the pages (launcher\art\background.svg, 1280 x 760) is cropped in a window of another shape: the
-// point kept in view, as fractions of its width and height.
+// point kept in view, as fractions of its width and height. The waves' art (2026-11-28): its moon on the right, near the
+// top (1010, 200); 0.3 keeps it below the header in a window wider than 1280 x 760 (an ultrawide's), the waves' crests
+// too, and crops the bottom, which the art darkens anyway.
 inline constexpr float kArtFocusX = 0.75f;
-inline constexpr float kArtFocusY = 0.6f;
+inline constexpr float kArtFocusY = 0.3f;
 // The logo's mark on a disc instead of a rounded square.
 inline constexpr bool kBrandRound = false;
 // The titles in capitals (the game's own texts that the launcher shows as titles).
