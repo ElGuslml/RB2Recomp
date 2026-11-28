@@ -37,9 +37,12 @@ inline constexpr const char* kVersion = RECOMP_VERSION_STR;
 inline constexpr const char* kArtKicker = "";
 inline constexpr const char* kArtTitle = "Rock Band 2";
 // The mark in the header's logo while the game's icon is unknown: an icon's SVG paths in a 24-unit box, stroked as the
-// launcher's icons are (ui.cpp). A disc, until the game has its own.
+// launcher's icons are (ui.cpp). The icon's drum (res/icon.svg): a head in its hoop, two drumsticks crossed behind it,
+// their tips out at the top.
 inline constexpr const char* kBrandIcon =
-    "<circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='2.5'/><path d='M12 3a9 9 0 0 1 9 9'/>";
+    "<circle cx='12' cy='12' r='6.5'/><circle cx='12' cy='12' r='4'/>"
+    "<path d='M3.5 20.5l3.9-3.9M20.5 20.5l-3.9-3.9M16.6 7.4l3-3M7.4 7.4l-3-3'/>"
+    "<circle cx='20.2' cy='3.8' r='1'/><circle cx='3.8' cy='3.8' r='1'/>";
 // The header's name beside the logo, on two lines (in capitals); an empty title: the art's (kArtTitle) alone.
 inline constexpr const char* kBrandTitle = "";
 inline constexpr const char* kBrandSubtitle = "Rock Band 2";

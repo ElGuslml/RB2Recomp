@@ -1,112 +1,203 @@
-# RB2Recomp
+<p align="center">
+  <img src="res/icon.svg" width="200" alt="RB2Recomp icon">
+</p>
 
-A static recompilation of **Rock Band 2** (Xbox 360) to native Windows, built on the
-[ReXGlue SDK](https://github.com/rexglue/rexglue-sdk). The game's PowerPC code is translated to C++ and
-compiled; the Xbox 360 GPU is emulated by ReXGlue's Xenos backend (derived from [Xenia](https://xenia.jp)).
+<h1 align="center">RB2Recomp</h1>
 
-> [!WARNING]
-> Early work in progress: the project has just been set up. There are no releases.
+<p align="center">
+  <a href="https://discord.gg/XQtM5TmNs8"><img alt="Discord: join the server" src="https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
+  <a href="https://ko-fi.com/elguslml"><img alt="Ko-fi: support me" src="https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white"></a>
+  <a href="https://x.com/ElGuslml"><img alt="X: follow @ElGuslml" src="https://img.shields.io/badge/X-Follow%20%40ElGuslml-000000?style=for-the-badge&logo=x&logoColor=white"></a>
+  <a href="https://github.com/ElGuslml/ElGusRecomps"><img alt="More games: ElGus Recomps" src="https://img.shields.io/badge/More%20games-ElGus%20Recomps-2f6b45?style=for-the-badge&logo=github"></a>
+</p>
 
-> This project is not affiliated with Microsoft or the game's developer and publisher. It contains no game files
-> and no game code: you need your own legally obtained copy of the game.
+🥁 **Play Rock Band 2 on your PC, natively.** The Xbox 360 game (2008), recompiled to run directly on Windows: no
+emulator to set up, sharp graphics, wide screens, high frame rates, and your Xbox 360 guitar, drums and microphone.
 
-## Status
+> [!IMPORTANT]
+> 💿 **You need your own original copy of the game.** This project does not include any of the game's files, and
+> never will.
+> - To play, you need an Xbox 360 copy of *Rock Band 2* that you own (the disc sold in the USA).
+> - You make an image (ISO) of your own disc, and the launcher installs the game from it.
+> - Please do not ask for the game's files, and do not share them or links to them.
+>
+> This project is not affiliated with or endorsed by Microsoft, Harmonix, MTV Games or Electronic Arts.
 
-- Set up on 2026-11-15 from [recomp-tools](https://github.com/ElGuslml/recomp-tools)' project template, the setup of
-  KameoRecomp, GRAWRecomp and POTCAWERecomp.
-- `default.xex` (title ID `45410869`, version 0.0.0.3, XDK 2.0.7645) is recompiled. Whether the game boots has not
-  been tested yet.
-- `rb2.toml` starts with the GPU settings those three games share; whether this game needs each of them has
-  not been tested yet.
-- [`docs/`](docs/README.md) will have a short note on each problem found and what was done about it.
+> [!NOTE]
+> 🧪 **Version 0.0.1, an early test build.** If something goes wrong, or your instruments do not play as they
+> should, please [tell us](#-reporting-a-problem)!
 
-## Requirements
+## 🎮 How to play
 
-To build:
-- Git, [CMake](https://cmake.org/) 3.25 or newer, [Ninja](https://ninja-build.org/),
-  [LLVM/Clang](https://github.com/llvm/llvm-project/releases) (MSVC alone does not build this) and the Windows SDK.
-- Python 3 (glslang needs it to configure the Vulkan backend).
-- Your own copy of the game (see below).
+1. **Get the latest version:**
+   - **the installer** (`RB2Recomp-...-setup.exe`): installs for your Windows user, no administrator rights needed,
+     with a Start menu shortcut; or
+   - **the zip** (`RB2Recomp-...-win64.zip`): extract it into any folder you can write to (not `Program Files`).
+2. **Open Rock Band 2 Launcher.** The first time, it asks for the ISO of your game, checks it and installs the game
+   files (about 4.6 GB), then asks you to create your profile. You only do this once.
+3. **Pick your settings and press PLAY.** 🎉
+4. **Calibrate:** in the game's options, calibrate the audio and video lag once, so that the notes match what you hear
+   on your own speakers or headphones.
 
-To run:
-- Windows 10 or 11, 64-bit, with a GPU that supports Direct3D 12 (or Vulkan).
-- A CPU with x86-64-v2 support (SSE4.2 and POPCNT: practically any 64-bit CPU from 2009 on).
-- [Microsoft Visual C++ Redistributable 2015–2022 (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+### 💻 What you need
 
-## Game files
+- Windows 10 or 11 (64-bit).
+- A graphics card with up-to-date drivers that support Vulkan (practically any card from the last ten years).
+- The [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe) (most PCs already
+  have it).
+- An Xbox 360 guitar, drum kit or USB microphone, or an Xbox One guitar or drum kit (through Microsoft GameInput, which
+  the installer and the launcher offer to install). Any other controller can play the guitar, the drums or sing, and
+  the keyboard can play the guitar or the drums.
+- To sing: any microphone connected to the PC, and a controller for the singer.
 
-- **To play:** Rock Band 2 Launcher extracts them from the ISO of your disc on its first run (a full Redump image or a
-  trimmed one); it checks that it is this game and this version. `"Rock Band 2 Launcher.exe" --launcher_first_run` installs
-  them again.
-- **To build:** extract the content of your disc or ISO with
-  [extract-xiso](https://github.com/XboxDev/extract-xiso/releases) and copy all of it into `assets/` so that
-  `assets/default.xex` exists. The expected executable has CRC32 `5EE01758`; `RB2Recomp.exe` warns you at startup if yours
-is a different version. See [`assets/README.md`](assets/README.md).
+## ✨ Features
 
-## Building from source
+- 🎸 **Your band's instruments:** an Xbox 360 guitar (whammy bar, effects switch and Overdrive included), drum kit and
+  USB microphone work as on the console. Any other controller plays the guitar, the drums or sings, and the keyboard
+  can be a guitar (frets on D F J K L) or a drum kit. Each controller's buttons can be reassigned in the launcher, and
+  a whammy bar that reads pressed at rest or does nothing, or a tilt that gives no Overdrive (some third-party
+  guitars), can be assigned there.
+- 🎤 **Sing:** any microphone on your PC is the game's USB microphone. Choose it in the launcher, and choose which
+  controller sings.
+- 🎛️ **Guitar effects with any guitar:** wah, flanger, echo and chorus for a guitar without Rock Band's effects switch,
+  or the D-pad's left and right stepping through them during a song ([details](docs/guitar-effects.md)).
+- 🖥️ **Sharp, native graphics:** the game is drawn by your graphics card at your screen's resolution, with smooth
+  edges (SMAA or FXAA) and sharper textures.
+- 🔍 **Upscaling:** AMD FSR 1 or NVIDIA NIS, on any graphics card, with their quality and the internal resolution, for
+  a 4K screen or a slower graphics card.
+- 🌗 **Ambient occlusion:** soft shadows in the corners, the folds and where the band touches the stage (XeGTAO, Low to
+  Ultra).
+- ⚡ **High frame rates:** 60 FPS as on the console, or 120, 144, 160, 165 or 240 FPS if your monitor supports it
+  (experimental), with the songs at their speed and in sync ([details](docs/frame-rate.md)).
+- 📺 **Wide and ultrawide screens:** the stage fills 16:9, 21:9 and wider screens; the menus, made for 16:9, keep black
+  bars at the sides if you want ([details](docs/ultrawide.md)).
+- 🔊 **Low latency audio:** the game's sound reaches your speakers about 70 ms after the game plays it, and about
+  21 ms with the launcher's optional **Low latency audio** (exclusive mode) ([details](docs/audio-latency.md)).
+- 🛣️ **Your note highway:** in the launcher's **Mods** tab, its scale with one player, its length (the notes seen
+  earlier at the same speed, as in Clone Hero), its perspective, and the notes at the console's speed with it
+  ([details](docs/highway.md)).
+- 🎯 **Gameplay options:** no strum limit (the console drops a strum within 52 ms of the last), hit window presets
+  (Original, Warriors of Rock, YARG, Wide, each with its values), sustain drop leniency (0-200 ms), an infinite
+  front-end for hammer-ons and pull-offs, and Rock Band 2's own rules and margins; all as on the console by default
+  ([details](docs/gameplay.md)).
+- 🤖 **Autoplay:** Rock Band 2's own, the one its tutorials use: the rest of the band played by the game while you play
+  your part, or the whole band to watch a song ([details](docs/autoplay.md)).
+- ⌨️ **An on-screen keyboard:** name your band and your character with the controller.
+- ⏭️ **Skip the intro:** the logos end as soon as the game has loaded, without the intro movie (optional;
+  [details](docs/intro.md)).
+- 🚪 **Quit from the title screen:** B on "PRESS START" asks whether to quit ([details](docs/quit-prompt.md)).
+- 👤 **Profiles:** your saves, achievements and playtime in a profile shared by all the ElGus Recomps launchers.
+- 👥 **Play together:** the first controller to press a button plays with your profile; the other controllers join as
+  its guests, as on the Xbox 360.
+- 🎶 **Downloadable content:** point the launcher's DLC tab at the folder where you keep your Xbox 360 packages: Rock
+  Band's song packages add their songs to Quickplay's song list, read from where they are, nothing copied
+  ([details](docs/dlc.md)).
+- 🏆 **Achievements:** a notification when you unlock one, and all 50 in the launcher or with F7 in the game.
+- 🌍 **Languages:** the launcher in English, French, German, Italian and Spanish; the game in English, as the disc
+  sold in the USA.
 
-```powershell
-git clone --recursive <repository URL> RB2Recomp
-cd RB2Recomp
-# copy your game files into assets\ first: the build recompiles assets\default.xex
-cmake --preset win-amd64-release
-cmake --build --preset win-amd64-release
-```
+## 🔧 Better than the original
 
-- If you cloned without `--recursive`: `git submodule update --init --recursive`.
-- `thirdparty/rexglue-sdk` is the SDK with this project's changes (see below).
-- The first build translates `default.xex` into C++ (`generated/`) and builds the SDK: it takes a while.
-  If it stops with "precompiled header ... has been modified", run the build command again.
+Some things come from the game itself and happen on an Xbox 360 too. They are changed here, and each change can be
+turned off (the [notes](docs/README.md) say how):
 
-## Running
+- 🎬 **The stage at the full frame rate.** Some of the venues' looks show the stage only about 24 times a second, as
+  film does, while the note highway stays smooth. Here the stage moves at the full frame rate; **Settings → Effects →
+  Film frame rate** brings the film look back ([details](docs/screen-effects.md)).
+- 🎛️ **Screen effects you can turn off.** Bloom, depth of field (and its strength), the venues' color looks, film grain
+  and trails each have a switch in the launcher's **Settings → Effects** (all on by default, as on the console)
+  ([details](docs/screen-effects.md)).
 
-```powershell
-.\out\build\win-amd64-release\"Rock Band 2 Launcher.exe"   # choose the options, then Play; it comes back when you quit
-.\out\build\win-amd64-release\RB2Recomp.exe          # or start the game directly with the saved options
-```
+## 🧭 Rock Band 2 Launcher
 
-- Game files are found in `assets\` next to `RB2Recomp.exe`, otherwise in the repository's `assets\`.
-  Use `--game_data_root=<folder>` to point somewhere else.
-- Saves, the profile and the shader cache go to `userdata\` next to `RB2Recomp.exe` (if that folder cannot be
-  written, for example under Program Files, they go to `Documents\rb2`). Logs go to `logs\`.
+Everything is set up from **Rock Band 2 Launcher**, with the mouse, the keyboard or a controller:
 
-## Configuration
-
-| File (next to `RB2Recomp.exe`) | What it holds |
+| Tab | What you find there |
 |---|---|
-| `rb2.toml` | Base settings. Created with the defaults if it is missing; a default setting the file lacks is appended at startup. |
-| `rb2_options.toml` | What Rock Band 2 Launcher saves (monitor, display, window size, render scale, anisotropic filtering, API, keyboard and gamepad controls, and the game's own options). Loaded after `rb2.toml`. |
+| ▶️ **Play** | Start the game, and see your settings and achievements at a glance. |
+| 🎶 **DLC** | Your DLC folder: the game reads your packages from there, nothing copied. They are grouped by the game they were made for, each with its switch. |
+| 🏆 **Achievements** | All 50 achievements, the ones you have unlocked and when. |
+| 🧩 **Mods** | **Highway:** its scale with one player, its length (the notes seen earlier at the same speed), its perspective, and the notes at the console's speed with it. **Gameplay:** no strum limit, the hit window, sustain drop leniency, infinite front-end, the hammer-on lock, an overstrum keeping the sustain, HOPOs on chords, the strum and HOPO leniencies. **Sound:** the guitar's effect, the D-pad changing it. **Tools:** autoplay, the developer's keys. |
+| 🎮 **Controls** | Your guitars, drum kits, controllers and keyboard: what each button or key does, and which controller plays the guitar, the drums or sings. The keyboard as a guitar or a drum kit. Xbox One instruments, and GameInput to install when it is missing. A whammy bar's and a tilt's assignment. Your microphone: device, gain and level. |
+| ⚙️ **Settings** | **Display:** monitor, fullscreen or window, resolution, image format (fill a wide screen or keep 16:9), frame rate, V-Sync. **Graphics:** renderer, graphics card, upscaling (AMD FSR 1, NVIDIA NIS) with its quality and the internal resolution, antialiasing (SMAA, FXAA), sharpness, anisotropic filtering, ambient occlusion. **Effects:** the game's screen effects and the film frame rate. **Audio:** output device, channels, volume (up to 200 %), mute in the background, Low latency audio. **Game:** the launcher's language, the menus' black bars, the intro videos skipped. **Updates:** your version. |
+| 👤 **Profile** | Your picture at the top right: hours played, streaks, your week, your games and your favorite achievements. |
 
-Command-line options (`--name=value`, for example Steam launch options) win over both files:
-`--fullscreen=false --window_width=1920 --window_height=1080`,
-`--draw_resolution_scale_x=2 --draw_resolution_scale_y=2`, `--gpu_backend=vulkan`, `--anisotropic_override=0`
-(off; 5 = 16×), `--user_language=4` (French).
+Your choices are saved as soon as you make them. When you quit the game, the launcher comes back.
 
-## How the SDK is modified
+**Tips:**
+- 🎤 **To sing:** in **Controls → Microphone**, choose your microphone and sing as loud as in a song: the level bar
+  should reach the yellow without touching the red (change **Gain** if not). Then choose the singer's controller and
+  set its **Instrument** to **Vocals**. Headphones help: with speakers, the microphone hears the song too.
+- 🔊 **Low latency audio:** turn it on in **Settings → Audio** first, then calibrate in the game.
+- 🚪 On the title screen ("PRESS START"), press **B** (the red fret) to quit the game.
+- 🎮 **Steam Big Picture:** add `Rock Band 2 Launcher.exe` as a non-Steam game and play from your couch.
+- 🛡️ **"Windows protected your PC":** the programs are not signed by a company, so Windows may warn you the first
+  time. Click **More info**, then **Run anyway**.
 
-`thirdparty/rexglue-sdk` is [ElGuslml/rexglue-sdk](https://github.com/ElGuslml/rexglue-sdk), branch `recomp`: the
-official ReXGlue SDK's nightly of 2026-10-02 (v0.10.0 and 24 later commits) with the changes KameoRecomp, GRAWRecomp
-(Ghost Recon Advanced Warfighter), POTCAWERecomp (Pirates of the Caribbean: At World's End) and
-[NativeXRenderer](native_x_renderer/README.md) need, one commit each. None of the general fixes is specific to one
-game, and the options they add are off by default; the ones for NativeXRenderer change nothing while it is off. The
-branch's `RECOMP.md` lists them, and each commit message explains its change.
+## 🐞 Reporting a problem
 
-The launcher is [RecompLauncher](https://github.com/ElGuslml/RecompLauncher) (`recomp_launcher/`, a submodule shared by
-these recompilations) with this game's profile, texts, colors and art in `launcher/`.
+Something looks wrong, sounds wrong, or crashes? Tell us on [Discord](https://discord.gg/XQtM5TmNs8), with:
+- where in the game it happened, and a screenshot if you can;
+- the latest files in the `logs` folder next to the game: `rb2_NNN.log`, and if the launcher misbehaved,
+  `launcher_NNN.log` (with its `.dmp` file if there is one).
 
-NativeXRenderer (`native_x_renderer/`, a submodule: a native renderer that hooks the game's Direct3D calls and draws
-with Vulkan) draws this game when the launcher's NativeXRenderer card is chosen or with `--native_x_renderer=true`
-(`src/native_x_renderer_rb2.cpp`, [docs/native-x-renderer-rb2.md](docs/native-x-renderer-rb2.md)): the default
-renderer; the launcher's Xenos card draws with the SDK's.
+If something looks wrong, try the other renderer: in the launcher, **Graphics → Xenos** (it emulates the Xbox 360's
+graphics instead), and tell us whether it happens there too.
 
-## Credits
+### Known issues
+
+- 💿 Only the disc's version of the game: its title update is not supported yet. The game looks for it at each start
+  and goes on without it.
+- ⚡ Above 60 FPS is experimental: a singer's vibrato may not be recognized, and the lens flares and the fading tails of
+  long notes may change too fast.
+
+## ❤️ Support
+
+If you enjoy rocking out to Rock Band 2 on your PC, you can support the work on [Ko-fi](https://ko-fi.com/elguslml) ☕.
+For news about the next updates, follow [@ElGuslml on X](https://x.com/ElGuslml) and join the
+[Discord](https://discord.gg/XQtM5TmNs8). And if you'd like more Xbox 360 classics running natively, the other
+recompiled games are at [ElGus Recomps](https://github.com/ElGuslml/ElGusRecomps).
+
+## 🛠️ For developers
+
+RB2Recomp is a *static recompilation*: the game's original Xbox 360 code is translated to C++ and compiled for Windows,
+on top of the [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk). It is drawn by
+[NativeXRenderer](https://github.com/ElGuslml/NativeXRenderer), a renderer that draws the game's graphics calls
+natively on Vulkan.
+
+- [Building and developing](docs/development.md): requirements, building from source, configuration, how the SDK is
+  modified.
+- [`docs/`](docs/README.md): a short note on each problem found and how it was solved.
+
+## 🤖 A note about AI
+
+This project is developed with the help of AI ([Claude](https://claude.ai), by Anthropic). I know it's a touchy
+subject for many people, so I want to be open about it and explain how the work is done:
+
+- 🎮 **The game is still the original game.** Its code is translated by the ReXGlue recompiler, not written by an
+  AI, so it plays as it did on the Xbox 360: the same songs, the same charts, the same scoring.
+- 🧪 **Every change is tested by hand.** I play each fix and improvement myself before it is released, and check it
+  against how the game behaves on the console: the notes in time with the music, its graphics, its sound and how it
+  feels to play.
+- ⚡ **Performance is measured, not guessed.** CPU use, frame times, GPU time and the delay between the game and your
+  speakers are measured on real hardware before and after each change, so that the game runs smoothly and doesn't
+  waste your computer's resources.
+- 🙌 **Claude helps with the research and the code;** the decisions, the testing and the care for the game are mine.
+
+If something doesn't run as well as it should, it's a bug like any other: tell us on
+[Discord](https://discord.gg/XQtM5TmNs8), and it will get fixed. Thanks for giving this game a try! 💙
+
+## 🙏 Credits
 
 - [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk), whose runtime is derived from [Xenia](https://xenia.jp).
-- [extract-xiso](https://github.com/XboxDev/extract-xiso), for extracting the game files.
-- Developed by Gustavo Garcia with the help of Claude (Anthropic).
+- The Guitar Hero recompilations ([GHWoRRecomp](https://github.com/ElGuslml/GHWoRRecomp) and its kin), whose SDK
+  fixes, launcher and renderer this game shares.
+- The Rock Band modding community, whose documentation of the game's files helped read its archives and songs.
+- [extract-xiso](https://github.com/XboxDev/extract-xiso), for extracting game files.
+- Developed by Gustavo Garcia with the help of Claude (Anthropic): see [the note about AI](#-a-note-about-ai).
 
-## License
+## 📜 License
 
-MIT for this project's own code (see [`LICENSE`](LICENSE)). The ReXGlue SDK and its components keep their own
+MIT for this project's own code (see [`LICENSE`](LICENSE)). The ReXGlue SDK and the other components keep their own
 licenses (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). Rock Band 2, its code and its assets belong to their
 respective owners.

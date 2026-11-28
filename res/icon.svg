@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256" width="256" height="256">
+  <!-- The RB2Recomp icon: a drum head in a chrome hoop with eight tension lugs, two crossed drumsticks behind it, and
+       the head printed with the moon over tattoo-style waves of Rock Band 2 Launcher's art (launcher/art/background.svg:
+       its navy, its moon and its waves), drawn for this project (no art from the game). The Rock Band recompilations'
+       icon: the hoop, the lugs and the sticks stay, each game prints its own head (as the Guitar Heroes keep the riveted
+       medallion and change the pick). res/make_icon.mjs builds res/icon.ico from this file (40 px and up) and
+       icon_small.svg (16-32 px). -->
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f4f2"/>
+      <stop offset="0.35" stop-color="#a7adb3"/>
+      <stop offset="0.55" stop-color="#e6e9ec"/>
+      <stop offset="1" stop-color="#565c63"/>
+    </linearGradient>
+    <linearGradient id="lug" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7d848b"/>
+      <stop offset="0.45" stop-color="#f2f3f4"/>
+      <stop offset="1" stop-color="#6b7178"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3dcae"/>
+      <stop offset="0.5" stop-color="#d9b072"/>
+      <stop offset="1" stop-color="#a87a3e"/>
+    </linearGradient>
+    <radialGradient id="night" cx="0.62" cy="0.38" r="0.7">
+      <stop offset="0" stop-color="#16324a"/>
+      <stop offset="1" stop-color="#0a1822"/>
+    </radialGradient>
+    <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2e6be"/>
+      <stop offset="1" stop-color="#c9a95a"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f84a3"/>
+      <stop offset="1" stop-color="#14384c"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.3" cy="0.22" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="head">
+      <circle cx="128" cy="128" r="84"/>
+    </clipPath>
+    <!-- A drumstick along +x around 0: its butt at -142, tapering to the neck, the bead at +138. -->
+    <g id="stick">
+      <path d="M -140,-10 L 112,-6 Q 122,-6 126,-4 L 126,4 Q 122,6 112,6 L -140,10 Q -145,0 -140,-10 Z"
+            fill="url(#wood)" stroke="#1b1917" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="135" cy="0" rx="12" ry="8.5" fill="#f6e5c0" stroke="#1b1917" stroke-width="4"/>
+      <path d="M -128,-4.5 L 106,-2" stroke="#fff7e6" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- A tension lug on the hoop, pointing out along -y from the hoop's middle. -->
+    <g id="lugshape">
+      <rect x="-6.5" y="-108" width="13" height="22" rx="3" fill="url(#lug)" stroke="#1b1917" stroke-width="3"/>
+      <circle cx="0" cy="-103" r="2.6" fill="#3b4148"/>
+    </g>
+  </defs>
+
+  <!-- The sticks, crossed behind the drum: their beads out at the top corners, their butts at the bottom. -->
+  <use xlink:href="#stick" transform="translate(128 128) rotate(-45)"/>
+  <use xlink:href="#stick" transform="translate(128 128) rotate(-135) scale(1 -1)"/>
+
+  <!-- The hoop and its eight lugs. -->
+  <use xlink:href="#lugshape" transform="translate(128 128) rotate(22.5)"/>
+  <use xlink:href="#lugshape" transform="translate(128 128) rotate(67.5)"/>
+  <use xlink:href="#lugshape" transform="translate(128 128) rotate(112.5)"/>
+  <use xlink:href="#lugshape" transform="translate(128 128) rotate(157.5)"/>
+  <use xlink:href="#lugshape" transform="translate(128 128) rotate(202.5)"/>
+  <use xlink:href="#lugshape" transform="translate(128 128) rotate(247.5)"/>
+  <use xlink:href="#lugshape" transform="translate(128 128) rotate(292.5)"/>
+  <use xlink:href="#lugshape" transform="translate(128 128) rotate(337.5)"/>
+  <circle cx="128" cy="128" r="97" fill="url(#chrome)" stroke="#1b1917" stroke-width="4"/>
+  <circle cx="128" cy="128" r="92" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- The head, printed with the launcher's art. -->
+  <circle cx="128" cy="128" r="86" fill="#0a1822" stroke="#1b1917" stroke-width="4"/>
+  <g clip-path="url(#head)">
+    <rect x="40" y="40" width="176" height="176" fill="url(#night)"/>
+    <!-- The art's four-petal pattern, faint, in the sky. -->
+    <g fill="#1e4a60" opacity="0.5">
+      <ellipse cx="82" cy="80" rx="7" ry="3.6"/>
+      <ellipse cx="82" cy="80" rx="3.6" ry="7"/>
+      <ellipse cx="112" cy="58" rx="7" ry="3.6"/>
+      <ellipse cx="112" cy="58" rx="3.6" ry="7"/>
+      <ellipse cx="66" cy="114" rx="7" ry="3.6"/>
+      <ellipse cx="66" cy="114" rx="3.6" ry="7"/>
+    </g>
+    <!-- The moon and its rings. -->
+    <circle cx="150" cy="96" r="47" fill="none" stroke="#e8d9a8" stroke-opacity="0.22" stroke-width="2"/>
+    <circle cx="150" cy="96" r="36" fill="url(#moon)"/>
+    <!-- The waves: the back one rising to the right under the moon, the front one lower, each with its crest line,
+         its spines and its curl. -->
+    <path d="M 36,168 C 70,160 92,128 124,122 C 150,117 160,132 182,124 C 198,118 210,104 224,96 L 224,224 L 36,224 Z"
+          fill="#174560"/>
+    <path d="M 36,168 C 70,160 92,128 124,122 C 150,117 160,132 182,124 C 198,118 210,104 224,96" fill="none"
+          stroke="#4fa6c4" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="#4fa6c4">
+      <path d="M 104,128 L 98,116 L 109,124 Z"/>
+      <path d="M 113,124 L 109,111 L 118,121 Z"/>
+      <path d="M 122,122 L 121,109 L 127,120 Z"/>
+    </g>
+    <path d="M 128,122 C 140,118 142,132 134,134 C 128,135 127,128 132,127" fill="none" stroke="#4fa6c4"
+          stroke-width="3" stroke-linecap="round"/>
+    <path d="M 36,204 C 64,196 84,170 116,164 C 142,159 154,172 178,166 C 196,161 210,150 224,142 L 224,224 L 36,224 Z"
+          fill="url(#sea)"/>
+    <path d="M 36,204 C 64,196 84,170 116,164 C 142,159 154,172 178,166 C 196,161 210,150 224,142" fill="none"
+          stroke="#7cc8e0" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="#7cc8e0">
+      <path d="M 96,173 L 90,161 L 101,169 Z"/>
+      <path d="M 105,168 L 101,155 L 110,165 Z"/>
+      <path d="M 114,165 L 113,152 L 119,163 Z"/>
+    </g>
+    <path d="M 120,164 C 132,160 134,174 126,176 C 120,177 119,170 124,169" fill="none" stroke="#7cc8e0"
+          stroke-width="3" stroke-linecap="round"/>
+    <!-- Foam dots and the head's sheen. -->
+    <circle cx="176" cy="144" r="2.6" fill="#9ad6e6" opacity="0.85"/>
+    <circle cx="196" cy="128" r="2" fill="#9ad6e6" opacity="0.85"/>
+    <circle cx="160" cy="186" r="2.2" fill="#9ad6e6" opacity="0.85"/>
+    <circle cx="128" cy="128" r="86" fill="url(#sheen)"/>
+  </g>
+  <circle cx="128" cy="128" r="86" fill="none" stroke="#1b1917" stroke-width="4"/>
+</svg>
