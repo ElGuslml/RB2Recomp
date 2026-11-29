@@ -23,10 +23,6 @@ emulator to set up, sharp graphics, wide screens, high frame rates, and your Xbo
 >
 > This project is not affiliated with or endorsed by Microsoft, Harmonix, MTV Games or Electronic Arts.
 
-> [!NOTE]
-> 🧪 **Version 0.0.1, an early test build.** If something goes wrong, or your instruments do not play as they
-> should, please [tell us](#-reporting-a-problem)!
-
 ## 🎮 How to play
 
 1. **Get the latest version:**
