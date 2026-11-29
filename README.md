@@ -58,7 +58,8 @@ emulator to set up, sharp graphics, wide screens, high frame rates, and your Xbo
   a whammy bar that reads pressed at rest or does nothing, or a tilt that gives no Overdrive (some third-party
   guitars), can be assigned there.
 - 🎤 **Sing:** any microphone on your PC is the game's USB microphone. Choose it in the launcher, and choose which
-  controller sings.
+  controller sings. The pitch is read steadily at any frame rate, vibrato included, and your voice in the speakers can
+  be turned off if your microphone feeds back ([details](docs/microphone.md)).
 - 🎛️ **Guitar effects with any guitar:** wah, flanger, echo and chorus for a guitar without Rock Band's effects switch,
   or the D-pad's left and right stepping through them during a song ([details](docs/guitar-effects.md)).
 - 🖥️ **Sharp, native graphics:** the game is drawn by your graphics card at your screen's resolution, with smooth
@@ -148,8 +149,7 @@ graphics instead), and tell us whether it happens there too.
 
 - 💿 Only the disc's version of the game: its title update is not supported yet. The game looks for it at each start
   and goes on without it.
-- ⚡ Above 60 FPS is experimental: a singer's vibrato may not be recognized, and the lens flares and the fading tails of
-  long notes may change too fast.
+- ⚡ Above 60 FPS is experimental: the lens flares and the fading tails of long notes may change too fast.
 
 ## ❤️ Support
 

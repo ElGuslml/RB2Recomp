@@ -87,7 +87,11 @@ when you press PLAY.
     Start with Enter. "Strum when a fret is pressed" makes each fret strum as you press it, in songs. Change
     any key; Shift, Ctrl and Alt can be keys of their own (press and release one alone). Instrument: Drums
     plays the keyboard as a drum kit with keys of its own (D red, F yellow, J blue, K green, Space the kick
-    pedal, Backspace Overdrive); your guitar keys stay as they were.
+    pedal, Backspace Overdrive); your guitar keys stay as they were. Vocals makes the keyboard the singer's
+    controller, with keys of its own as an Xbox 360 controller's, from a Layout: Recommended (WASD or the
+    arrows move, Enter accepts, Backspace goes back, Escape is Start, Tab is Back), Windows menus,
+    WASD + IJKL, Arrows + Z/X or Xenia. Escape can be assigned like any other key: to cancel an assignment,
+    wait 6 seconds or press B on a controller.
   - Microphone: the microphone you sing with, its channel and gain, and its level (see SINGING).
 - Mods (changes to the game itself; each applies when the game starts):
   - Highway: Highway scale (100 % by default): the note highway smaller or larger when you play alone, 80 to
@@ -114,7 +118,9 @@ when you press PLAY.
     five-way switch; other guitars and controllers have none. Wah, Flanger, Echo or Chorus gives that effect
     to every guitar, None turns it off for all. Change effects with the D-pad (on by default): during a
     song, left and right on the D-pad step through the effects, with any guitar or controller (on the
-    keyboard, Shift + Left and Shift + Right).
+    keyboard, Shift + Left and Shift + Right). Your voice in the speakers (on by default): the game plays
+    the singer's voice back, with reverb, as on the console; turn it off if your microphone whistles
+    through your speakers (see SINGING).
   - Tools: Autoplay (None by default): Rock Band 2's own autoplay, the one its tutorials use. The other
     instruments: every player but player 1 is played by the game, so you play your part with the rest of the
     band beside you; All: every player, you too, to watch a song. Scores made this way may be saved as yours.
@@ -154,8 +160,10 @@ Any microphone connected to the PC works as the game's Xbox 360 USB microphone:
    the red. Change the Gain if it does not.
 3. Choose the controller that sings and set its Instrument to Vocals. In Quickplay, that controller sings.
 If the pitch line jumps around, lower the Gain; if the game does not hear you, raise it. Headphones help: with
-speakers, the microphone hears the song too. While a microphone is chosen, Windows shows that the game is using
-it.
+speakers, the microphone hears the song too. The game plays your voice back through its sound, as on the
+console: if your microphone whistles through your speakers (feedback), turn off Your voice in the speakers
+(Mods > Sound), or lower the Gain or the game's Mic Volume. While a microphone is chosen, Windows shows that the
+game is using it.
 
 
 TYPING A NAME
@@ -213,8 +221,7 @@ KNOWN ISSUES
 
 - Only the disc's version of the game: its title update is not supported yet. The game looks for it at each
   start and goes on without it.
-- Above 60 FPS is experimental: a singer's vibrato may not be recognized, and the lens flares and the fading
-  tails of long notes may change too fast.
+- Above 60 FPS is experimental: the lens flares and the fading tails of long notes may change too fast.
 
 
 MORE INFORMATION
