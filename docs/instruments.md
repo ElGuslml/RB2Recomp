@@ -13,6 +13,7 @@ bass, a drum kit plays drums, and a plain controller is the singer's, who needs 
   green), the kick pedal on LB, Overdrive on Back. The keyboard's drum keys: D, F, J, K, and Space for the kick.
 - **Vocals:** the game reads its USB microphone through the runtime, so any recording device of the PC can be it:
   the launcher's Microphone (`usb_microphone_1`). Without one, a singer gets "No microphone has been detected".
+  The game's microphone library needed a fix to hear the singer at all: [microphone.md](microphone.md).
 - The whammy bar rests while a controller's right stick is centred (`gamepad_whammy_rest`).
 
 **Note for an existing installation.** A launcher that saved its keys before these defaults keeps them: the Keyboard

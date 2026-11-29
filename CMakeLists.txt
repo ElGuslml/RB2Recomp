@@ -82,6 +82,8 @@ set(RB2_SOURCES
     src/screen_fx.cpp
     src/song_key.cpp
     src/startup.cpp
+    src/usb_mic_events.cpp
+    src/vocals.cpp
     src/widescreen.cpp
 )
 

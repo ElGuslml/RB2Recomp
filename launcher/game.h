@@ -150,7 +150,7 @@ inline constexpr std::array<Language, 0> kLanguages{};
 // (src/gameplay.cpp, docs/gameplay.md; Gustavo, 2026-11-27): no strum limit, the infinite front-end, the hammer-on lock
 // (on, as on the console), an overstrum keeping the sustain, HOPOs on chords. Game > Starting the game: the logos'
 // minimum time and the intro cinematic skipped (src/intro.cpp, docs/intro.md), off as on the console.
-inline constexpr std::array<Toggle, 15> kToggles{{
+inline constexpr std::array<Toggle, 16> kToggles{{
     {"rb2_fx_bloom", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_depth_of_field", true, ToggleGroup::kScreenEffects},
     {"rb2_fx_color", true, ToggleGroup::kScreenEffects},
@@ -159,6 +159,7 @@ inline constexpr std::array<Toggle, 15> kToggles{{
     {"rb2_fx_low_fps", false, ToggleGroup::kScreenEffects},
     {"rb2_menu_bars", true, ToggleGroup::kGame},
     {"rb2_guitar_fx_dpad", true, ToggleGroup::kModsSound},
+    {"rb2_mic_monitor", true, ToggleGroup::kModsSound},
     {"rb2_highway_keep_speed", false, ToggleGroup::kModsHighway, "rb2_highway_perspective"},
     {"rb2_no_strum_limit", false, ToggleGroup::kModsGameplay},
     {"rb2_infinite_front_end", false, ToggleGroup::kModsGameplay},
