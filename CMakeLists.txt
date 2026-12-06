@@ -67,6 +67,7 @@ set(RB2_SOURCES
     src/ark.cpp
     src/audio_barrier.cpp
     src/autoplay.cpp
+    src/controller_layout.cpp
     src/boot.cpp
     src/fence_stamps.cpp
     src/framerate.cpp

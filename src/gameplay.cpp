@@ -38,6 +38,8 @@
 //   `$chord_hopos`, read by IsHopo sub_82640DB0 when the song's notes are built: any gem within the HOPO threshold
 //   whose frets differ from the previous one's).
 
+#include "controller_layout.h"
+
 #include <rex/cvar.h>
 #include <rex/hook.h>
 #include <rex/logging.h>
@@ -289,6 +291,7 @@ bool RB2SustainPressHook(PPCRegister& r31, PPCRegister& r30, PPCRegister& r4);
 REX_HOOK_RAW(sub_82667858) {
   const uint32_t watcher = ctx.r3.u32;
   const double now = ctx.f1.f64;
+  rb2::NoteGuitarPoll(now);  // a song runs (src/controller_layout.cpp)
   __imp__sub_82667858(ctx, base);
   const Options& options = Get();
 

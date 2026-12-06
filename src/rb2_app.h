@@ -14,6 +14,7 @@
 
 #include <native_x_renderer/native_x_renderer.h>
 
+#include "controller_layout.h"
 #include "native_x_renderer_rb2.h"
 #include "options.h"
 #include "project.h"
@@ -86,6 +87,9 @@ class Rb2App : public rex::ReXApp {
                                   runtime() ? runtime()->cache_root() : std::filesystem::path());
     // B on the title screen asks whether to quit (src/quit_prompt.cpp).
     rb2::RegisterQuitPrompt();
+    // A controller or the keyboard on Guitar Hero III's layout gets its song buttons, and the strum switch strums,
+    // only while a song runs (src/controller_layout.cpp).
+    rb2::InitializeControllerLayout();
     // Ultrawide (src/widescreen.cpp): the cameras' aspect ratio follows the window.
     if (window()) {
       rb2::SetOutputSize(window()->GetActualPhysicalWidth(), window()->GetActualPhysicalHeight());
