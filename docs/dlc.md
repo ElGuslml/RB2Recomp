@@ -33,6 +33,19 @@ downloadable content: the game shows them in Quickplay with the first Rock Band'
 exported songs: `Content packages: 57 listed ... (55 of them saved games ...)`, the songs in the list, 29 Fingers played.
 Keep the license package in the folder with them.
 
+## The community's songs made with Onyx
+
+**Symptom (a tester, 0.1.0):** a folder of songs converted to Rock Band 2 with Onyx: the DLC page found "0 packages",
+and no song was in the game.
+
+**Cause:** Onyx's Rock Band 2 packages are `CON` packages, saved games (content type 1) of this game's own title ID,
+`45410869`, with the `songs` folder at their root, as the songs exported from the first Rock Band are of `45410829`. The
+launcher took only those of `45410829` and passed the others by.
+
+**Fix:** `kDlcSavedGames` takes the saved games of both title IDs that hold a `songs` folder (`launcher/game.h`); the SDK
+lists them as downloadable content (change 129), and the game reads them as it reads the exported songs. Packages made
+for Rock Band 3 (`45410914`) are still not taken: the game cannot play them; convert them to Rock Band 2 with Onyx.
+
 ## Which packages
 
 No check (`kDlcRule` is empty): every package in the folder is on by default. A Rock Band package holds only folders at

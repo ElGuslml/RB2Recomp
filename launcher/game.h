@@ -80,8 +80,8 @@ inline constexpr int kFrameHeight = GAME_FRAME_HEIGHT;
 // does not look for updates (a private repository), and its Updates page only shows the version. Once the repository
 // is public: "https://api.github.com/repos/<user>/RB2Recomp/releases?per_page=20" and
 // "https://github.com/<user>/RB2Recomp/releases".
-inline constexpr const char* kReleasesApi = "";
-inline constexpr const char* kReleasesPage = "";
+inline constexpr const char* kReleasesApi = "https://api.github.com/repos/ElGuslml/RB2Recomp/releases?per_page=20";
+inline constexpr const char* kReleasesPage = "https://github.com/ElGuslml/RB2Recomp/releases";
 
 // --- The game's own options (a cvar each; empty: the game has no such option, and the launcher no row) ---
 
@@ -231,7 +231,10 @@ inline constexpr DlcRule kDlcRule{};
 // (songs\songs.dta, its MIDI and audio; RB2's disc has their art and data, songs/rb1/). Listed as downloadable content,
 // the game shows them in Quickplay with Rock Band 1's icon and plays them (checked with 29 Fingers). The same game's
 // "netcache" save (the music store's data) has no songs folder and stays out.
-inline constexpr uint32_t kRockBandExportTitles[] = {0x45410829};
+// The community's songs made for this game are the same: Onyx's Rock Band 2 packages (its rb2pkg) are CON packages,
+// saved games (content type 1) of this game's own title ID, 45410869, with the songs folder at their root. Without it
+// the DLC page passed them all by ("0 packages": a tester's folder of songs converted with Onyx; local_docs/35).
+inline constexpr uint32_t kRockBandExportTitles[] = {0x45410829, 0x45410869};
 inline constexpr DlcSavedGames kDlcSavedGames{.title_ids = kRockBandExportTitles, .root_folder = "songs"};
 
 // NativeXRenderer's pipeline list (its D129; RecompLauncher 3.14, pipelines.h): Play first runs the game's
